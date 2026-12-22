@@ -57,7 +57,7 @@ public class StoreStudioSymbolProcessor(
     private val facadeNames = mutableMapOf<String, String>()
 
     public companion object {
-        private const val GENERATOR_ID: String = "store-studio-ksp/0.1.0"
+        private const val GENERATOR_ID: String = "store-studio-ksp/0.2.0"
         private const val MANIFEST_PATH: String = "META-INF/store-studio/store-manifest"
         private const val MANIFEST_EXTENSION: String = "json"
         private val ID_REGEX: Regex = Regex("^[a-z0-9_-]+$")

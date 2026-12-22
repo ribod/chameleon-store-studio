@@ -162,9 +162,13 @@ public abstract class LayoutlibRenderTask : DefaultTask() {
     @get:Internal
     public abstract val executionTimeout: Property<Duration>
 
-    /** Inactivity duration before terminating a stalled process. */
+    /** Inactivity duration between screenshots before terminating a stalled process. */
     @get:Internal
     public abstract val stallTimeout: Property<Duration>
+
+    /** Maximum time to wait for the first screenshot from a freshly started worker process. */
+    @get:Internal
+    public abstract val startupTimeout: Property<Duration>
 
     /** Custom JVM arguments supplied to external renderer worker processes. */
     @get:Input
@@ -340,8 +344,9 @@ public abstract class LayoutlibRenderTask : DefaultTask() {
             throw GradleException(
                 "Store Studio: Layoutlib could not render every screenshot because of the build " +
                     "environment:\n" + environmentFailures.joinToString("\n") { "  - $it" } +
-                    "\nIncrease storeStudio.rendering.rendererJvmArgs (-Xmx), timeout or " +
-                    "stallTimeout, or free disk space, then re-run.",
+                    "\nIncrease storeStudio.rendering.rendererJvmArgs (-Xmx), timeout, " +
+                    "startupTimeout or stallTimeout, lower maxParallelProcesses, or free disk " +
+                    "space, then re-run.",
             )
         }
     }
@@ -378,6 +383,7 @@ public abstract class LayoutlibRenderTask : DefaultTask() {
         val semanticsDir: String,
         val statusBar: String?,
         val stallTimeout: Duration,
+        val startupTimeout: Duration,
         val executionTimeout: Duration,
     )
 
@@ -400,6 +406,7 @@ public abstract class LayoutlibRenderTask : DefaultTask() {
         semanticsDir = semanticsDir.get().asFile.absolutePath,
         statusBar = statusBar.orNull,
         stallTimeout = stallTimeout.get(),
+        startupTimeout = startupTimeout.getOrElse(Duration.ofMinutes(3)),
         executionTimeout = executionTimeout.get(),
     )
 
@@ -495,11 +502,13 @@ public abstract class LayoutlibRenderTask : DefaultTask() {
 
         val wantedIds = batchJobs.map { it.jobId }.toSet()
         var environmentFailure = awaitRenderer(
-            process,
-            resultsFile,
-            wantedIds,
-            inputs.stallTimeout,
-            inputs.executionTimeout,
+            process = process,
+            resultsFile = resultsFile,
+            imagesDir = rawDir,
+            wantedIds = wantedIds,
+            stallTimeout = inputs.stallTimeout,
+            totalTimeout = inputs.executionTimeout,
+            startupTimeout = inputs.startupTimeout,
         )
         environmentFailure?.let {
             logger.warn("Store Studio: Layoutlib batch $batchIndex: $it. Process terminated.")

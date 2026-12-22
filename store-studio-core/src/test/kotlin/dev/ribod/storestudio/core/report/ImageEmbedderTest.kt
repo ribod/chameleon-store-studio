@@ -99,6 +99,41 @@ class ImageEmbedderTest {
         }
     }
 
+    @Test
+    fun embedModeFullEnforcesByteLimitWhileLinkIgnoresIt() {
+        val baseDir = tempFolder.newFolder("output")
+        val imageFile = File(baseDir, "screen.png")
+        createTestImage(imageFile, 200, 200)
+        val size = imageFile.length()
+
+        assertTrue(size > 10)
+        val error = assertThrows(IllegalStateException::class.java) {
+            ImageEmbedder.embed(
+                imageFile = imageFile,
+                relativePath = "screen.png",
+                mode = ReportImageMode.FULL,
+                maxFullImageBytes = size - 1,
+            )
+        }
+        assertTrue(error.message!!.contains("too large to embed in FULL mode"))
+
+        val fullOk = ImageEmbedder.embed(
+            imageFile = imageFile,
+            relativePath = "screen.png",
+            mode = ReportImageMode.FULL,
+            maxFullImageBytes = size,
+        )
+        assertTrue(fullOk.dataUri.startsWith("data:image/png;base64,"))
+
+        val linkOk = ImageEmbedder.embed(
+            imageFile = imageFile,
+            relativePath = "screen.png",
+            mode = ReportImageMode.LINK,
+            maxFullImageBytes = 1,
+        )
+        assertEquals("screen.png", linkOk.dataUri)
+    }
+
     private fun createTestImage(target: File, width: Int, height: Int) {
         val img = BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
         val g = img.createGraphics()

@@ -51,7 +51,6 @@ dedicated pages explain when to change them.
 ```kotlin
 storeStudio {
     rendering {                       // see Rendering
-        maxParallelProcesses.set(2)
         rendererJvmArgs.set(listOf("-Xmx3g"))
     }
     export {                          // see Export
@@ -96,10 +95,11 @@ storeStudio {
 |---|---|---|
 | `engine` | `LAYOUTLIB` | Primary renderer: `LAYOUTLIB` or `ROBOLECTRIC`. |
 | `fallbackEngine` | `ROBOLECTRIC` | Renders jobs the primary engine couldn't. `NONE` fails the build instead. |
-| `maxParallelProcesses` | `2` | Renderer JVMs running at the same time, **across the whole build**. |
-| `batchSize` | `40` | Maximum screenshots per renderer process. Jobs are split into evenly sized batches. |
+| `maxParallelProcesses` | `2` local / `1` CI | Renderer JVMs running at the same time, **across the whole build**. Override with `-PstoreStudio.rendering.maxParallelProcesses`. |
+| `batchSize` | `40` | Maximum screenshots per renderer process. Jobs are split into evenly sized batches. Override with `-PstoreStudio.rendering.batchSize`. |
 | `timeout` | `10m` | Maximum time per batch. |
-| `stallTimeout` | `60s` | A renderer that makes no progress for this long is stopped. |
+| `startupTimeout` | `3m` | Maximum time to wait for the first screenshot from a freshly started worker (or `stallTimeout` if higher). Override with `-PstoreStudio.rendering.startupTimeout`. |
+| `stallTimeout` | `60s` | A renderer that makes no progress for this long after the first screenshot lands is stopped. Override with `-PstoreStudio.rendering.stallTimeout`. |
 | `fallbackTimeout` | `5m` | Maximum time for the Robolectric fallback. |
 | `rendererJvmArgs` | `["-Xmx2g"]` | JVM arguments of renderer processes. |
 | `fallbackJvmArgs` | `["-Xmx2g"]` | JVM arguments of the fallback process. |
@@ -174,7 +174,7 @@ Only the Google Play icon is ever uploaded, so an iOS icon is never sent to Goog
 | `developerName` | `"Mobile Developer"` | Publisher shown in the listing preview. |
 | `category` | `"Productivity"` | Store category shown in the listing preview. |
 | `htmlGallery`, `storeListingPreview` | `true` | Include these reports in the `storeStudio` lifecycle task. |
-| `imageMode` | `THUMBNAIL` | `THUMBNAIL` (small embedded JPEGs), `FULL` (embedded originals) or `LINK` (relative links). |
+| `imageMode` | `THUMBNAIL` | `THUMBNAIL` (small embedded JPEGs), `FULL` (embedded originals; `20 MiB`/image limit, warning at `50 MiB` total, error at `200 MiB` total) or `LINK` (relative links). |
 | `maxThumbnailDimension` | `720` | Longest side of embedded thumbnails. |
 | `thumbnailQuality` | `0.85` | JPEG quality of thumbnails. |
 | `includeUnchangedInDiff` | `false` | Show unchanged images in the diff report. |
@@ -252,6 +252,7 @@ Out-of-range values (for example `wifi` set to 5) fail the build with a message 
 | `appStore.build.submitBetaReview`, `submitForReview` | `false` | Submit for TestFlight beta review or App Store review. |
 | `appStore.build.useReleaseNotesAsWhatToTest` | `true` | Use the release notes as TestFlight *What to Test*. |
 | `appStore.build.pollInterval`, `processingTimeout` | `15s`, `1h` | Processing checks and their maximum duration. |
+| `appStore.build.uploadTimeout` | `5m` | Timeout per chunk when uploading the IPA. |
 
 !!! tip "Keep secrets out of build files"
     Read credentials from environment variables or Gradle properties, for example

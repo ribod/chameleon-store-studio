@@ -173,6 +173,19 @@ public class StoreStudioRobolectricRunner {
         job: FailedJobSpec,
         setCurrentJob: (FailedJobSpec?) -> Unit,
     ): RobolectricJobResult = try {
+        val outputFile = File(job.outputPath)
+        val allowedDirPath = System.getProperty("storestudio.outputDir")
+        if (!allowedDirPath.isNullOrBlank()) {
+            val allowedDir = File(allowedDirPath).canonicalFile.toPath()
+            val resolvedOutput = outputFile.canonicalFile.toPath()
+            if (!resolvedOutput.startsWith(allowedDir)) {
+                throw IllegalArgumentException(
+                    "Refusing to write screenshot outside allowed output directory " +
+                        "'$allowedDirPath': '${job.outputPath}'",
+                )
+            }
+        }
+
         composeRule.runOnUiThread<Unit> {
             setCurrentJob(job)
         }
@@ -207,7 +220,6 @@ public class StoreStudioRobolectricRunner {
         }
 
         // Write PNG to output path
-        val outputFile = File(job.outputPath)
         outputFile.parentFile?.mkdirs()
         FileOutputStream(outputFile).use { out ->
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)

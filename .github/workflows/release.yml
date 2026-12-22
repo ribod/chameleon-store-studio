@@ -88,6 +88,7 @@ jobs:
     needs: [checks]
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    environment: release
     permissions:
       contents: write
     steps:
@@ -102,15 +103,49 @@ jobs:
         with:
           cache-read-only: true
 
-      - name: Build the plugin
-        run: ./gradlew -p store-studio-idea buildPlugin --stacktrace
+      - name: Check JetBrains Marketplace secrets
+        if: github.event_name == 'release'
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+        run: |
+          for name in PUBLISH_TOKEN CERTIFICATE_CHAIN PRIVATE_KEY PRIVATE_KEY_PASSWORD; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Secret $name is empty. Publishing to JetBrains Marketplace requires signing credentials and a Marketplace token."
+              exit 1
+            fi
+          done
 
+      - name: Build the plugin
+        run: ./gradlew -p store-studio-idea buildPlugin --no-configuration-cache --stacktrace
+
+      - name: Sign the plugin
+        if: github.event_name == 'release'
+        run: ./gradlew -p store-studio-idea signPlugin --no-configuration-cache --stacktrace
+        env:
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
+
+      # Before the Marketplace, which rejects a version it already has: this way the job can be re-run
+      # if the upload to the release fails
       - name: Attach it to the release
         if: github.event_name == 'release'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.event.release.tag_name }}
-        run: gh release upload "$TAG" store-studio-idea/build/distributions/*.zip --clobber
+        run: gh release upload "$TAG" store-studio-idea/build/distributions/*-signed.zip --clobber
+
+      - name: Publish to JetBrains Marketplace
+        if: github.event_name == 'release'
+        run: ./gradlew -p store-studio-idea publishPlugin --no-configuration-cache --stacktrace
+        env:
+          PUBLISH_TOKEN: ${{ secrets.PUBLISH_TOKEN }}
+          CERTIFICATE_CHAIN: ${{ secrets.CERTIFICATE_CHAIN }}
+          PRIVATE_KEY: ${{ secrets.PRIVATE_KEY }}
+          PRIVATE_KEY_PASSWORD: ${{ secrets.PRIVATE_KEY_PASSWORD }}
 
       - name: Upload it as an artifact (dry run)
         if: github.event_name == 'workflow_dispatch'

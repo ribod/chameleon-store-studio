@@ -35,7 +35,11 @@ public abstract class RenderingOptions @Inject constructor(objects: ObjectFactor
     public val rendererVersion: Property<String> = objects.property(String::class.java)
         .convention(StoreStudioBuildConfig.COMPOSE_PREVIEW_RENDERER_VERSION)
 
-    /** Maximum number of external JVM subprocesses launched concurrently for batch rendering. */
+    /**
+     * Maximum number of external JVM subprocesses launched concurrently for batch rendering.
+     * [dev.ribod.storestudio.gradle.StoreStudioPlugin] sets a CI-aware convention (`1` on CI,
+     * `2` locally).
+     */
     public val maxParallelProcesses: Property<Int> = objects.property(Int::class.java)
         .convention(2)
 
@@ -51,9 +55,20 @@ public abstract class RenderingOptions @Inject constructor(objects: ObjectFactor
     public val fallbackTimeout: Property<Duration> = objects.property(Duration::class.java)
         .convention(Duration.ofMinutes(5))
 
-    /** Maximum allowed inactivity duration before considering a worker process stalled. */
+    /**
+     * Maximum allowed inactivity duration between screenshots after the first screenshot lands
+     * before considering a worker process stalled.
+     */
     public val stallTimeout: Property<Duration> = objects.property(Duration::class.java)
         .convention(Duration.ofSeconds(60))
+
+    /**
+     * Maximum time to wait for the first screenshot from a freshly started Layoutlib worker
+     * process (covers cold JVM, classpath, fonts, Compose and resource initialization).
+     * Defaults to 3 minutes, or [stallTimeout] if [stallTimeout] is configured higher, in the DSL
+     * or with `-PstoreStudio.rendering.stallTimeout`.
+     */
+    public val startupTimeout: Property<Duration> = objects.property(Duration::class.java)
 
     /**
      * Lets Android and KMP library modules render their own screenshots.

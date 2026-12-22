@@ -19,7 +19,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "compose-store-studio"
+rootProject.name = "chameleon-store-studio"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 

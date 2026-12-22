@@ -93,6 +93,7 @@ public data class PlayImage(
  */
 public enum class PlayPublishStatus {
     COMMITTED,
+    STAGED,
     DRY_RUN_LOCAL,
     DRY_RUN_VALIDATED,
     FAILED,

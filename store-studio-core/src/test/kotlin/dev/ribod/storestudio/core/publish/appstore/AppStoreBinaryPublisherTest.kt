@@ -293,6 +293,7 @@ private class FakeBinaryApi : AppStorePublisherApi {
     override suspend fun executeUploadOperation(
         operation: AscUploadOperation,
         chunkBytes: ByteArray,
+        timeoutMs: Long,
     ): ApiResponse<Unit> {
         chunks += operation to chunkBytes
         calls += "upload"

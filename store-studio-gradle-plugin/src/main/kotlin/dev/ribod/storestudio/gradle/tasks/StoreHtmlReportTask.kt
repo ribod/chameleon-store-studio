@@ -15,6 +15,7 @@ import dev.ribod.storestudio.model.ExportIndex
 import dev.ribod.storestudio.model.Severity
 import dev.ribod.storestudio.model.ValidationReport
 import org.gradle.api.DefaultTask
+import org.gradle.api.GradleException
 import org.gradle.api.file.DirectoryProperty
 import org.gradle.api.file.RegularFileProperty
 import org.gradle.api.provider.Property
@@ -149,6 +150,7 @@ public abstract class StoreHtmlReportTask : DefaultTask() {
         val mode = imageMode.get()
         val maxSide = maxThumbnailDimension.get()
 
+        var totalFullBytes = 0L
         val reportAssets = exportIndex.assets.map { asset ->
             val assetFile = exportDir.resolve(asset.file)
             val relPath = if (assetFile.exists()) {
@@ -158,6 +160,18 @@ public abstract class StoreHtmlReportTask : DefaultTask() {
             }
 
             val embedded = if (assetFile.exists()) {
+                if (mode == ReportImageMode.FULL) {
+                    totalFullBytes += assetFile.length()
+                    if (totalFullBytes > ImageEmbedder.DEFAULT_FULL_MODE_MAX_TOTAL_BYTES) {
+                        val maxTotalMiB =
+                            ImageEmbedder.DEFAULT_FULL_MODE_MAX_TOTAL_BYTES / (1024 * 1024)
+                        throw GradleException(
+                            "Store Studio: Total embedded image size in FULL mode exceeded " +
+                                "$maxTotalMiB MiB for ${reportName()} report. Use " +
+                                "ReportImageMode.THUMBNAIL or ReportImageMode.LINK instead.",
+                        )
+                    }
+                }
                 ImageEmbedder.embed(
                     imageFile = assetFile,
                     relativePath = relPath,
@@ -205,6 +219,19 @@ public abstract class StoreHtmlReportTask : DefaultTask() {
                 status = status,
                 violations = slotViolations,
                 engine = asset.engine,
+            )
+        }
+
+        if (
+            mode == ReportImageMode.FULL &&
+            totalFullBytes > ImageEmbedder.DEFAULT_FULL_MODE_WARN_TOTAL_BYTES
+        ) {
+            logger.warn(
+                "Store Studio: {} report embeds {} MiB of raw images in FULL mode. " +
+                    "Consider ReportImageMode.THUMBNAIL or ReportImageMode.LINK " +
+                    "for faster loading.",
+                reportName(),
+                totalFullBytes / (1024 * 1024),
             )
         }
 

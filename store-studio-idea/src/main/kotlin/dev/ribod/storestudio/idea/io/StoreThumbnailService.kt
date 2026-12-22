@@ -101,7 +101,12 @@ public class StoreThumbnailService : Disposable {
 
     override fun dispose() {
         disposed = true
-        clear()
+        synchronized(lock) {
+            cache.clear()
+            cachedPixels = 0
+            pending.clear()
+            failed.clear()
+        }
     }
 
     private fun decode(file: File, key: String, maxW: Int, maxH: Int) {

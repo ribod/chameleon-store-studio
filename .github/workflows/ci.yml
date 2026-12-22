@@ -46,7 +46,6 @@ jobs:
           ./gradlew --stacktrace
           :store-studio-annotations:compileKotlinIosArm64
           :store-studio-annotations:compileKotlinIosSimulatorArm64
-          :store-studio-annotations:compileKotlinIosX64
           :store-studio-runtime:compileKotlinIosArm64
           :store-studio-runtime:compileKotlinIosSimulatorArm64
 
@@ -54,7 +53,7 @@ jobs:
         if: matrix.java == 17
         run: |
           missing=0
-          for target in annotations:iosArm64 annotations:iosSimulatorArm64 annotations:iosX64 \
+          for target in annotations:iosArm64 annotations:iosSimulatorArm64 \
               runtime:iosArm64 runtime:iosSimulatorArm64; do
             module="store-studio-${target%%:*}"
             name="${target##*:}"
@@ -91,7 +90,7 @@ jobs:
 
       # A separate Gradle build. Check IDE compatibility locally with `./gradlew -p store-studio-idea verifyPlugin`
       - name: Check and build
-        run: ./gradlew -p store-studio-idea check buildPlugin --stacktrace
+        run: ./gradlew -p store-studio-idea check buildPlugin --no-configuration-cache --stacktrace
 
       - name: Upload plugin zip
         uses: actions/upload-artifact@v6

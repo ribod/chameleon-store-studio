@@ -19,7 +19,7 @@
 ## IDE plugin
 
 - Android Studio or IntelliJ IDEA **2024.2 or newer** (build 242+).
-- Verified against IntelliJ IDEA 2024.2 through 2026.2 and Android Studio 2024.2 through 2026.2.
+- Verified against IntelliJ IDEA 2024.2 through 2026.3 and Android Studio 2024.2 through 2026.2.
 - The Kotlin plugin is optional; it enables jumping from an image to its composable.
 
 ## Disk and memory
@@ -27,6 +27,6 @@
 - **Layoutlib** is downloaded once and unpacked into Gradle's cache (about 175 MB per Layoutlib
   version), shared by every module and project.
 - **Renderer processes** use up to 2 GB of heap each by default, with at most two running at the same
-  time across the whole build. Both values are configurable; see [Rendering](rendering.md).
+  time across the whole build (one in CI). Both values are configurable; see [Rendering](rendering.md).
 - **Gradle daemon:** Store Studio itself adds only a few megabytes of classes to the daemon. Typical
   Android and KMP builds that use KSP run fine with Gradle's default memory settings.

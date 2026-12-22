@@ -1,12 +1,11 @@
 package dev.ribod.storestudio.core.publish.play
 
+import dev.ribod.storestudio.core.publish.PemPrivateKeyParser
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import java.io.File
-import java.security.KeyFactory
 import java.security.Signature
-import java.security.spec.PKCS8EncodedKeySpec
 import java.time.Instant
 import java.util.Base64
 
@@ -84,20 +83,6 @@ public object PlayServiceAccountJwt {
         return "$signingInput.$signatureB64"
     }
 
-    private fun parsePrivateKey(pem: String): java.security.PrivateKey {
-        val cleanKey = pem
-            .replace("-----BEGIN PRIVATE KEY-----", "")
-            .replace("-----END PRIVATE KEY-----", "")
-            .replace("-----BEGIN RSA PRIVATE KEY-----", "")
-            .replace("-----END RSA PRIVATE KEY-----", "")
-            .replace("\\n", "")
-            .replace("\\r", "")
-            .replace("\n", "")
-            .replace("\r", "")
-            .trim()
-
-        val keyBytes = Base64.getDecoder().decode(cleanKey)
-        val keySpec = PKCS8EncodedKeySpec(keyBytes)
-        return KeyFactory.getInstance("RSA").generatePrivate(keySpec)
-    }
+    private fun parsePrivateKey(pem: String): java.security.PrivateKey =
+        PemPrivateKeyParser.parsePkcs8(pem, algorithm = "RSA", allowFilePath = false)
 }

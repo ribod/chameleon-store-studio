@@ -120,6 +120,16 @@ class PlayBinaryPublisherTest {
     }
 
     @Test
+    fun dryRunNeverTouchesAnExistingEdit() = runBlocking {
+        publisher.publishBinary(request { it.copy(dryRun = true, existingEditId = "77") })
+            .assertSuccess {
+                assertEquals(PlayPublishStatus.DRY_RUN_LOCAL, data.status)
+                assertTrue(data.formattedReport.contains("The existing edit was not touched"))
+            }
+        assertEquals(emptyList<String>(), api.calls)
+    }
+
+    @Test
     fun dryRunWithoutCredentialsIsLocalAndOffline() = runBlocking {
         publisher.publishBinary(request { it.copy(dryRun = true, serviceAccountJson = null) })
             .assertSuccess {
@@ -161,6 +171,7 @@ class PlayBinaryPublisherTest {
     @Test
     fun existingEditIsNeverInsertedCommittedOrDeleted() = runBlocking {
         publisher.publishBinary(request { it.copy(existingEditId = "77") }).assertSuccess {
+            assertEquals(PlayPublishStatus.STAGED, data.status)
             assertEquals("77", data.editId)
             assertTrue(data.formattedReport.contains("staged in edit 77 and NOT committed"))
             assertTrue(!data.formattedReport.contains("Published Successfully"))

@@ -32,6 +32,15 @@ public object ImageEmbedder {
 
     private const val MAX_PIXELS = 100_000_000L
 
+    /** Default per-image raw size limit in [ReportImageMode.FULL] mode (20 MiB). */
+    public const val DEFAULT_MAX_FULL_IMAGE_BYTES: Long = 20L * 1024 * 1024
+
+    /** Default total raw size warning threshold in [ReportImageMode.FULL] mode (50 MiB). */
+    public const val DEFAULT_FULL_MODE_WARN_TOTAL_BYTES: Long = 50L * 1024 * 1024
+
+    /** Default total raw size hard limit in [ReportImageMode.FULL] mode (200 MiB). */
+    public const val DEFAULT_FULL_MODE_MAX_TOTAL_BYTES: Long = 200L * 1024 * 1024
+
     /** Reads the pixel size from the image header without decoding the pixels. */
     private fun readSize(file: File): Pair<Int, Int> {
         ImageIO.createImageInputStream(file)?.use { stream ->
@@ -58,6 +67,7 @@ public object ImageEmbedder {
         mode: ReportImageMode,
         maxSidePx: Int = 720,
         quality: Float = 0.85f,
+        maxFullImageBytes: Long = DEFAULT_MAX_FULL_IMAGE_BYTES,
     ): EmbeddedImage {
         check(imageFile.exists()) { "Image file does not exist: ${imageFile.path}" }
 
@@ -70,6 +80,12 @@ public object ImageEmbedder {
             ReportImageMode.LINK -> relativePath
 
             ReportImageMode.FULL -> {
+                val fileBytes = imageFile.length()
+                check(fileBytes <= maxFullImageBytes) {
+                    "Image is too large to embed in FULL mode ($fileBytes bytes > " +
+                        "$maxFullImageBytes bytes): ${imageFile.path}. " +
+                        "Use ReportImageMode.THUMBNAIL or ReportImageMode.LINK."
+                }
                 val bytes = imageFile.readBytes()
                 val mime = if (imageFile.extension.equals("jpg", ignoreCase = true) ||
                     imageFile.extension.equals("jpeg", ignoreCase = true)

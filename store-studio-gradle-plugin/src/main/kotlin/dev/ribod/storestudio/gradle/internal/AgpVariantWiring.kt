@@ -75,10 +75,14 @@ internal object AgpVariantWiring {
                 return@onVariants
             }
             val bundle = variant.artifacts.get(SingleArtifact.BUNDLE)
-            val mapping = variant.artifacts.get(SingleArtifact.OBFUSCATION_MAPPING_FILE)
+            val mapping = if (variant.isMinifyEnabled) {
+                variant.artifacts.get(SingleArtifact.OBFUSCATION_MAPPING_FILE)
+            } else {
+                null
+            }
             project.tasks.withType(StorePublishPlayBinaryTask::class.java).configureEach { task ->
                 task.agpBundle.set(bundle)
-                task.agpMapping.set(mapping)
+                mapping?.let { task.agpMapping.set(it) }
             }
             project.tasks.withType(StorePublishPlayTask::class.java).matching {
                 it.name ==
@@ -86,7 +90,7 @@ internal object AgpVariantWiring {
             }
                 .configureEach { task ->
                     task.agpBundle.set(bundle)
-                    task.agpMapping.set(mapping)
+                    mapping?.let { task.agpMapping.set(it) }
                 }
             project.tasks.withType(StorePublishTask::class.java).matching {
                 it.name ==
@@ -94,7 +98,7 @@ internal object AgpVariantWiring {
             }
                 .configureEach { task ->
                     task.agpBundle.set(bundle)
-                    task.agpMapping.set(mapping)
+                    mapping?.let { task.agpMapping.set(it) }
                 }
         }
     }

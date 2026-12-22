@@ -56,7 +56,7 @@ apps in the same repository keep two separate comments.
 
 | Platform | Detection | Token |
 |---|---|---|
-| GitHub Actions | `GITHUB_REPOSITORY`, `GITHUB_EVENT_PATH`, `GITHUB_REF` | `ci.githubToken` or `GITHUB_TOKEN` (needs `pull-requests: write`) |
+| GitHub Actions (and Enterprise Server) | `GITHUB_REPOSITORY`, `GITHUB_EVENT_PATH`, `GITHUB_REF`, optional `GITHUB_API_URL` | `ci.githubToken` or `GITHUB_TOKEN` (needs `pull-requests: write`) |
 | GitLab CI | `CI_PROJECT_ID`, `CI_MERGE_REQUEST_IID`, `CI_API_V4_URL` | `ci.gitlabToken`, `GITLAB_TOKEN` or `CI_JOB_TOKEN` |
 
 ## GitHub Actions example
@@ -137,6 +137,47 @@ job) that builds `main` on push, for example running `./gradlew :app:storeExport
     The export comes from the latest `main`, which can be newer than the pull request's base. If the
     branch is behind `main`, the diff also shows `main`'s newer changes reversed. Rendering the base
     branch always compares against the exact merge base.
+
+## Runner sizing & CI providers
+
+Chameleon Store Studio detects CI environments automatically via `CI` and common provider variables
+(`GITHUB_ACTIONS`, `GITLAB_CI`, `TF_BUILD`, `JENKINS_URL`, `TEAMCITY_VERSION`, `BITRISE_IO`,
+`CIRCLECI`, `BUILDKITE`, `CM_BUILD_ID`, `CODEBUILD_BUILD_ID`).
+
+- **`maxParallelProcesses`** defaults to **`1` in CI** and **`2` locally**. Standard shared runners
+  (for example GitHub Actions `ubuntu-latest`, 2–4 vCPUs, 7–16 GB RAM) often run `storeRender` after
+  `jvmTest` or `bundleRelease`, while Gradle and Kotlin daemons are still alive in memory. Running a
+  single Layoutlib worker (`-Xmx2g`) avoids CPU contention and out-of-memory kills.
+- **`startupTimeout`** defaults to **`3m`** and covers cold Layoutlib startup (JVM boot, classpath,
+  fonts, Compose and resource initialization) until the **first** screenshot lands.
+- **`stallTimeout`** defaults to **`60s`** and applies **between screenshots** once the first image
+  has landed, keeping fast hang detection without aborting slow cold starts.
+
+On larger dedicated runners (8+ vCPUs, 16+ GB RAM), raise parallelism or tune timeouts per CI job
+using Gradle properties — no `build.gradle.kts` change required:
+
+```bash
+./gradlew :app:storeCi \
+  -PstoreStudio.rendering.maxParallelProcesses=2 \
+  -PstoreStudio.rendering.startupTimeout=3m \
+  -PstoreStudio.rendering.stallTimeout=60s \
+  -PstoreStudio.rendering.batchSize=40
+```
+
+| Runner profile | Recommended settings |
+|---|---|
+| Standard shared runner (`ubuntu-latest`, GitLab shared, Bitrise standard) | Default (`maxParallelProcesses=1`, `startupTimeout=3m`, `stallTimeout=60s`) |
+| Post-`bundleRelease` / heavy KMP classpath | `maxParallelProcesses=1`, `startupTimeout=3m` (or `4m`), `rendererJvmArgs=["-Xmx2g"]` |
+| Dedicated / large runner (8+ vCPUs, 16+ GB RAM) | `-PstoreStudio.rendering.maxParallelProcesses=2` (or `3`), `startupTimeout=3m` |
+
+!!! note "No `--refresh-dependencies` needed"
+    With released versions from Maven Central (for example `0.2.0`), do **not** pass
+    `--refresh-dependencies` in CI. It adds unnecessary network latency on every build.
+
+!!! note "Keep runner JDKs patched"
+    Chameleon Store Studio requires JDK 17+. On x86-64 CI runners, keep Temurin/OpenJDK 17 or 21
+    updated to current patch releases to receive JVM security fixes (for example OpenJDK
+    CVE-2026-114938).
 
 ## Caching
 

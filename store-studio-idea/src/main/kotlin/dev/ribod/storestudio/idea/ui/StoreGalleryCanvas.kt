@@ -5,7 +5,7 @@ import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.DefaultActionGroup
-import com.intellij.openapi.fileEditor.FileEditorManager
+import com.intellij.openapi.fileEditor.OpenFileDescriptor
 import com.intellij.openapi.ide.CopyPasteManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
@@ -581,7 +581,7 @@ public class StoreGalleryCanvas(
             },
             cardAction("Open Image in Editor") {
                 LocalFileSystem.getInstance().findFileByIoFile(card.imageFile)?.let { vf ->
-                    FileEditorManager.getInstance(project).openFile(vf, true)
+                    OpenFileDescriptor(project, vf).navigate(true)
                 }
             },
         )

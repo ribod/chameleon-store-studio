@@ -6,7 +6,7 @@ composeBom = "2026.05.01"
 activityCompose = "1.12.0"
 coreKtx = "1.18.0"
 lifecycleRuntimeKtx = "2.6.1"
-storeStudio = "0.1.0"
+storeStudio = "0.2.0"
 
 [libraries]
 androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "coreKtx" }

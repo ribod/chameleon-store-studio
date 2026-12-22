@@ -15,6 +15,7 @@ public abstract class dev/ribod/storestudio/gradle/dsl/AppStoreBuildOptions {
 	public final fun getProcessingTimeout ()Lorg/gradle/api/provider/Property;
 	public final fun getSubmitBetaReview ()Lorg/gradle/api/provider/Property;
 	public final fun getSubmitForReview ()Lorg/gradle/api/provider/Property;
+	public final fun getUploadTimeout ()Lorg/gradle/api/provider/Property;
 	public final fun getUseReleaseNotesAsWhatToTest ()Lorg/gradle/api/provider/Property;
 }
 
@@ -143,6 +144,7 @@ public abstract class dev/ribod/storestudio/gradle/dsl/RenderingOptions {
 	public final fun getRendererVersion ()Lorg/gradle/api/provider/Property;
 	public final fun getRobolectricVersion ()Lorg/gradle/api/provider/Property;
 	public final fun getStallTimeout ()Lorg/gradle/api/provider/Property;
+	public final fun getStartupTimeout ()Lorg/gradle/api/provider/Property;
 	public final fun getTimeout ()Lorg/gradle/api/provider/Property;
 }
 
@@ -299,6 +301,7 @@ public abstract class dev/ribod/storestudio/gradle/tasks/LayoutlibRenderTask : o
 	public abstract fun getResourceApk ()Lorg/gradle/api/file/ConfigurableFileCollection;
 	public abstract fun getSemanticsDir ()Lorg/gradle/api/file/DirectoryProperty;
 	public abstract fun getStallTimeout ()Lorg/gradle/api/provider/Property;
+	public abstract fun getStartupTimeout ()Lorg/gradle/api/provider/Property;
 	public abstract fun getStatusBar ()Lorg/gradle/api/provider/Property;
 	public abstract fun getTargets ()Lorg/gradle/api/provider/ListProperty;
 	public abstract fun getWorkDir ()Lorg/gradle/api/file/DirectoryProperty;
@@ -475,6 +478,7 @@ public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishAppStoreBin
 	public abstract fun getStoreLocales ()Lorg/gradle/api/provider/MapProperty;
 	public abstract fun getSubmitBetaReview ()Lorg/gradle/api/provider/Property;
 	public abstract fun getSubmitForReview ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUploadTimeout ()Lorg/gradle/api/provider/Property;
 	public abstract fun getUseReleaseNotesAsWhatToTest ()Lorg/gradle/api/provider/Property;
 	public final fun publish ()V
 	public final fun setBetaGroupOption (Ljava/util/List;)V
@@ -484,6 +488,7 @@ public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishAppStoreBin
 	public final fun setPublishDryRunOption (Z)V
 	public final fun setSubmitBetaReviewOption (Z)V
 	public final fun setSubmitForReviewOption (Z)V
+	public final fun setUploadTimeoutOption (Ljava/lang/String;)V
 }
 
 public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishAppStoreTask : org/gradle/api/DefaultTask {
@@ -516,6 +521,7 @@ public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishAppStoreTas
 	public abstract fun getStoreLocales ()Lorg/gradle/api/provider/MapProperty;
 	public abstract fun getSubmitBetaReview ()Lorg/gradle/api/provider/Property;
 	public abstract fun getSubmitForReview ()Lorg/gradle/api/provider/Property;
+	public abstract fun getUploadTimeout ()Lorg/gradle/api/provider/Property;
 	public abstract fun getUseReleaseNotesAsWhatToTest ()Lorg/gradle/api/provider/Property;
 	public final fun publish ()V
 	public final fun setBetaGroupOption (Ljava/util/List;)V
@@ -527,6 +533,7 @@ public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishAppStoreTas
 	public final fun setPublishDryRunOption (Z)V
 	public final fun setSubmitBetaReviewOption (Z)V
 	public final fun setSubmitForReviewOption (Z)V
+	public final fun setUploadTimeoutOption (Ljava/lang/String;)V
 }
 
 public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishPlayBinaryTask : org/gradle/api/DefaultTask {
@@ -639,6 +646,7 @@ public abstract class dev/ribod/storestudio/gradle/tasks/StorePublishTask : org/
 	public abstract fun getAscProcessingTimeout ()Lorg/gradle/api/provider/Property;
 	public abstract fun getAscSubmitBetaReview ()Lorg/gradle/api/provider/Property;
 	public abstract fun getAscSubmitForReview ()Lorg/gradle/api/provider/Property;
+	public abstract fun getAscUploadTimeout ()Lorg/gradle/api/provider/Property;
 	public abstract fun getAscUseReleaseNotesAsWhatToTest ()Lorg/gradle/api/provider/Property;
 	public abstract fun getCliParts ()Lorg/gradle/api/provider/Property;
 	public abstract fun getDryRun ()Lorg/gradle/api/provider/Property;

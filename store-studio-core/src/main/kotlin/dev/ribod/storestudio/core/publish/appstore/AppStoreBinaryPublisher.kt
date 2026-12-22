@@ -114,7 +114,7 @@ internal suspend fun uploadAndDistributeIpaBuild(
                     raf.readFully(it)
                 }
             }
-            val resp = api.executeUploadOperation(op, chunk)
+            val resp = api.executeUploadOperation(op, chunk, r.uploadTimeoutMs)
             if (resp is ApiResponse.Failure) {
                 return resp.failure(
                     "upload IPA chunk at offset ${op.offset}",
@@ -231,8 +231,10 @@ public suspend fun AppStorePublisher.publishBinary(
     val version = validated.version
     val build = validated.buildNumber
 
-    val hasCreds = !request.keyId.isNullOrBlank() && !request.issuerId.isNullOrBlank() &&
-        !request.privateKey.isNullOrBlank()
+    val keyId = request.keyId?.takeIf { it.isNotBlank() }
+    val issuerId = request.issuerId?.takeIf { it.isNotBlank() }
+    val privateKey = request.privateKey?.takeIf { it.isNotBlank() }
+    val hasCreds = keyId != null && issuerId != null && privateKey != null
     val plan = buildString {
         appendLine("IPA: ${ipa.name} (${ipa.length()} bytes)")
         appendLine("Bundle ID: ${request.bundleId}  Platform: ${request.platform}")
@@ -273,7 +275,7 @@ public suspend fun AppStorePublisher.publishBinary(
     }
 
     // The JWT lives 20 min but processing can take longer; AppStoreTokens renews it before it expires.
-    val tokens = AppStoreTokens(request.keyId!!, request.issuerId!!, request.privateKey!!)
+    val tokens = AppStoreTokens(keyId, issuerId, privateKey)
     fun freshToken() = tokens.fresh()
 
     val appId = when (val r = api.findApps(freshToken(), request.bundleId)) {

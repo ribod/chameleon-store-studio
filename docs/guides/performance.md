@@ -30,8 +30,8 @@ would do anyway.
 
 | Situation | Change |
 |---|---|
-| Many images and plenty of RAM | Raise `rendering.maxParallelProcesses` to 3–4. |
-| CI runner with little memory | `maxParallelProcesses = 1`, smaller `batchSize`. |
+| Many images and plenty of RAM | Raise `rendering.maxParallelProcesses` (or pass `-PstoreStudio.rendering.maxParallelProcesses=3`). |
+| CI runner with little memory | Default is already `1` worker in CI (`startupTimeout = 3m`, `stallTimeout = 60s`). Lower `batchSize` if needed. |
 | Out-of-memory in renderers | Raise `rendererJvmArgs` to `-Xmx3g`. |
 | Slow fallback renders | Find the screens with the `ROBOLECTRIC` badge and make them render in Layoutlib (usually by passing sample state). |
 | Only working on one feature | Run the task on that module: `./gradlew :feature:foryou:storeExport`. |

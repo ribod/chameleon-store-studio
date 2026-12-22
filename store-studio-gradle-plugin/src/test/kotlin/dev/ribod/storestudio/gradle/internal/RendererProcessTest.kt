@@ -30,6 +30,33 @@ object FakeRenderer {
                     """"error":{"status":"SUCCESS","brokenClasses":[],"missingClasses":[],"problems":[]}}]}""",
             )
 
+            "slow-startup" -> {
+                Thread.sleep(700)
+                results.writeText(
+                    """{"screenshotResults":[{"previewId":"a","imagePath":"a.png",""" +
+                        """"error":{"status":"SUCCESS","brokenClasses":[],"missingClasses":[],"problems":[]}}]}""",
+                )
+            }
+
+            // Like the real renderer: one image at a time, the results only at the end of the batch
+            "images-then-results" -> {
+                for (id in listOf("a", "b", "c", "d")) {
+                    Thread.sleep(400)
+                    results.resolveSibling("${id}_0.png").writeText("png")
+                }
+                results.writeText(
+                    listOf("a", "b", "c", "d").joinToString(
+                        prefix = """{"screenshotResults":[""",
+                        postfix = "]}",
+                    ) { """{"previewId":"$it","imagePath":"${it}_0.png"}""" },
+                )
+            }
+
+            "mid-batch-stall" -> {
+                results.resolveSibling("a_0.png").writeText("png")
+                Thread.sleep(60_000)
+            }
+
             "hang" -> Thread.sleep(60_000)
         }
     }
@@ -71,6 +98,7 @@ class RendererProcessTest {
             awaitRenderer(
                 process,
                 out,
+                tempDir.root,
                 setOf("a"),
                 Duration.ofSeconds(30),
                 Duration.ofSeconds(30),
@@ -89,13 +117,98 @@ class RendererProcessTest {
             awaitRenderer(
                 process,
                 out,
+                tempDir.root,
                 setOf("a"),
                 Duration.ofMillis(500),
                 Duration.ofSeconds(30),
                 100,
             )
         assertNotNull(failure)
-        assertTrue(failure!!.startsWith("stalled"))
+        assertTrue(failure!!.startsWith("timed out during startup"))
+        process.waitFor()
+        assertFalse(process.isAlive)
+    }
+
+    @Test
+    fun slowStartupWithinStartupTimeoutSucceedsEvenWhenExceedingStallTimeout() {
+        val out = tempDir.newFile()
+        out.delete()
+        val process = start("slow-startup", out)
+        val failure = awaitRenderer(
+            process = process,
+            resultsFile = out,
+            imagesDir = tempDir.root,
+            wantedIds = setOf("a"),
+            stallTimeout = Duration.ofMillis(300),
+            totalTimeout = Duration.ofSeconds(30),
+            pollMs = 100,
+            startupTimeout = Duration.ofSeconds(10),
+        )
+        assertNull(failure)
+        assertEquals(1, readLayoutlibResults(out).size)
+    }
+
+    @Test
+    fun hungStartupExceedingStartupTimeoutIsKilledAndReported() {
+        val out = tempDir.newFile()
+        out.delete()
+        val process = start("hang", out)
+        val failure = awaitRenderer(
+            process = process,
+            resultsFile = out,
+            imagesDir = tempDir.root,
+            wantedIds = setOf("a"),
+            stallTimeout = Duration.ofSeconds(10),
+            totalTimeout = Duration.ofSeconds(30),
+            pollMs = 100,
+            startupTimeout = Duration.ofMillis(500),
+        )
+        assertNotNull(failure)
+        assertTrue(
+            "Expected startup timeout message, got: $failure",
+            failure!!.startsWith("timed out during startup"),
+        )
+        process.waitFor()
+        assertFalse(process.isAlive)
+    }
+
+    @Test
+    fun batchLongerThanStartupTimeoutSucceedsWhileImagesKeepLanding() {
+        val out = File(tempDir.root, "results.json")
+        val failure = awaitRenderer(
+            process = start("images-then-results", out),
+            resultsFile = out,
+            imagesDir = tempDir.root,
+            wantedIds = setOf("a", "b", "c", "d"),
+            stallTimeout = Duration.ofMillis(1300),
+            totalTimeout = Duration.ofSeconds(30),
+            pollMs = 100,
+            startupTimeout = Duration.ofMillis(1300),
+        )
+        assertNull(failure)
+        assertEquals(4, readLayoutlibResults(out).size)
+    }
+
+    @Test
+    fun stallAfterFirstResultUsesStallTimeoutInsteadOfStartupTimeout() {
+        val out = tempDir.newFile()
+        out.delete()
+        val process = start("mid-batch-stall", out)
+        val failure = awaitRenderer(
+            process = process,
+            resultsFile = out,
+            imagesDir = tempDir.root,
+            wantedIds = setOf("a", "b"),
+            stallTimeout = Duration.ofMillis(400),
+            totalTimeout = Duration.ofSeconds(30),
+            pollMs = 100,
+            startupTimeout = Duration.ofSeconds(10),
+        )
+        assertNotNull(failure)
+        assertTrue(
+            "Expected stall message, got: $failure",
+            failure!!.startsWith("stalled"),
+        )
         process.waitFor()
         assertFalse(process.isAlive)
     }

@@ -2,6 +2,7 @@ package dev.ribod.storestudio.gradle.tasks
 
 import org.gradle.api.GradleException
 import org.gradle.testfixtures.ProjectBuilder
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -9,6 +10,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.TemporaryFolder
 import java.io.File
+import java.time.Duration
 
 class StorePublishBinaryTasksTest {
 
@@ -36,6 +38,14 @@ class StorePublishBinaryTasksTest {
             assertFalse(name, "storeValidate" in deps || "exportStoreAssets" in deps)
         }
         assertTrue(p.tasks.findByName("storePublishBinary") != null)
+    }
+
+    @Test
+    fun uploadTimeoutOptionOfStorePublishAppliesToBothStores() {
+        val task = project().tasks.getByName("storePublish") as StorePublishTask
+        task.setUploadTimeoutOption("30m")
+        assertEquals(Duration.ofMinutes(30), task.playUploadTimeout.get())
+        assertEquals(Duration.ofMinutes(30), task.ascUploadTimeout.get())
     }
 
     @Test
@@ -120,5 +130,23 @@ class StorePublishBinaryTasksTest {
         t.useReleaseNotesAsWhatToTest.set(false)
         t.dryRun.set(true)
         t.publish()
+    }
+
+    @Test
+    fun missingAgpMappingIsIgnoredWhileExplicitMissingMappingFails() {
+        val aab = tempDir.newFile("app.aab")
+        val missingAgpMapping = File(tempDir.root, "no-r8-mapping.txt")
+        val t = play(project())
+        t.packageName.set("com.example.app")
+        t.releaseFiles.from(aab)
+        t.agpMapping.set(missingAgpMapping)
+        t.dryRun.set(true)
+        t.useReleaseNotes.set(false)
+        t.publish()
+
+        val explicitMissing = File(tempDir.root, "explicit-missing-mapping.txt")
+        t.mappingFile.set(explicitMissing)
+        val err = assertThrows(GradleException::class.java) { t.publish() }
+        assertTrue(err.message!!.contains("File does not exist"))
     }
 }

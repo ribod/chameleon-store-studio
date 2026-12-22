@@ -9,13 +9,19 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
+if [ -x ".venv/bin/zensical" ]; then
+  ZENSICAL=".venv/bin/zensical"
+else
+  ZENSICAL="zensical"
+fi
+
 case "${1:-build}" in
   build)
     rm -rf site
-    zensical build --strict
+    "$ZENSICAL" build --strict
     ;;
   serve)
-    zensical serve
+    "$ZENSICAL" serve
     ;;
   *)
     echo "Usage: $0 [build|serve]" >&2

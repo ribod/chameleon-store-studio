@@ -11,7 +11,6 @@ kotlin {
     if (iosTargetsEnabled) {
         iosArm64()
         iosSimulatorArm64()
-        iosX64()
     }
 }
 

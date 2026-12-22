@@ -19,6 +19,8 @@
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
+    <!-- Restricts Marketplace compatibility to IntelliJ IDEA and Android Studio -->
+    <depends>com.intellij.modules.java</depends>
     <!-- Optional: jumping to @StoreScreenshot composables via Kotlin PSI.
          Keeping it optional allows the plugin to load in any IDE regardless of bundled Kotlin plugin versions. -->
     <depends optional="true" config-file="storestudio-kotlin.xml">org.jetbrains.kotlin</depends>
@@ -36,7 +38,11 @@
     </extensionPoints>
 
     <extensions defaultExtensionNs="com.intellij">
-        <notificationGroup id="Compose Store Studio" displayName="Chameleon Store Studio" displayType="BALLOON"/>
+        <notificationGroup
+            id="Compose Store Studio"
+            key="notification.group.storeStudio"
+            bundle="messages.StoreStudioBundle"
+            displayType="BALLOON"/>
 
         <toolWindow
             id="Store Studio"

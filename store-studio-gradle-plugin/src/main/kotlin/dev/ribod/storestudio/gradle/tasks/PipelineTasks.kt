@@ -398,7 +398,9 @@ public abstract class StorePublishPlayTask : DefaultTask() {
                 inAppUpdatePriority = inAppUpdatePriority.orNull,
                 releaseName = blankToNull(releaseName.orNull),
                 releaseNotesByLocale = notes,
-                mappingFile = (mappingFile.orNull ?: agpMapping.orNull)?.asFile,
+                mappingFile = mappingFile.orNull?.asFile ?: agpMapping.orNull?.asFile?.takeIf {
+                    it.isFile
+                },
                 debugSymbolsFile = debugSymbols.orNull?.asFile,
                 changesNotSentForReview = changesNotSentForReview.getOrElse(false),
                 existingEditId = blankToNull(existingEditId.orNull),
@@ -480,6 +482,10 @@ public abstract class StorePublishAppStoreTask : DefaultTask() {
     @get:Input
     @get:Optional
     public abstract val processingTimeout: Property<Duration>
+
+    @get:Input
+    @get:Optional
+    public abstract val uploadTimeout: Property<Duration>
 
     @get:InputDirectory
     @get:Optional
@@ -612,7 +618,18 @@ public abstract class StorePublishAppStoreTask : DefaultTask() {
         submitBetaReview.set(enabled)
     }
 
-    @Option(option = "submit-for-review", description = "Submit the build for App Store review.")
+    @Option(
+        option = "upload-timeout",
+        description = "Timeout per IPA chunk upload (e.g. 5m, 300s, PT5M).",
+    )
+    public fun setUploadTimeoutOption(value: String) {
+        uploadTimeout.set(parseUploadTimeout(value))
+    }
+
+    @Option(
+        option = "submit-for-review",
+        description = "Submit the build for App Store review.",
+    )
     public fun setSubmitForReviewOption(enabled: Boolean) {
         submitForReview.set(enabled)
     }
@@ -715,6 +732,8 @@ public abstract class StorePublishAppStoreTask : DefaultTask() {
                 dryRun = isDryRun,
                 pollIntervalMs = pollInterval.map { it.toMillis() }.getOrElse(15_000L),
                 processingTimeoutMs = processingTimeout.map { it.toMillis() }.getOrElse(3_600_000L),
+                uploadTimeoutMs = uploadTimeout.map { it.toMillis() }
+                    .getOrElse(AppStoreBinaryPublishRequest.DEFAULT_UPLOAD_TIMEOUT_MS),
             )
         } else {
             null

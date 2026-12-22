@@ -9,6 +9,7 @@ import dev.ribod.storestudio.core.publish.appstore.publishBinary
 import dev.ribod.storestudio.core.publish.play.PlayBinaryPublishRequest
 import dev.ribod.storestudio.core.publish.play.PlayReleaseStatus
 import dev.ribod.storestudio.core.publish.play.PlayStorePublisher
+import dev.ribod.storestudio.gradle.internal.parseDurationOption
 import kotlinx.coroutines.runBlocking
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
@@ -44,22 +45,8 @@ internal fun parsePlayReleaseStatus(value: String): PlayReleaseStatus {
 
 internal fun blankToNull(value: String?): String? = value?.trim()?.ifEmpty { null }
 
-internal fun parseUploadTimeout(value: String): Duration {
-    val trimmed = value.trim()
-    return trimmed.toLongOrNull()?.let { Duration.ofSeconds(it) }
-        ?: Regex("(\\d+)([ms])", RegexOption.IGNORE_CASE).matchEntire(trimmed)?.let {
-            val n = it.groupValues[1].toLong()
-            if (it.groupValues[2].equals("m", ignoreCase = true)) {
-                Duration.ofMinutes(n)
-            } else {
-                Duration.ofSeconds(n)
-            }
-        }
-        ?: runCatching { Duration.parse(trimmed) }.getOrNull()
-        ?: throw GradleException(
-            "Store Studio: Invalid --upload-timeout '$value'. Use e.g. 2m, 120s, or PT2M.",
-        )
-}
+internal fun parseUploadTimeout(value: String): Duration =
+    parseDurationOption(value, "--upload-timeout")
 
 /**
  * Uploads the app binary (AAB) to a Google Play track. Independent of the asset export and
@@ -294,7 +281,9 @@ public abstract class StorePublishPlayBinaryTask : DefaultTask() {
             inAppUpdatePriority = inAppUpdatePriority.orNull,
             releaseName = blankToNull(releaseName.orNull),
             releaseNotesByLocale = notes,
-            mappingFile = (mappingFile.orNull ?: agpMapping.orNull)?.asFile,
+            mappingFile = mappingFile.orNull?.asFile ?: agpMapping.orNull?.asFile?.takeIf {
+                it.isFile
+            },
             debugSymbolsFile = debugSymbols.orNull?.asFile,
             changesNotSentForReview = changesNotSentForReview.getOrElse(false),
             existingEditId = blankToNull(existingEditId.orNull),
@@ -367,6 +356,10 @@ public abstract class StorePublishAppStoreBinaryTask : DefaultTask() {
     @get:Optional
     public abstract val processingTimeout: Property<Duration>
 
+    @get:Input
+    @get:Optional
+    public abstract val uploadTimeout: Property<Duration>
+
     @get:InputDirectory
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -424,6 +417,14 @@ public abstract class StorePublishAppStoreBinaryTask : DefaultTask() {
         submitForReview.set(enabled)
     }
 
+    @Option(
+        option = "upload-timeout",
+        description = "Timeout per IPA chunk upload (e.g. 5m, 300s, PT5M).",
+    )
+    public fun setUploadTimeoutOption(value: String) {
+        uploadTimeout.set(parseUploadTimeout(value))
+    }
+
     @Option(option = "publish-dry-run", description = "Validates without uploading.")
     public fun setPublishDryRunOption(enabled: Boolean) {
         dryRun.set(enabled)
@@ -469,6 +470,8 @@ public abstract class StorePublishAppStoreBinaryTask : DefaultTask() {
             dryRun = dryRun.getOrElse(false) || dryRunFromProperties.getOrElse(false),
             pollIntervalMs = pollInterval.map { it.toMillis() }.getOrElse(15_000L),
             processingTimeoutMs = processingTimeout.map { it.toMillis() }.getOrElse(3_600_000L),
+            uploadTimeoutMs = uploadTimeout.map { it.toMillis() }
+                .getOrElse(AppStoreBinaryPublishRequest.DEFAULT_UPLOAD_TIMEOUT_MS),
         )
         runAppStoreBinaryPublish(logger, request)
     }

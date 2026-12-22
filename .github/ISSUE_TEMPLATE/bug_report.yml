@@ -36,6 +36,6 @@ body:
     attributes:
       label: Versions
       description: Store Studio, Gradle, AGP, Kotlin, KSP and, for the IDE plugin, the IDE version.
-      placeholder: "Store Studio 0.1.0, Gradle 9.3.1, AGP 9.1.1, Kotlin 2.4.10, KSP 2.3.12"
+      placeholder: "Store Studio 0.2.0, Gradle 9.3.1, AGP 9.1.1, Kotlin 2.4.10, KSP 2.3.12"
     validations:
       required: true

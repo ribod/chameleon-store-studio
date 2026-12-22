@@ -353,6 +353,7 @@ public interface AppStorePublisherApi : AutoCloseable {
     public suspend fun executeUploadOperation(
         operation: AscUploadOperation,
         chunkBytes: ByteArray,
+        timeoutMs: Long = AppStoreBinaryPublishRequest.DEFAULT_UPLOAD_TIMEOUT_MS,
     ): ApiResponse<Unit>
 
     public suspend fun commitScreenshot(

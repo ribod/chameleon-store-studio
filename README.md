@@ -68,7 +68,7 @@ Store Studio adds its libraries and the KSP processor for you.
 // build.gradle.kts (root)
 plugins {
     id("com.google.devtools.ksp") version "2.3.12" apply false
-    id("dev.ribod.storestudio") version "0.1.0" apply false
+    id("dev.ribod.storestudio") version "0.2.0" apply false
 }
 
 // app/build.gradle.kts
@@ -182,8 +182,7 @@ modules: the application module merges them all.
 The **Store Studio** tool window for Android Studio and IntelliJ IDEA shows the gallery with filters
 and badges, a store listing preview, the diff and validation results. Double-click any image to open
 its composable. Install it from the
-[GitHub releases](https://github.com/ribod/chameleon-store-studio/releases) until it's available on the
-JetBrains Marketplace. [IDE Plugin](https://ribod.github.io/chameleon-store-studio/ide/)
+[JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36202-chameleon-store-studio). [IDE Plugin](https://ribod.github.io/chameleon-store-studio/ide/)
 
 ## Documentation
 

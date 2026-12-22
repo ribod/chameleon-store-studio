@@ -2,7 +2,6 @@ import dev.ribod.storestudio.buildlogic.iosTargetsEnabled
 
 plugins {
     alias(libs.plugins.dev.ribod.storestudio.kmp.library)
-    alias(libs.plugins.compose.multiplatform)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.dev.ribod.storestudio.publish)
 }

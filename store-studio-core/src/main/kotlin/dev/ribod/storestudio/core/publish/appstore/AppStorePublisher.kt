@@ -16,6 +16,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.plugins.timeout
 import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.header
 import io.ktor.client.request.request
@@ -776,9 +777,14 @@ public class KtorAppStorePublisherApi(
     override suspend fun executeUploadOperation(
         operation: AscUploadOperation,
         chunkBytes: ByteArray,
+        timeoutMs: Long,
     ): ApiResponse<Unit> = try {
         val response = client.request(operation.url) {
             this.method = HttpMethod.parse(operation.method)
+            timeout {
+                requestTimeoutMillis = timeoutMs
+                socketTimeoutMillis = timeoutMs
+            }
             for (hdr in operation.requestHeaders) {
                 header(hdr.name, hdr.value)
             }

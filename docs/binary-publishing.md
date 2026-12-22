@@ -46,6 +46,11 @@ The service account needs permission to release to tracks in the Play Console. T
 API key needs the App Manager role, as described in [Publishing](publishing.md#app-store-connect).
 Never commit them.
 
+!!! warning "Never pass secrets as string literals in the DSL"
+    Passing credentials as literal strings in `build.gradle.kts` serializes them into Gradle's
+    configuration cache on disk. Always supply secrets through environment variables or
+    `providers.environmentVariable(...)`.
+
 ## Google Play
 
 ```kotlin title="app/build.gradle.kts"
@@ -71,7 +76,8 @@ the mapping and native debug symbols for each new version code, sets the release
 rollout fraction, in-app update priority, name, release notes and retained version codes), and
 validates the edit. Then it commits the edit. If anything fails after the edit was created, Store
 Studio deletes that edit, so the track is left as it was. With `existingEditId`, Store Studio stages
-into an edit you opened and never commits it.
+into an edit you opened and never commits it, reporting status **`STAGED`** (rather than `COMMITTED`)
+so CI logs clearly reflect that the edit remains open.
 
 Release notes come from the store metadata: `<locale>/play/release_notes.txt`, sent for every locale
 that has one (500 characters maximum). See [Store Metadata](metadata.md).
@@ -87,7 +93,7 @@ that has one (500 characters maximum). See [Store Metadata](metadata.md).
 | `googlePlay.release.releaseName` | `--release-name=<name>` | unset | Name of the release shown in the Play Console. |
 | `googlePlay.release.mappingFile` | `--mapping-file=<path>` | AGP mapping of `variant` | R8 or ProGuard mapping file to upload for each new version code. |
 | `googlePlay.release.debugSymbols` | | unset | Native debug symbols archive. |
-| `googlePlay.release.existingEditId` | `--existing-edit-id=<id>` | unset | Stage into this open edit. Store Studio does not commit it. |
+| `googlePlay.release.existingEditId` | `--existing-edit-id=<id>` | unset | Stage into this open edit. Store Studio does not commit it and reports status `STAGED`. |
 | `googlePlay.release.retainVersionCodes` | | empty | Earlier version codes to keep in the release. |
 | `googlePlay.release.uploadTimeout` | `--upload-timeout=<duration>` | `2m` | Timeout for each upload. |
 | `googlePlay.release.useReleaseNotes` | | `true` | Send the release notes of the store metadata. |
@@ -95,7 +101,8 @@ that has one (500 characters maximum). See [Store Metadata](metadata.md).
 | `googlePlay.packageName` | | Android namespace | Application id on Google Play. There is no CLI flag on the binary tasks. |
 
 `--publish-dry-run` validates the upload with Google Play and then aborts the edit. Without
-credentials, a dry run only checks the configuration and the files, and says so in the report.
+credentials, a dry run only checks the configuration and the files, and says so in the report. The same
+happens with `existingEditId`: a dry run never touches an edit that you opened.
 
 !!! tip "Staging without releasing"
     Open an edit in the Play Console or with the API, pass its id with `--existing-edit-id`, and
@@ -158,6 +165,7 @@ version whose version string matches the build, created in App Store Connect fir
 | `appStore.build.useReleaseNotesAsWhatToTest` | | `true` | Use the App Store release notes as *What to Test*. |
 | `appStore.build.pollInterval` | | `15s` | Interval between processing checks. |
 | `appStore.build.processingTimeout` | | `1h` | Maximum wait for processing. The upload may still finish after a timeout. |
+| `appStore.build.uploadTimeout` | `--upload-timeout=<duration>` | `5m` | Timeout per chunk when uploading the IPA. |
 
 With `--publish-dry-run` and credentials, Store Studio finds the app and resolves the beta groups, but
 uploads nothing. Without credentials, the dry run only reads the IPA and reports the version it would

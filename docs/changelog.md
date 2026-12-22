@@ -1,5 +1,46 @@
 # Change Log
 
+## 0.2.0 — 2026-12-21
+
+More reliable rendering in CI, safer publishing and a smaller Maven Central footprint.
+
+### Breaking changes
+- `store-studio-annotations` no longer publishes the Intel iOS simulator target. Remove `iosX64()` from
+  the modules that use it; `iosArm64` and `iosSimulatorArm64` are still supported.
+- `store-studio-testing` no longer exposes `store-studio-core`. If you used core classes through it, add
+  `store-studio-core` as a dependency yourself.
+
+### Rendering and CI
+- New `startupTimeout` (`3m`, or `stallTimeout` if higher) for the first screenshot of each renderer.
+  `stallTimeout` (`60s`) now applies only between screenshots, so a cold start on a slow CI runner is no
+  longer stopped too early.
+- `maxParallelProcesses` defaults to `1` in CI and `2` locally.
+- New Gradle properties to tune a single run:
+  `-PstoreStudio.rendering.{maxParallelProcesses,batchSize,startupTimeout,stallTimeout}`.
+- `storeCi` honors `GITHUB_API_URL`, for GitHub Enterprise Server.
+- The Robolectric fallback refuses to write images outside its output directory.
+- New CI guide with runner sizing and troubleshooting: [CI/CD](ci.md).
+
+### Publishing
+- A dry run with `existingEditId` no longer uploads anything to that Google Play edit.
+- Staging into an `existingEditId` reports `STAGED` instead of `COMMITTED`.
+- Release builds without minification no longer need a mapping file.
+- New `appStore.build.uploadTimeout` (`5m`) for each IPA chunk. `--upload-timeout` sets it too; on
+  `storePublish` the option applies to both stores.
+
+### Reports and KSP
+- Reports with `ReportImageMode.FULL` reject images over 20 MiB and fail above 200 MiB in total. The
+  gallery and the listing preview warn above 50 MiB.
+- The KSP processor warns when `storeStudio.modulePath` or `storeStudio.projectRootDir` is missing or
+  blank.
+
+### IDE plugin
+- Available on the [JetBrains Marketplace](https://plugins.jetbrains.com/plugin/36202-chameleon-store-studio).
+- No Plugin Verifier warnings on IntelliJ IDEA 2024.2–2026.3 and Android Studio 2024.2–2026.2.
+
+### Distribution
+- Each release uploads 288 files to Maven Central instead of 800, without empty resource archives.
+
 ## 0.1.0 — 2026-11-16
 
 First public release. Experimental.

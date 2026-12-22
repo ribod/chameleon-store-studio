@@ -9,6 +9,7 @@ import dev.ribod.storestudio.gradle.internal.LayoutlibPlatform
 import dev.ribod.storestudio.gradle.internal.RendererProcessSlots
 import dev.ribod.storestudio.gradle.internal.StoreStudioRootDirArgumentProvider
 import dev.ribod.storestudio.gradle.internal.UnpackLayoutlibTransform
+import dev.ribod.storestudio.gradle.internal.isCiEnvironment
 import dev.ribod.storestudio.gradle.tasks.ExportStoreDiffHtmlTask
 import dev.ribod.storestudio.gradle.tasks.ExportStoreGalleryHtmlTask
 import dev.ribod.storestudio.gradle.tasks.ExportStoreListingPreviewHtmlTask
@@ -68,6 +69,9 @@ public class StoreStudioPlugin : Plugin<Project> {
         extension.reports.appName.convention(project.provider { project.name })
         extension.ci.commentMarker.convention(
             "<!-- STORE_STUDIO_DIFF_COMMENT ${project.isolated.rootProject.name}${project.path} -->",
+        )
+        extension.rendering.maxParallelProcesses.convention(
+            isCiEnvironment(project.providers).map { if (it) 1 else 2 },
         )
 
         // Set up decoupled Layoutlib configurations and artifacts

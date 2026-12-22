@@ -9,7 +9,7 @@ pluginManagement {
         id("org.jetbrains.kotlin.plugin.compose") version v("compat.kotlin", "2.4.20")
         id("com.google.devtools.ksp") version v("compat.ksp", "2.3.12")
         // Keep in step with `version` in the root gradle.properties
-        id("dev.ribod.storestudio") version v("storeStudio.version", "0.1.0")
+        id("dev.ribod.storestudio") version v("storeStudio.version", "0.2.0")
     }
 }
 dependencyResolutionManagement {

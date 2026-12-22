@@ -31,10 +31,15 @@ public data class AppStoreBinaryPublishRequest(
     public val dryRun: Boolean = false,
     public val pollIntervalMs: Long = 15_000L,
     public val processingTimeoutMs: Long = 60L * 60L * 1000L,
+    public val uploadTimeoutMs: Long = DEFAULT_UPLOAD_TIMEOUT_MS,
 ) {
     override fun toString(): String =
         "AppStoreBinaryPublishRequest(bundleId=$bundleId, keyId=$keyId, privateKey=***, " +
             "ipaFile=$ipaFile, dryRun=$dryRun)"
+
+    public companion object {
+        public const val DEFAULT_UPLOAD_TIMEOUT_MS: Long = 5 * 60 * 1000L
+    }
 }
 
 public data class AppStoreBinaryPublishOutcome(

@@ -119,7 +119,13 @@ public class PlayStorePublisher(private val api: PlayPublisherApi) : AutoCloseab
             binary = request.binary,
         )
 
-        if (request.dryRun && request.serviceAccountJson.isNullOrBlank()) {
+        // Validating means uploading into the edit, so a dry run never uses an existing one
+        if (request.dryRun &&
+            (
+                request.serviceAccountJson.isNullOrBlank() ||
+                    request.binary?.existingEditId != null
+                )
+        ) {
             val report = formatPlanReport(initialPlan)
             return ApiResponse.Success(
                 PlayPublishOutcome(
@@ -312,15 +318,20 @@ public class PlayStorePublisher(private val api: PlayPublisherApi) : AutoCloseab
                     }
                 }
                 rollbackRequired = false
+                val finalStatus = if (ownsEdit) {
+                    PlayPublishStatus.COMMITTED
+                } else {
+                    PlayPublishStatus.STAGED
+                }
                 val finalPlan = initialPlan.copy(
                     editId = editId,
-                    status = PlayPublishStatus.COMMITTED,
+                    status = finalStatus,
                     warnings = trackWarnings.toList(),
                     versionCodes = stagedVersionCodes,
                 )
                 return ApiResponse.Success(
                     PlayPublishOutcome(
-                        status = PlayPublishStatus.COMMITTED,
+                        status = finalStatus,
                         editId = editId,
                         plan = finalPlan,
                         formattedReport = formatPlanReport(finalPlan),
@@ -354,6 +365,7 @@ public class PlayStorePublisher(private val api: PlayPublisherApi) : AutoCloseab
         sb.appendLine(border)
         val modeStr = when (plan.status) {
             PlayPublishStatus.COMMITTED -> "Published Successfully"
+            PlayPublishStatus.STAGED -> "Staged (Not Committed)"
             PlayPublishStatus.DRY_RUN_LOCAL -> "Publish Plan (Offline Dry Run)"
             PlayPublishStatus.DRY_RUN_VALIDATED -> "Publish Plan (Validated Dry Run)"
             PlayPublishStatus.FAILED -> "Publish Failed"
@@ -400,14 +412,21 @@ public class PlayStorePublisher(private val api: PlayPublisherApi) : AutoCloseab
             sb.appendLine("  ⚠ $warning")
         }
         sb.appendLine(border)
-        if (plan.status == PlayPublishStatus.DRY_RUN_LOCAL) {
-            sb.appendLine(
-                "Offline dry-run complete. Configure credentials to validate with Google Play.",
+        when (plan.status) {
+            PlayPublishStatus.DRY_RUN_LOCAL -> sb.appendLine(
+                offlineDryRunMessage(plan.binary?.existingEditId),
             )
-        } else if (plan.status == PlayPublishStatus.DRY_RUN_VALIDATED) {
-            sb.appendLine(
+
+            PlayPublishStatus.DRY_RUN_VALIDATED -> sb.appendLine(
                 "Remote dry-run validated successfully with Google Play. Edit aborted.",
             )
+
+            PlayPublishStatus.STAGED -> sb.appendLine(
+                "Changes were staged in edit ${plan.editId} and NOT committed; " +
+                    "commit that edit yourself to release.",
+            )
+
+            else -> Unit
         }
         return sb.toString().trimEnd()
     }

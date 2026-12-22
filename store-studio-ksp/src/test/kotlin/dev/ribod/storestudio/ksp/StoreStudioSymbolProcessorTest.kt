@@ -4,6 +4,7 @@ import com.google.devtools.ksp.processing.CodeGenerator
 import com.google.devtools.ksp.processing.Dependencies
 import com.google.devtools.ksp.processing.KSPLogger
 import com.google.devtools.ksp.processing.Resolver
+import com.google.devtools.ksp.processing.SymbolProcessorEnvironment
 import com.google.devtools.ksp.symbol.FileLocation
 import com.google.devtools.ksp.symbol.KSAnnotated
 import com.google.devtools.ksp.symbol.KSAnnotation
@@ -502,6 +503,42 @@ class StoreStudioSymbolProcessorTest {
         assertEquals("com.store.Screens_androidKt.Shot", fqnFor("Screens.android.kt"))
         assertEquals("com.store.My_screensKt.Shot", fqnFor("my-screens.kt"))
         assertEquals("com.store._1screensKt.Shot", fqnFor("1screens.kt"))
+    }
+
+    @Test
+    fun providerWarnsWhenOptionsAreMissingOrBlankAndSilentWhenProvided() {
+        fun createWith(options: Map<String, String>): FakeLogger {
+            val logger = FakeLogger()
+            val env = SymbolProcessorEnvironment(
+                options = options,
+                kotlinVersion = KotlinVersion.CURRENT,
+                codeGenerator = FakeCodeGenerator(),
+                logger = logger,
+            )
+            StoreStudioSymbolProcessorProvider().create(env)
+            return logger
+        }
+
+        val missing = createWith(emptyMap())
+        assertEquals(2, missing.warnings.size)
+        assertTrue(missing.warnings.any { it.contains("storeStudio.modulePath") })
+        assertTrue(missing.warnings.any { it.contains("storeStudio.projectRootDir") })
+
+        val blank = createWith(
+            mapOf(
+                "storeStudio.modulePath" to "   ",
+                "storeStudio.projectRootDir" to "",
+            ),
+        )
+        assertEquals(2, blank.warnings.size)
+
+        val valid = createWith(
+            mapOf(
+                "storeStudio.modulePath" to ":app",
+                "storeStudio.projectRootDir" to "/repo",
+            ),
+        )
+        assertTrue(valid.warnings.isEmpty())
     }
 }
 

@@ -35,7 +35,7 @@ Root `build.gradle.kts`:
 ```kotlin
 plugins {
     id("com.google.devtools.ksp") version "2.3.12" apply false
-    id("dev.ribod.storestudio") version "0.1.0" apply false
+    id("dev.ribod.storestudio") version "0.2.0" apply false
 }
 ```
 
@@ -122,6 +122,19 @@ feature graphic if Google Play is a target.
 To review screenshot changes later, compare with the base branch rendered on the same machine:
 `./gradlew :app:storeDiffReport -PstoreStudio.diff.renderBase=true`. Don't commit a baseline unless the
 user asks for one.
+
+### CI/CD runner sizing
+
+- `maxParallelProcesses` automatically defaults to `1` in CI (`2` locally), and `startupTimeout`
+  defaults to `3m` (cold Layoutlib start before the first screenshot) with `stallTimeout = 60s`
+  between screenshots.
+- On larger dedicated CI runners (8+ vCPUs, 16+ GB RAM), tune per job without editing
+  `build.gradle.kts` via `-PstoreStudio.rendering.maxParallelProcesses=2`,
+  `-PstoreStudio.rendering.startupTimeout=3m`, `-PstoreStudio.rendering.stallTimeout=60s`, or
+  `-PstoreStudio.rendering.batchSize=40`.
+- With released Maven Central versions, do **not** pass `--refresh-dependencies` in CI.
+- Keep secrets in environment variables (`providers.environmentVariable(...)`), never as literals in
+  the DSL (literals are persisted in Gradle's configuration cache).
 
 If `storeValidate` fails, read each finding's rule id and hint and fix the cause (add screenshots, add
 the feature graphic, shorten metadata text). Don't lower severities to make it pass unless the user

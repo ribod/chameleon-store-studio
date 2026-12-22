@@ -262,6 +262,7 @@ public abstract class StoreCiTask : DefaultTask() {
                     repoOrProjectId = ghRepo,
                     prNumber = pr,
                     commentMarker = commentMarker.get(),
+                    baseUrl = System.getenv("GITHUB_API_URL")?.takeIf { it.isNotBlank() },
                 )
             }
         }

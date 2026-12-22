@@ -85,6 +85,13 @@ private fun trackBody(r: PlayBinaryPublishRequest, versionCodes: List<Long>): Js
         )
     }
 
+internal fun offlineDryRunMessage(existingEditId: String?): String = if (existingEditId == null) {
+    "Offline dry-run complete. Configure credentials to validate with Google Play."
+} else {
+    "Offline dry-run complete. The existing edit was not touched; to validate with Google Play, " +
+        "run it without an existing edit id."
+}
+
 private fun report(
     r: PlayBinaryPublishRequest,
     status: PlayPublishStatus,
@@ -95,19 +102,10 @@ private fun report(
     val sb = StringBuilder()
     sb.appendLine(border)
     val mode = when (status) {
-        PlayPublishStatus.COMMITTED ->
-            if (r.existingEditId !=
-                null
-            ) {
-                "Binary Staged (Not Committed)"
-            } else {
-                "Binary Published Successfully"
-            }
-
+        PlayPublishStatus.COMMITTED -> "Binary Published Successfully"
+        PlayPublishStatus.STAGED -> "Binary Staged (Not Committed)"
         PlayPublishStatus.DRY_RUN_LOCAL -> "Binary Publish Plan (Offline Dry Run)"
-
         PlayPublishStatus.DRY_RUN_VALIDATED -> "Binary Publish Plan (Validated Dry Run)"
-
         PlayPublishStatus.FAILED -> "Binary Publish Failed"
     }
     sb.appendLine("Chameleon Store Studio - Google Play $mode")
@@ -126,19 +124,15 @@ private fun report(
     sb.appendLine(border)
     when (status) {
         PlayPublishStatus.DRY_RUN_LOCAL ->
-            sb.appendLine(
-                "Offline dry-run complete. Configure credentials to validate with Google Play.",
-            )
+            sb.appendLine(offlineDryRunMessage(r.existingEditId))
 
         PlayPublishStatus.DRY_RUN_VALIDATED ->
             sb.appendLine("Remote dry-run validated successfully with Google Play. Edit aborted.")
 
-        PlayPublishStatus.COMMITTED -> if (r.existingEditId != null) {
-            sb.appendLine(
-                "Changes were staged in edit ${r.existingEditId} and NOT committed; " +
-                    "commit that edit yourself to release.",
-            )
-        }
+        PlayPublishStatus.STAGED -> sb.appendLine(
+            "Changes were staged in edit ${r.existingEditId} and NOT committed; " +
+                "commit that edit yourself to release.",
+        )
 
         else -> Unit
     }
@@ -189,13 +183,8 @@ internal suspend fun publishBinary(
 ): ApiResponse<PlayBinaryPublishOutcome> {
     validateBinaryRequest(request)?.let { return localFailure(it) }
     val credentials = request.serviceAccountJson
-    if (credentials.isNullOrBlank()) {
-        if (!request.dryRun) {
-            return localFailure(
-                "Missing Google Play service account credentials. Provide " +
-                    "serviceAccountJson in DSL or PLAY_SERVICE_ACCOUNT_JSON env var.",
-            )
-        }
+    // Validating means uploading into the edit, so a dry run never uses an existing one
+    if (request.dryRun && (credentials.isNullOrBlank() || request.existingEditId != null)) {
         return ApiResponse.Success(
             PlayBinaryPublishOutcome(
                 PlayPublishStatus.DRY_RUN_LOCAL,
@@ -203,6 +192,12 @@ internal suspend fun publishBinary(
                 emptyList(),
                 report(request, PlayPublishStatus.DRY_RUN_LOCAL, null, emptyList()),
             ),
+        )
+    }
+    if (credentials.isNullOrBlank()) {
+        return localFailure(
+            "Missing Google Play service account credentials. Provide " +
+                "serviceAccountJson in DSL or PLAY_SERVICE_ACCOUNT_JSON env var.",
         )
     }
 
@@ -233,10 +228,10 @@ internal suspend fun publishBinary(
         val validate = api.validateEdit(pkg, editId, token)
         if (validate is ApiResponse.Failure) return fail(validate)
 
-        val status = if (request.dryRun) {
-            PlayPublishStatus.DRY_RUN_VALIDATED
-        } else {
-            PlayPublishStatus.COMMITTED
+        val status = when {
+            request.dryRun -> PlayPublishStatus.DRY_RUN_VALIDATED
+            ownsEdit -> PlayPublishStatus.COMMITTED
+            else -> PlayPublishStatus.STAGED
         }
         if (request.dryRun) {
             if (ownsEdit) api.deleteEdit(pkg, editId, token)

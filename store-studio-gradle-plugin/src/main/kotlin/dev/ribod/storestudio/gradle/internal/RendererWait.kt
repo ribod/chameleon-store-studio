@@ -6,16 +6,21 @@ import java.util.concurrent.TimeUnit
 
 /**
  * Waits for a renderer process until it exits or has written results for every id in [wantedIds].
- * Kills it on [totalTimeout] or when no new result lands within [stallTimeout]. Returns the failure
- * reason, or null when the process finished or delivered everything.
+ * Kills it on [totalTimeout], when the first image fails to land within [startupTimeout], or when
+ * no new image lands within [stallTimeout] after progress has started. Progress is read from the
+ * images (`<id>_<n>.png` under [imagesDir]) because the renderer writes the results file only once,
+ * at the end of the batch. Returns the failure reason, or null when the process finished or
+ * delivered everything.
  */
 internal fun awaitRenderer(
     process: Process,
     resultsFile: File,
+    imagesDir: File,
     wantedIds: Set<String>,
     stallTimeout: Duration,
     totalTimeout: Duration,
     pollMs: Long = 2000,
+    startupTimeout: Duration = stallTimeout,
 ): String? {
     val started = System.currentTimeMillis()
     var lastProgressTime = started
@@ -37,10 +42,19 @@ internal fun awaitRenderer(
             }
             if (currentResults.keys.containsAll(wantedIds)) return null
 
-            if (currentResults.size > landedCount) {
-                landedCount = currentResults.size
-                lastProgressTime = System.currentTimeMillis()
-            } else if (System.currentTimeMillis() - lastProgressTime > stallTimeout.toMillis()) {
+            val now = System.currentTimeMillis()
+            val landed = imagesDir.walk().count {
+                it.extension == "png" && it.name.substringBeforeLast('_') in wantedIds
+            }
+            if (landed > landedCount) {
+                landedCount = landed
+                lastProgressTime = now
+            } else if (landedCount == 0) {
+                if (now - started > startupTimeout.toMillis()) {
+                    return "timed out during startup after ${startupTimeout.seconds}s " +
+                        "(no screenshots rendered)"
+                }
+            } else if (now - lastProgressTime > stallTimeout.toMillis()) {
                 return "stalled for ${stallTimeout.seconds}s"
             }
         }

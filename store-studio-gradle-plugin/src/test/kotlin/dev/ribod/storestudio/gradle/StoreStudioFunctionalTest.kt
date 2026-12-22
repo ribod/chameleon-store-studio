@@ -181,4 +181,78 @@ class StoreStudioFunctionalTest {
         assertTrue(result.output.contains("No matching marketplace targets"))
         assertTrue(result.output.contains("Configuration cache entry stored"))
     }
+
+    @Test
+    fun renderingGradlePropertiesAndCiDefaultsWorkWithConfigurationCache() {
+        testProjectDir.newFile("settings.gradle.kts")
+            .writeText("""rootProject.name = "render-overrides-test"""")
+        testProjectDir.newFile("build.gradle.kts").writeText(
+            """
+            plugins {
+                id("dev.ribod.storestudio")
+            }
+
+            tasks.register("printRenderConfig") {
+                val renderTask = tasks.named<
+                    dev.ribod.storestudio.gradle.tasks.LayoutlibRenderTask,
+                    >("storeRender")
+                val maxParallel = renderTask.flatMap { it.maxParallelProcesses }
+                val batchSize = renderTask.flatMap { it.batchSize }
+                val startupTimeout = renderTask.flatMap { it.startupTimeout }
+                val stallTimeout = renderTask.flatMap { it.stallTimeout }
+                doLast {
+                    println("maxParallel=${'$'}{maxParallel.get()}")
+                    println("batchSize=${'$'}{batchSize.get()}")
+                    println("startupTimeout=${'$'}{startupTimeout.get()}")
+                    println("stallTimeout=${'$'}{stallTimeout.get()}")
+                }
+            }
+            """.trimIndent(),
+        )
+
+        val ciResult = GradleRunner.create()
+            .withProjectDir(testProjectDir.root)
+            .withEnvironment(System.getenv() + mapOf("CI" to "true"))
+            .withArguments("printRenderConfig", "--configuration-cache")
+            .withPluginClasspath()
+            .build()
+
+        assertEquals(TaskOutcome.SUCCESS, ciResult.task(":printRenderConfig")?.outcome)
+        assertTrue(ciResult.output.contains("maxParallel=1"))
+        assertTrue(ciResult.output.contains("batchSize=40"))
+        assertTrue(ciResult.output.contains("startupTimeout=PT3M"))
+        assertTrue(ciResult.output.contains("stallTimeout=PT1M"))
+
+        val overrideResult = GradleRunner.create()
+            .withProjectDir(testProjectDir.root)
+            .withEnvironment(System.getenv() + mapOf("CI" to "true"))
+            .withArguments(
+                "printRenderConfig",
+                "-PstoreStudio.rendering.maxParallelProcesses=4",
+                "-PstoreStudio.rendering.batchSize=20",
+                "-PstoreStudio.rendering.startupTimeout=4m",
+                "-PstoreStudio.rendering.stallTimeout=90s",
+                "--configuration-cache",
+            )
+            .withPluginClasspath()
+            .build()
+
+        assertEquals(TaskOutcome.SUCCESS, overrideResult.task(":printRenderConfig")?.outcome)
+        assertTrue(overrideResult.output.contains("maxParallel=4"))
+        assertTrue(overrideResult.output.contains("batchSize=20"))
+        assertTrue(overrideResult.output.contains("startupTimeout=PT4M"))
+        assertTrue(overrideResult.output.contains("stallTimeout=PT1M30S"))
+
+        val stallOnlyResult = GradleRunner.create()
+            .withProjectDir(testProjectDir.root)
+            .withArguments(
+                "printRenderConfig",
+                "-PstoreStudio.rendering.stallTimeout=10m",
+                "--configuration-cache",
+            )
+            .withPluginClasspath()
+            .build()
+
+        assertTrue(stallOnlyResult.output.contains("startupTimeout=PT10M"))
+    }
 }

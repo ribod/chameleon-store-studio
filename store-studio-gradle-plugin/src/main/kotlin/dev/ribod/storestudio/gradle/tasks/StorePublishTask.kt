@@ -157,6 +157,10 @@ public abstract class StorePublishTask : DefaultTask() {
     @get:Optional
     public abstract val ascProcessingTimeout: Property<Duration>
 
+    @get:Input
+    @get:Optional
+    public abstract val ascUploadTimeout: Property<Duration>
+
     @get:InputDirectory
     @get:Optional
     @get:PathSensitive(PathSensitivity.RELATIVE)
@@ -325,10 +329,13 @@ public abstract class StorePublishTask : DefaultTask() {
 
     @Option(
         option = "upload-timeout",
-        description = "Google Play upload and socket timeout (e.g. 2m, 120s, PT2M, or seconds).",
+        description = "Timeout of each binary upload to Google Play and of each IPA chunk to " +
+            "App Store Connect (e.g. 2m, 120s, PT2M, or seconds).",
     )
     public fun setUploadTimeoutOption(value: String) {
-        playUploadTimeout.set(parseUploadTimeout(value))
+        val timeout = parseUploadTimeout(value)
+        playUploadTimeout.set(timeout)
+        ascUploadTimeout.set(timeout)
     }
 
     @Option(
@@ -596,7 +603,8 @@ public abstract class StorePublishTask : DefaultTask() {
                     inAppUpdatePriority = playInAppUpdatePriority.orNull,
                     releaseName = blankToNull(playReleaseName.orNull),
                     releaseNotesByLocale = notes,
-                    mappingFile = (playMappingFile.orNull ?: agpMapping.orNull)?.asFile,
+                    mappingFile = playMappingFile.orNull?.asFile
+                        ?: agpMapping.orNull?.asFile?.takeIf { it.isFile },
                     debugSymbolsFile = playDebugSymbols.orNull?.asFile,
                     changesNotSentForReview = playChangesNotSentForReview.getOrElse(false),
                     existingEditId = blankToNull(playExistingEditId.orNull),
@@ -705,6 +713,8 @@ public abstract class StorePublishTask : DefaultTask() {
                     processingTimeoutMs = ascProcessingTimeout.map {
                         it.toMillis()
                     }.getOrElse(3_600_000L),
+                    uploadTimeoutMs = ascUploadTimeout.map { it.toMillis() }
+                        .getOrElse(AppStoreBinaryPublishRequest.DEFAULT_UPLOAD_TIMEOUT_MS),
                 )
             } else {
                 null

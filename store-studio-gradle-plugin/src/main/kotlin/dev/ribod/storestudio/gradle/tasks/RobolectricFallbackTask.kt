@@ -281,6 +281,7 @@ public abstract class RobolectricFallbackTask : DefaultTask() {
             *jvmArgs.getOrElse(emptyList()).toTypedArray(),
             *listOfNotNull(statusBar.orNull?.let { "-Dstorestudio.statusBar=$it" }).toTypedArray(),
             "-Dstorestudio.failedJobsFile=${runnerJobsFile.absolutePath}",
+            "-Dstorestudio.outputDir=${imagesDir.absolutePath}",
             "-Dstorestudio.resultsFile=${resultsFile.absolutePath}",
             "-Dstorestudio.semanticsDir=${semanticsOutDir.absolutePath}",
             "-Dstorestudio.semanticsJobsFile=${semanticsJobsFile.absolutePath}",

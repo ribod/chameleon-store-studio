@@ -55,7 +55,7 @@ on a module, for example `./gradlew :app:storeExport`.
 | `storePublishPlayTexts` | same as `storePublishPlayListing` | Title and descriptions only (does not render or export). |
 | `storePublishPlayReleaseNotes` | same as `storePublishPlayListing` | Release notes only on a track (does not render or export). |
 | `storePublishPlayImages` | same as `storePublishPlayListing` | Screenshots, feature graphic, and icon only. |
-| `storePublishAppStore` | `--parts=<parts>`, `--publish-dry-run`, `--bundle-id`, `--ipa`, `--bundle-short-version`, `--bundle-version`, `--beta-group`, `--submit-beta-review`, `--submit-for-review` | IPA binary + complete listing on App Store Connect in a single coordinated session (experimental). |
+| `storePublishAppStore` | `--parts=<parts>`, `--publish-dry-run`, `--bundle-id`, `--ipa`, `--bundle-short-version`, `--bundle-version`, `--upload-timeout=<duration>`, `--beta-group`, `--submit-beta-review`, `--submit-for-review` | IPA binary + complete listing on App Store Connect in a single coordinated session (experimental). |
 | `storePublishAppStoreListing` | `--parts=<parts>`, `--publish-dry-run`, `--bundle-id` | Complete listing without binary on App Store Connect. |
 | `storePublishAppStoreTexts` | same as `storePublishAppStoreListing` | Listing texts only (does not render or export). |
 | `storePublishAppStoreReleaseNotes` | same as `storePublishAppStoreListing` | What's New only (does not render or export). |
@@ -72,7 +72,7 @@ These tasks upload only the app binary itself. They do not render, export, or va
 | Task | Options | Description |
 |---|---|---|
 | `storePublishPlayBinary` | `--release-file=<path>` (repeatable), `--track`, `--release-status`, `--user-fraction`, `--in-app-update-priority`, `--release-name`, `--upload-timeout=<duration>`, `--mapping-file`, `--existing-edit-id`, `--changes-not-sent-for-review`, `--publish-dry-run` | Binary + mapping + release notes only (does not render or export). Uploads the AAB to a Google Play track. Without `--release-file`, uses the AGP bundle of `release.variant`. |
-| `storePublishAppStoreBinary` | `--ipa=<path>`, `--bundle-short-version`, `--bundle-version`, `--beta-group=<name>` (repeatable), `--submit-beta-review`, `--submit-for-review`, `--publish-dry-run` | IPA binary only. Uploads the IPA to App Store Connect and waits for processing. |
+| `storePublishAppStoreBinary` | `--ipa=<path>`, `--bundle-short-version`, `--bundle-version`, `--upload-timeout=<duration>`, `--beta-group=<name>` (repeatable), `--submit-beta-review`, `--submit-for-review`, `--publish-dry-run` | IPA binary only. Uploads the IPA to App Store Connect and waits for processing. |
 | `storePublishBinary` | | Lifecycle: binaries only for configured stores. Runs the Play binary task when an Android application is configured or release files are set, and the App Store task when an IPA is set. |
 
 Use `--publish-dry-run`, not `--dry-run`: Gradle handles `--dry-run` itself and skips the tasks.

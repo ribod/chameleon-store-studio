@@ -81,6 +81,11 @@ Before uploading images, `storePublish` (and the `Images` tasks):
 
 Always run a dry run first.
 
+!!! warning "Never pass secrets as string literals in the DSL"
+    Passing credentials (service account JSON, App Store private key, tokens) as literal strings in
+    `build.gradle.kts` serializes them into Gradle's configuration cache on disk. Always supply
+    secrets through environment variables or `providers.environmentVariable(...)`.
+
 ## Google Play
 
 ```kotlin title="app/build.gradle.kts"
@@ -178,6 +183,7 @@ App Manager role. `privateKey` is the contents of the downloaded `AuthKey_<id>.p
 | `--ipa=<path>` | Path to IPA file to upload. |
 | `--bundle-short-version=<v>` | `CFBundleShortVersionString` override. |
 | `--bundle-version=<n>` | `CFBundleVersion` build number override. |
+| `--upload-timeout=<duration>` | Timeout per chunk when uploading the IPA (e.g. `5m`, `300s`). Default: `5m`. |
 | `--beta-group=<name>` | TestFlight beta group to add the build to (repeatable). |
 | `--submit-beta-review` | Submit the build for TestFlight beta app review. |
 | `--submit-for-review` | Submit the build for App Store review. |

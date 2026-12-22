@@ -33,8 +33,8 @@ handle.
 
 | Option | Default | Effect |
 |---|---|---|
-| `maxParallelProcesses` | `2` | Renderer JVMs running at the same time. The limit is **shared by all modules** of the build, so parallel builds don't start `modules × 2` processes. |
-| `batchSize` | `40` | Maximum screenshots per process. Jobs are split into the fewest batches of at most this size, evenly sized so parallel processes finish together. |
+| `maxParallelProcesses` | `2` local / `1` CI | Renderer JVMs running at the same time. The limit is **shared by all modules** of the build, so parallel builds don't start `modules × 2` processes. Override per run with `-PstoreStudio.rendering.maxParallelProcesses`. |
+| `batchSize` | `40` | Maximum screenshots per process. Jobs are split into the fewest batches of at most this size, evenly sized so parallel processes finish together. Override per run with `-PstoreStudio.rendering.batchSize`. |
 | `rendererJvmArgs` | `-Xmx2g` | Heap of each renderer. Increase it for very large tablet sets. |
 | `fallbackJvmArgs` | `-Xmx2g` | Heap of the Robolectric process. |
 
@@ -52,7 +52,8 @@ screen restore the images instead of rendering them. See
 | Option | Default | Effect |
 |---|---|---|
 | `timeout` | `10m` | Maximum time for one batch. Batches waiting for a free process get their own time. |
-| `stallTimeout` | `60s` | A renderer that produces no new image for this long is stopped. |
+| `startupTimeout` | `3m` | Maximum wait for the **first** screenshot from a freshly started worker (cold JVM, classpath, fonts, resources). Override per run with `-PstoreStudio.rendering.startupTimeout`. |
+| `stallTimeout` | `60s` | A renderer that produces no new image for this long **after the first screenshot lands** is stopped. Override per run with `-PstoreStudio.rendering.stallTimeout`. |
 | `fallbackTimeout` | `5m` | Maximum time for the Robolectric fallback. |
 
 Chameleon Store Studio distinguishes two kinds of failures:

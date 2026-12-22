@@ -59,10 +59,20 @@ public object DiffReportGenerator {
         }
 
         val embeddedCache = mutableMapOf<String, EmbeddedImage>()
+        var totalFullBytes = 0L
 
         fun resolveAndEmbed(file: File?, relPath: String): EmbeddedImage? {
             if (file == null || !file.exists() || !file.isFile) return null
             return embeddedCache.getOrPut(file.canonicalPath) {
+                if (imageMode == ReportImageMode.FULL) {
+                    totalFullBytes += file.length()
+                    check(totalFullBytes <= ImageEmbedder.DEFAULT_FULL_MODE_MAX_TOTAL_BYTES) {
+                        "Total embedded image size in FULL mode exceeded " +
+                            "${ImageEmbedder.DEFAULT_FULL_MODE_MAX_TOTAL_BYTES / (1024 * 1024)} " +
+                            "MiB for diff report. Use ReportImageMode.THUMBNAIL or " +
+                            "ReportImageMode.LINK instead."
+                    }
+                }
                 ImageEmbedder.embed(
                     imageFile = file,
                     relativePath = relPath,

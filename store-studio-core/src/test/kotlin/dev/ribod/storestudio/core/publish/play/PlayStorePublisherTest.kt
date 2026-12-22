@@ -444,6 +444,45 @@ class PlayStorePublisherTest {
     }
 
     @Test
+    fun publishWithExistingEditIdReportsStagedStatus() = runBlocking {
+        val aabFile = tempDir.newFile("staged.aab").apply { writeBytes(ByteArray(32)) }
+        val binaryReq = PlayBinaryPublishRequest(
+            packageName = "com.example.app",
+            serviceAccountJson = "{\"client_email\":\"a@b.com\",\"private_key\":\"\"}",
+            releaseFiles = listOf(aabFile),
+            track = "internal",
+            existingEditId = "77",
+        )
+        val request = PlayPublishRequest(
+            packageName = "com.example.app",
+            serviceAccountJson = "{\"client_email\":\"a@b.com\",\"private_key\":\"\"}",
+            exportDir = tempDir.newFolder("staged-export"),
+            assets = emptyList(),
+            binary = binaryReq,
+            dryRun = false,
+        )
+
+        publisher.publish(request).assertSuccess {
+            assertEquals(PlayPublishStatus.STAGED, data.status)
+            assertEquals("77", data.editId)
+            assertTrue(data.formattedReport.contains("Staged (Not Committed)"))
+            assertTrue(data.formattedReport.contains("NOT committed"))
+        }
+        assertEquals(1, fakeApi.validateEditCount)
+
+        // A dry run must leave the user's open edit alone
+        publisher.publish(request.copy(dryRun = true)).assertSuccess {
+            assertEquals(PlayPublishStatus.DRY_RUN_LOCAL, data.status)
+            assertTrue(data.formattedReport.contains("The existing edit was not touched"))
+        }
+        assertEquals(1, fakeApi.validateEditCount)
+
+        assertEquals(0, fakeApi.insertEditCount)
+        assertEquals(0, fakeApi.commitEditCount)
+        assertEquals(0, fakeApi.deleteEditCount)
+    }
+
+    @Test
     fun publishWithBinaryRollsBackWhenBinaryUploadFails() = runBlocking {
         val exportDir = tempDir.newFolder("export_atomic_fail_bin")
         File(exportDir, "shot1.png").apply { writeBytes(ByteArray(10)) }

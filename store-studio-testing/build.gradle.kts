@@ -18,7 +18,7 @@ dependencies {
     implementation(platform(libs.compose.bom))
 
     api(projects.storeStudioAnnotations)
-    api(projects.storeStudioCore)
+    api(projects.storeStudioModel)
     api(projects.storeStudioRuntime)
 
     api(libs.robolectric)

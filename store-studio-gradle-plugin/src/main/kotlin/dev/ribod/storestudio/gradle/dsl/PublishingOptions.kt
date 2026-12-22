@@ -142,6 +142,10 @@ public abstract class AppStoreBuildOptions @Inject constructor(objects: ObjectFa
 
     public val processingTimeout: Property<Duration> = objects.property(Duration::class.java)
         .convention(Duration.ofHours(1))
+
+    /** Timeout per IPA chunk upload (defaults to 5 minutes). */
+    public val uploadTimeout: Property<Duration> = objects.property(Duration::class.java)
+        .convention(Duration.ofMinutes(5))
 }
 
 /**

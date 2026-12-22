@@ -484,4 +484,37 @@ class StoreStudioPluginTest {
             .any { it is org.gradle.api.GradleException && it.message!!.contains("wifi") }
             .let(::assertTrue)
     }
+
+    @Test
+    fun attachToCheckHonorsValuesReadFromTheEnvironment() {
+        for (attach in listOf(true, false)) {
+            val project = ProjectBuilder.builder().build()
+            project.pluginManager.apply("base")
+            project.pluginManager.apply("com.android.application")
+            project.pluginManager.apply("dev.ribod.storestudio")
+            project.extensions.getByType(StoreStudioExtension::class.java)
+                .validation.attachToCheck
+                .set(project.providers.environmentVariable("PATH").map { attach })
+
+            val check = project.tasks.getByName("check")
+            val dependencies = check.taskDependencies.getDependencies(check).map { it.name }
+            assertEquals(attach, "storeValidate" in dependencies)
+        }
+    }
+
+    @Test
+    fun startupTimeoutDefaultsToThreeMinutesAndRespectsHigherStallTimeout() {
+        val project = ProjectBuilder.builder().build()
+        project.pluginManager.apply("dev.ribod.storestudio")
+        val extension = project.extensions.getByType(StoreStudioExtension::class.java)
+
+        assertEquals(java.time.Duration.ofMinutes(3), extension.rendering.startupTimeout.get())
+        assertEquals(java.time.Duration.ofSeconds(60), extension.rendering.stallTimeout.get())
+
+        extension.rendering.stallTimeout.set(java.time.Duration.ofMinutes(5))
+        assertEquals(java.time.Duration.ofMinutes(5), extension.rendering.startupTimeout.get())
+
+        extension.rendering.startupTimeout.set(java.time.Duration.ofSeconds(45))
+        assertEquals(java.time.Duration.ofSeconds(45), extension.rendering.startupTimeout.get())
+    }
 }

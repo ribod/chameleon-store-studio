@@ -42,8 +42,9 @@ suggests a fix for each problem:
 
 ??? question "Rendering stalls, times out or runs out of memory"
     Store Studio fails the task with an explanation, and such renders are never cached. Raise
-    `rendering.rendererJvmArgs` (`-Xmx3g`), lower `batchSize` or `maxParallelProcesses`, and check free
-    disk space.
+    `rendering.rendererJvmArgs` (`-Xmx3g`), `startupTimeout` (cold start before the first image) or
+    `stallTimeout` (between images), lower `batchSize` or `maxParallelProcesses` (defaults to `1` in
+    CI), and check free disk space. You can also override them per run via `-PstoreStudio.rendering.*`.
 
 ??? question "Text in another language doesn't appear"
     Each locale renders with your localized resources. Make sure the translation exists in

@@ -921,6 +921,7 @@ class FakeAppStorePublisherApi : AppStorePublisherApi {
     override suspend fun executeUploadOperation(
         operation: AscUploadOperation,
         chunkBytes: ByteArray,
+        timeoutMs: Long,
     ): ApiResponse<Unit> {
         executedUploads.add(operation)
         return executeUploadResponse
@@ -1132,6 +1133,7 @@ private class FakeUnifiedAppStoreApi : AppStorePublisherApi {
     override suspend fun executeUploadOperation(
         operation: AscUploadOperation,
         chunkBytes: ByteArray,
+        timeoutMs: Long,
     ): ApiResponse<Unit> = ApiResponse.fakeSuccess(Unit)
 
     override suspend fun commitScreenshot(

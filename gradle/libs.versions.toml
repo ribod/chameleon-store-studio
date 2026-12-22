@@ -28,14 +28,14 @@ ddPlist = "1.30"
 
 # IDE Plugin
 kotlinIdea = "2.3.0"
-intellijPlatform = "2.19.0"
+intellijPlatform = "2.20.1"
 intellijIdea = "2025.2"
 
 # Code Quality
 spotless = "8.6.0"
 
 # Publishing
-vanniktechMavenPublish = "0.36.0"
+vanniktechMavenPublish = "0.37.0"
 
 [libraries]
 vanniktech-maven-publish-gradle-plugin = { module = "com.vanniktech:gradle-maven-publish-plugin", version.ref = "vanniktechMavenPublish" }

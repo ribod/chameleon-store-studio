@@ -11,7 +11,7 @@ plugins {
 }
 
 group = "dev.ribod.storestudio"
-version = "0.1.0"
+version = "0.2.0"
 
 repositories {
     mavenCentral()
@@ -37,6 +37,13 @@ intellijPlatform {
             sinceBuild = "242"
             untilBuild = provider { null }
         }
+        changeNotes = """
+            <ul>
+                <li>Compatible with IntelliJ IDEA 2024.2–2026.3 and Android Studio 2024.2–2026.2.</li>
+                <li>Releases the memory used by gallery thumbnails when the plugin is unloaded.</li>
+                <li>Works with Chameleon Store Studio 0.2.0, which makes rendering in CI and publishing more reliable.</li>
+            </ul>
+        """.trimIndent()
     }
     // From the JetBrains Marketplace account; nothing is signed or published without them
     signing {
@@ -116,6 +123,7 @@ tasks {
     withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
         compilerOptions {
             jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+            jvmDefault.set(org.jetbrains.kotlin.gradle.dsl.JvmDefaultMode.NO_COMPATIBILITY)
             // The oldest supported IDE (sinceBuild 242) provides the Kotlin 1.9 stdlib API; newer
             // stdlib APIs would compile but fail there with NoSuchMethodError.
             apiVersion.set(org.jetbrains.kotlin.gradle.dsl.KotlinVersion.KOTLIN_1_9)

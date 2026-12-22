@@ -13,6 +13,7 @@ import io.ktor.client.HttpClient
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp
 import io.ktor.client.plugins.contentnegotiation.ContentNegotiation
+import io.ktor.client.request.HttpRequestBuilder
 import io.ktor.client.request.header
 import io.ktor.client.request.setBody
 import io.ktor.http.ContentType
@@ -136,16 +137,14 @@ public class KtorPrCommentApi(private val client: HttpClient) : PrCommentApi {
     private suspend fun getGitHubComments(
         target: PrCommentTarget,
     ): ApiResponse<List<RemoteComment>> {
-        val baseUrl = checkedBaseUrl(target.baseUrl, "https://api.github.com", "GitHub")
+        val baseUrl = gitHubBaseUrl(target)
         val issuePath = "repos/${target.repoOrProjectId}/issues/${target.prNumber}"
         val commentsUrl = "$baseUrl/$issuePath/comments"
         return collectPages { page ->
             client.getApiResponse<List<GitHubComment>>(
                 "$commentsUrl?per_page=$PAGE_SIZE&page=$page",
             ) {
-                header(HttpHeaders.Authorization, "Bearer ${target.token}")
-                header(HttpHeaders.Accept, "application/vnd.github+json")
-                header("X-GitHub-Api-Version", "2022-11-28")
+                gitHubHeaders(target.token)
             }.map { list -> list.map { RemoteComment(it.id, it.body, it.html_url) } }
         }
     }
@@ -154,14 +153,11 @@ public class KtorPrCommentApi(private val client: HttpClient) : PrCommentApi {
         target: PrCommentTarget,
         body: String,
     ): ApiResponse<RemoteComment> {
-        val baseUrl = checkedBaseUrl(target.baseUrl, "https://api.github.com", "GitHub")
+        val baseUrl = gitHubBaseUrl(target)
         val issuePath = "repos/${target.repoOrProjectId}/issues/${target.prNumber}"
         val commentsUrl = "$baseUrl/$issuePath/comments"
         val response = client.postApiResponse<GitHubComment>(commentsUrl) {
-            header(HttpHeaders.Authorization, "Bearer ${target.token}")
-            header(HttpHeaders.Accept, "application/vnd.github+json")
-            header("X-GitHub-Api-Version", "2022-11-28")
-            contentType(ContentType.Application.Json)
+            gitHubHeaders(target.token, jsonBody = true)
             setBody(GitHubCommentRequest(body))
         }
         return response.map { RemoteComment(it.id, it.body, it.html_url) }
@@ -172,14 +168,11 @@ public class KtorPrCommentApi(private val client: HttpClient) : PrCommentApi {
         commentId: Long,
         body: String,
     ): ApiResponse<RemoteComment> {
-        val baseUrl = checkedBaseUrl(target.baseUrl, "https://api.github.com", "GitHub")
+        val baseUrl = gitHubBaseUrl(target)
         val commentsPath = "repos/${target.repoOrProjectId}/issues/comments/$commentId"
         val updateUrl = "$baseUrl/$commentsPath"
         val response = client.patchApiResponse<GitHubComment>(updateUrl) {
-            header(HttpHeaders.Authorization, "Bearer ${target.token}")
-            header(HttpHeaders.Accept, "application/vnd.github+json")
-            header("X-GitHub-Api-Version", "2022-11-28")
-            contentType(ContentType.Application.Json)
+            gitHubHeaders(target.token, jsonBody = true)
             setBody(GitHubCommentRequest(body))
         }
         return response.map { RemoteComment(it.id, it.body, it.html_url) }
@@ -193,7 +186,7 @@ public class KtorPrCommentApi(private val client: HttpClient) : PrCommentApi {
             client.getApiResponse<List<GitLabNote>>(
                 "$notesUrl?per_page=$PAGE_SIZE&page=$page",
             ) {
-                header("PRIVATE-TOKEN", target.token)
+                gitLabHeaders(target.token)
             }.map { list -> list.map { RemoteComment(it.id, it.body, null) } }
         }
     }
@@ -206,8 +199,7 @@ public class KtorPrCommentApi(private val client: HttpClient) : PrCommentApi {
         val mrPath = "projects/${gitLabProjectId(target)}/merge_requests/${target.prNumber}"
         val notesUrl = "$baseUrl/$mrPath/notes"
         val response = client.postApiResponse<GitLabNote>(notesUrl) {
-            header("PRIVATE-TOKEN", target.token)
-            contentType(ContentType.Application.Json)
+            gitLabHeaders(target.token, jsonBody = true)
             setBody(GitLabNoteRequest(body))
         }
         return response.map { RemoteComment(it.id, it.body, null) }
@@ -222,11 +214,25 @@ public class KtorPrCommentApi(private val client: HttpClient) : PrCommentApi {
         val mrPath = "projects/${gitLabProjectId(target)}/merge_requests/${target.prNumber}"
         val updateUrl = "$baseUrl/$mrPath/notes/$commentId"
         val response = client.putApiResponse<GitLabNote>(updateUrl) {
-            header("PRIVATE-TOKEN", target.token)
-            contentType(ContentType.Application.Json)
+            gitLabHeaders(target.token, jsonBody = true)
             setBody(GitLabNoteRequest(body))
         }
         return response.map { RemoteComment(it.id, it.body, null) }
+    }
+
+    private fun gitHubBaseUrl(target: PrCommentTarget): String =
+        checkedBaseUrl(target.baseUrl, "https://api.github.com", "GitHub")
+
+    private fun HttpRequestBuilder.gitHubHeaders(token: String, jsonBody: Boolean = false) {
+        header(HttpHeaders.Authorization, "Bearer $token")
+        header(HttpHeaders.Accept, "application/vnd.github+json")
+        header("X-GitHub-Api-Version", "2022-11-28")
+        if (jsonBody) contentType(ContentType.Application.Json)
+    }
+
+    private fun HttpRequestBuilder.gitLabHeaders(token: String, jsonBody: Boolean = false) {
+        header("PRIVATE-TOKEN", token)
+        if (jsonBody) contentType(ContentType.Application.Json)
     }
 
     override fun close() {

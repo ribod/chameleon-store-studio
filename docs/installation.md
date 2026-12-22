@@ -29,7 +29,7 @@ plugins {
     id("com.android.application") version "9.1.1" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.10" apply false
     id("com.google.devtools.ksp") version "2.3.12" apply false
-    id("dev.ribod.storestudio") version "0.1.0" apply false
+    id("dev.ribod.storestudio") version "0.2.0" apply false
 }
 ```
 
@@ -62,16 +62,16 @@ storeStudio {
 }
 
 dependencies {
-    implementation("dev.ribod.storestudio:store-studio-annotations:0.1.0")
-    implementation("dev.ribod.storestudio:store-studio-runtime:0.1.0")
-    ksp("dev.ribod.storestudio:store-studio-ksp:0.1.0")
+    implementation("dev.ribod.storestudio:store-studio-annotations:0.2.0")
+    implementation("dev.ribod.storestudio:store-studio-runtime:0.2.0")
+    ksp("dev.ribod.storestudio:store-studio-ksp:0.2.0")
 }
 ```
 
 ??? tip "Version catalog"
     ```toml title="gradle/libs.versions.toml"
     [versions]
-    storestudio = "0.1.0"
+    storestudio = "0.2.0"
 
     [plugins]
     storestudio = { id = "dev.ribod.storestudio", version.ref = "storestudio" }
@@ -97,7 +97,7 @@ To try an unreleased build, publish it to your local Maven repository from the S
 ./gradlew publishToMavenLocal
 ```
 
-This publishes version 0.1.0 of the Gradle plugin and the libraries to `~/.m2`. In your project's
+This publishes version 0.2.0 of the Gradle plugin and the libraries to `~/.m2`. In your project's
 `settings.gradle.kts`, add `mavenLocal()` as the **first** repository in both blocks:
 
 ```kotlin title="settings.gradle.kts"
@@ -125,14 +125,14 @@ from Disk…**.
 
 ## IDE plugin
 
-!!! info "JetBrains Marketplace: coming soon"
-    Until the plugin is listed on the JetBrains Marketplace, install it from disk.
+1. In Android Studio or IntelliJ IDEA open **Settings → Plugins → Marketplace**.
+2. Search for **Chameleon Store Studio** and click **Install**
+   ([Marketplace page](https://plugins.jetbrains.com/plugin/36202-chameleon-store-studio)).
+3. Restart the IDE if it asks. The **Store Studio** tool window appears on the right side.
 
-1. Download `store-studio-idea-<version>.zip` from the
-   [GitHub releases](https://github.com/ribod/chameleon-store-studio/releases).
-2. In Android Studio or IntelliJ IDEA open **Settings → Plugins**.
-3. Click the gear icon, choose **Install Plugin from Disk…**, and select the zip (don't unzip it).
-4. Restart the IDE. The **Store Studio** tool window appears on the right side.
+To install it without the Marketplace, download `store-studio-idea-<version>-signed.zip` from the
+[GitHub releases](https://github.com/ribod/chameleon-store-studio/releases), click the gear icon in
+**Settings → Plugins**, choose **Install Plugin from Disk…** and select the zip (don't unzip it).
 
 See the [IDE plugin](ide/index.md) pages for what each tab does.
 

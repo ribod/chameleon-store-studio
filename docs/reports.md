@@ -56,4 +56,10 @@ storeStudio {
 | `FULL` | Original PNGs embedded | You need pixel-exact images in a single file. Files get large. |
 | `LINK` | Relative links to `build/store/export/` | Viewing locally; smallest file. |
 
+!!! note "Size limits in `FULL` mode"
+    To prevent excessive memory use and oversized HTML files, `ReportImageMode.FULL` rejects any
+    single image larger than **20 MiB** (checked before reading it into memory) and fails above
+    **200 MiB** total. The gallery and the listing preview also log a warning above **50 MiB**. Use `THUMBNAIL` or
+    `LINK` for large screenshot matrices.
+
 The app icon comes from [`icons { }`](configuration.md#icons).

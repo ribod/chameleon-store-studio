@@ -2,7 +2,7 @@
 
 ## Build tools
 
-Chameleon Store Studio 0.1.0 is tested against two stacks, the oldest supported and the latest:
+Chameleon Store Studio 0.2.0 is tested against two stacks, the oldest supported and the latest:
 
 | Tool | Minimum tested | Latest tested |
 |---|---|---|
@@ -18,6 +18,12 @@ Verified against a standalone consumer project with both stacks. Other versions 
 haven't been verified. Reports are welcome.
 
 No special buildscript setup is needed.
+
+### iOS targets
+
+`store-studio-annotations` and `store-studio-runtime` publish `iosArm64` and `iosSimulatorArm64`.
+The legacy Intel simulator target (`iosX64`) was removed in `0.2.0` to optimize Maven Central
+release file counts.
 
 ### Isolated projects
 
@@ -40,7 +46,7 @@ The plugin is checked with the IntelliJ Plugin Verifier, run locally with
 
 | IDE | Versions |
 |---|---|
-| IntelliJ IDEA | 2024.2 – 2026.2 |
+| IntelliJ IDEA | 2024.2 – 2026.3 |
 | Android Studio | 2024.2 – 2026.2 |
 
 ## Stores
