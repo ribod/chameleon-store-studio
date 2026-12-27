@@ -30,6 +30,7 @@ internal fun registerTasks(
     val pipeline = registerCorePipelineTasks(project, extension, layoutlibConfigs)
     val reports = registerBaselineAndReportTasks(project, extension, pipeline)
     registerPublishingTasks(project, extension, pipeline)
+    registerVideoTasks(project, extension)
 
     // Register main lifecycle umbrella task
     project.tasks.register("storeStudio", org.gradle.api.DefaultTask::class.java) { task ->

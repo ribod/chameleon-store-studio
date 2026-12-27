@@ -171,7 +171,7 @@ using Gradle properties — no `build.gradle.kts` change required:
 | Dedicated / large runner (8+ vCPUs, 16+ GB RAM) | `-PstoreStudio.rendering.maxParallelProcesses=2` (or `3`), `startupTimeout=3m` |
 
 !!! note "No `--refresh-dependencies` needed"
-    With released versions from Maven Central (for example `0.2.0`), do **not** pass
+    With released versions from Maven Central (for example `0.3.0`), do **not** pass
     `--refresh-dependencies` in CI. It adds unnecessary network latency on every build.
 
 !!! note "Keep runner JDKs patched"
@@ -197,6 +197,12 @@ pixels. Compare renders made on the same runner (the workflow above) and keep th
 comparison. A baseline recorded on a laptop and verified on Linux CI is what `PERCEPTUAL` mode exists
 for, at the cost of missing some small changes. See
 [What counts as a change](baselines-and-diff.md#what-counts-as-a-change).
+
+## Videos
+
+`storeCi` does not touch [videos](videos/index.md): recording and exporting them takes minutes. Give them their own
+job, by hand or before a release. [Review & CI](videos/ci.md) has the workflow, the packages that Linux needs and what to
+think about.
 
 ## Uploading with other tools
 

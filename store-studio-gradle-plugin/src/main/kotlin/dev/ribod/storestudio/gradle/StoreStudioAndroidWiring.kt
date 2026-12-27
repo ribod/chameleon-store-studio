@@ -5,6 +5,7 @@ import dev.ribod.storestudio.core.publish.PublishPart
 import dev.ribod.storestudio.gradle.dsl.StoreStudioExtension
 import dev.ribod.storestudio.gradle.internal.AgpLibraryResources
 import dev.ribod.storestudio.gradle.internal.AgpVariantWiring
+import dev.ribod.storestudio.gradle.internal.AgpVideoClips
 import dev.ribod.storestudio.gradle.internal.LayoutlibPlatform
 import dev.ribod.storestudio.gradle.internal.RendererProcessSlots
 import dev.ribod.storestudio.gradle.internal.StoreStudioRootDirArgumentProvider
@@ -64,7 +65,9 @@ internal fun configureLibraryRendering(
     kmp: Boolean,
 ) {
     renderTask.configure { it.libraryModule.set(true) }
+    // Clips are drawn with the same resources as the screenshots
     val enabled = extension.rendering.configureLibraryResources
+        .map { it || AgpVideoClips.hasClips(project) }
     val namespace = project.objects.property(String::class.java)
 
     try {

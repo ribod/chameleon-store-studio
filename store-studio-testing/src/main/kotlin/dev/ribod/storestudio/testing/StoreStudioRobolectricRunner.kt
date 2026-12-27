@@ -52,6 +52,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.lang.reflect.InvocationTargetException
 import java.util.Locale
+import java.lang.reflect.Modifier as JavaModifier
 
 @Serializable
 public data class RobolectricJobResult(
@@ -192,7 +193,9 @@ public class StoreStudioRobolectricRunner {
 
         try {
             composeRule.waitForIdle()
-        } catch (_: Exception) {
+        } catch (e: Exception) {
+            // Anything else is an error of the composable, and the image would be blank
+            if ("NotIdle" !in e.javaClass.simpleName) throw e
             // Previews with infinite animations (rememberInfiniteTransition, CircularProgressIndicator, etc.)
             // never reach Compose's idle state; waitForIdle times out with AppNotIdleException after advancing
             // frames, so the current frame is still valid to capture.
@@ -317,7 +320,11 @@ public class StoreStudioRobolectricRunner {
 
         if (invokeMethod != null) {
             try {
-                invokeMethod.invoke(null, className, methodName, composer, emptyArray<Any?>())
+                // It is static or not depending on the version of ui-tooling
+                val invoker = invokeMethod.declaringClass.takeUnless {
+                    JavaModifier.isStatic(invokeMethod.modifiers)
+                }?.getField("INSTANCE")?.get(null)
+                invokeMethod.invoke(invoker, className, methodName, composer, emptyArray<Any?>())
             } catch (e: InvocationTargetException) {
                 throw e.cause ?: e
             }

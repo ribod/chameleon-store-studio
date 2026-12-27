@@ -11,7 +11,7 @@ plugins {
 }
 
 group = "dev.ribod.storestudio"
-version = "0.2.0"
+version = "0.3.0"
 
 repositories {
     mavenCentral()
@@ -39,9 +39,8 @@ intellijPlatform {
         }
         changeNotes = """
             <ul>
-                <li>Compatible with IntelliJ IDEA 2024.2–2026.3 and Android Studio 2024.2–2026.2.</li>
-                <li>Releases the memory used by gallery thumbnails when the plugin is unloaded.</li>
-                <li>Works with Chameleon Store Studio 0.2.0, which makes rendering in CI and publishing more reliable.</li>
+                <li>New Videos tab: lists the videos of each module, plays and exports them, and opens the web editor (experimental).</li>
+                <li>Works with Chameleon Store Studio 0.3.0, which makes videos from your composables.</li>
             </ul>
         """.trimIndent()
     }

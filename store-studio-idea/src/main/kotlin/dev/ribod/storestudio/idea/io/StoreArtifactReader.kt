@@ -34,9 +34,11 @@ public object StoreArtifactReader {
      * Discovers all modules in the project containing `build/store/` and parses their artifacts.
      */
     public fun loadAll(project: Project): List<ModuleStoreArtifacts> {
-        val candidateDirs = discoverModuleStoreDirs(project)
-        return candidateDirs.mapNotNull { (moduleName, storeDir) ->
-            loadModuleArtifacts(moduleName, storeDir)
+        val candidateDirs = discoverModuleDirs(project) {
+            !File(it, "build/store").list().isNullOrEmpty()
+        }
+        return candidateDirs.mapNotNull { (moduleName, moduleDir) ->
+            loadModuleArtifacts(moduleName, File(moduleDir, "build/store"))
         }
     }
 
@@ -202,7 +204,11 @@ public object StoreArtifactReader {
         }
     }
 
-    private fun discoverModuleStoreDirs(project: Project): Map<String, File> {
+    /** Module name to module directory, for every module that [accepts]. */
+    internal fun discoverModuleDirs(
+        project: Project,
+        accepts: (File) -> Boolean,
+    ): Map<String, File> {
         val result = LinkedHashMap<String, File>()
 
         // 1. Primary route: query IntelliJ ModuleManager
@@ -210,10 +216,8 @@ public object StoreArtifactReader {
         val modules = ModuleManager.getInstance(project).modules
         for (module in modules) {
             val modulePath = ExternalSystemApiUtil.getExternalProjectPath(module) ?: continue
-            val storeDir = File(modulePath, "build/store")
-            if (storeDir.isDirectory && storeDir.list()?.isNotEmpty() == true) {
-                val moduleName = formatModuleName(modulePath, project.basePath)
-                result[moduleName] = storeDir
+            if (accepts(File(modulePath))) {
+                result[formatModuleName(modulePath, project.basePath)] = File(modulePath)
             }
         }
 
@@ -221,32 +225,27 @@ public object StoreArtifactReader {
         if (result.isEmpty()) {
             val basePath = project.basePath?.let { File(it) }
             if (basePath != null && basePath.isDirectory) {
-                scanDirForStoreOutputs(basePath, basePath, result, depth = 0)
+                scanModuleDirs(basePath, basePath, accepts, result, depth = 0)
             }
         }
 
         return result
     }
 
-    private fun scanDirForStoreOutputs(
+    private fun scanModuleDirs(
         dir: File,
         projectRoot: File,
+        accepts: (File) -> Boolean,
         result: MutableMap<String, File>,
         depth: Int,
     ) {
         if (depth > 5) return
-        val children = dir.listFiles() ?: return
-        for (child in children) {
-            if (!child.isDirectory) continue
-            if (child.name == "build") {
-                val storeDir = File(child, "store")
-                if (storeDir.isDirectory && storeDir.list()?.isNotEmpty() == true) {
-                    val modulePath = dir.absolutePath
-                    val moduleName = formatModuleName(modulePath, projectRoot.absolutePath)
-                    result[moduleName] = storeDir
-                }
-            } else if (child.name !in IGNORED_DIRS) {
-                scanDirForStoreOutputs(child, projectRoot, result, depth + 1)
+        if (accepts(dir)) {
+            result[formatModuleName(dir.absolutePath, projectRoot.absolutePath)] = dir
+        }
+        for (child in dir.listFiles().orEmpty()) {
+            if (child.isDirectory && child.name !in IGNORED_DIRS) {
+                scanModuleDirs(child, projectRoot, accepts, result, depth + 1)
             }
         }
     }

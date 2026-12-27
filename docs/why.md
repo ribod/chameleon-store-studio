@@ -30,6 +30,8 @@ Chameleon Store Studio treats store assets like any other part of your codebase:
 - **They are reviewed.** Each pull request is compared with its base branch rendered on the same
   machine, so every visual and text change shows up as a diff report or a sticky comment, without
   committing images to the repository.
+- **They also move.** [Videos](videos/index.md) follow the same idea: real composables, recorded without an
+  emulator on every device and language, described in a text file and compared with what was approved.
 - **They are close to where you work.** The IDE plugin shows the gallery, a simulated store listing,
   the visual diff and validation results next to your code, and jumps to the composable that
   produced each image.

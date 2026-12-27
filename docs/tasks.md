@@ -41,6 +41,21 @@ on a module, for example `./gradlew :app:storeExport`.
 | `storeCi` | `--[no-]fail-on-drift`, `--[no-]fail-on-validation`, `--post-pr-comment`, `--pr-number=<n>` | Quality gate with summary and PR comment. |
 | `storeCiCheck` | | Lifecycle alias of `storeCi`. |
 
+## Videos
+
+They work on the files of `videos/`. See [Videos](videos/index.md).
+
+| Task | Options | Description |
+|---|---|---|
+| `storeVideoClips` | `--clip`, `--devices`, `--locales` | Record the clips made from composables, on every device and language, if the app changed. Runs before the tasks that export, approve or verify a video that uses them. |
+| `storeVideoCreate` | `--video` | Create an empty video. |
+| `storeVideoPreview` | `--video` | Start the editor and print its address. |
+| `storeVideoCheck` | `--video`, `--format`, `--for` | Look for mistakes without exporting. |
+| `storeVideoExport` | `--video`, `--locale`, `--format`, `--for` | Export the MP4 files to `build/store/videos/`. |
+| `storeVideoSync` | `--video` | Add the languages and devices of the project that a video does not have. |
+| `storeVideoCommand` | | Write the [`chameleon` command](videos/commands.md), for everything else and for AI agents. |
+| `storeVideoApprove`, `storeVideoVerify` | `--video` | Write down how the videos look, and fail when that changes. |
+
 ## Publishing
 
 | Task | Options | Description |

@@ -54,7 +54,11 @@ serviceAccount*.json
 # Store Studio: Baseline is tracked in git, but ignore generated cache and output
 **/.store/*
 !**/.store/baseline.json
+!**/.store/videos.json
 
 # Documentation site (Zensical)
 site/
 .venv/
+
+# The page of the video editor
+node_modules/

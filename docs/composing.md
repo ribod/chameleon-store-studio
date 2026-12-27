@@ -76,7 +76,8 @@ DeviceMockup(
 
 **Frames** (`DeviceFrame`): `Auto`, `PhonePunchHole` (Android phone with a centered camera),
 `PhoneIsland` (iPhone with Dynamic Island), `TabletSlim` (iPad Pro), `TabletAndroid`, `None` (no
-frame), and `Custom(…)` for your own proportions.
+frame), and `Custom(…)` for your own proportions. Wear OS screenshots have
+[no frame](concepts.md#targets-device-families-and-slots), as Google Play asks.
 
 **Safe area.** Content inside a mockup can read the insets through `LocalStoreSafeArea` or apply them
 with `Modifier.storeSafeAreaPadding(top, bottom, horizontal)`, useful when your screen draws edge to

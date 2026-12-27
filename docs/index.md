@@ -65,6 +65,7 @@ flowchart LR
 | **KSP processor** `store-studio-ksp` | Validates annotated functions at compile time and writes the screenshot manifest. |
 | **Runtime** `store-studio-runtime` | Compose building blocks for screenshots: canvas, headlines, device mockups, backgrounds. |
 | **Testing** `store-studio-testing` | Robolectric runner used by the fallback renderer. |
+| **Videos** `store-studio-videos` | `@StoreVideoClip` and the scripts that record the app for a [video](videos/index.md). |
 | **IDE plugin** | A tool window for Android Studio and IntelliJ IDEA to browse, preview, diff and validate assets. |
 
 The Gradle plugin adds the annotations, runtime and KSP processor to your module automatically, so

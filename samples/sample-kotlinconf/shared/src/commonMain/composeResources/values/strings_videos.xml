@@ -1,0 +1,24 @@
+<resources>
+    <string name="video_devsummit_pick">Pick the talks\nyou care about</string>
+    <string name="video_devsummit_know">See what each\none is about</string>
+    <string name="video_devsummit_save">Save them\nwith one tap</string>
+    <string name="video_devsummit_plan">Your plan,\nready to go</string>
+    <string name="video_devsummit_every">On every\nscreen you use</string>
+    <string name="video_every_device_pick">Pick a talk</string>
+    <string name="video_every_device_read">See what it is about</string>
+    <string name="video_every_device_keep">Saved in one tap</string>
+    <string name="video_guide_step_1">1. Choose</string>
+    <string name="video_guide_step_2">2. Read</string>
+    <string name="video_guide_step_3">3. Save</string>
+    <string name="video_guide_say_1">Hi! This is how you plan your day at DevSummit.</string>
+    <string name="video_guide_say_2">Open the agenda and choose a talk.</string>
+    <string name="video_guide_say_3">Read what it is about and who is giving it.</string>
+    <string name="video_guide_say_4">If you like it, save it to your plan.</string>
+    <string name="video_guide_say_5">And there it is, ready for the big day.</string>
+    <string name="video_limits_all">All of this\nis Compose</string>
+    <string name="video_limits_every">One test, every screen</string>
+    <string name="video_limits_charts">Charts that draw\nthemselves</string>
+    <string name="video_limits_cards_real">Your real\ncomponents</string>
+    <string name="video_limits_cards_note">No screenshots, no mockups</string>
+    <string name="video_limits_thousand">1,000 particles</string>
+</resources>

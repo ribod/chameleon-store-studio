@@ -87,6 +87,14 @@ public abstract class StoreStudioExtension @Inject constructor(objects: ObjectFa
     /** Continuous Integration quality gates, drift enforcement, and PR commenting options. */
     public val ci: CiOptions = objects.newInstance(CiOptions::class.java)
 
+    /** Videos made from Compose: clips, languages and devices. */
+    public val videos: VideoOptions = objects.newInstance(VideoOptions::class.java)
+
+    /** Configures the videos block. */
+    public fun videos(action: Action<VideoOptions>) {
+        action.execute(videos)
+    }
+
     /** Configures asset export options block. */
     public fun export(action: Action<ExportOptions>) {
         action.execute(export)

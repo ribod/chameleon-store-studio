@@ -1,0 +1,172 @@
+{
+  "schemaVersion": 1,
+  "id": "every-device",
+  "size": "1080x1920",
+  "fps": 60,
+  "duration": 10,
+  "locales": ["en-US", "es-MX"],
+  "font": "assets/inter.ttf",
+  "device": "phone",
+  "clips": { "app": { "src": "clips/plan-{device}-{locale}.mov" } },
+  "tracks": [
+    {
+      "id": "back",
+      "type": "media",
+      "items": [
+        { "id": "hills", "start": 0, "end": 10, "colors": ["#FFD9A0", "#F28C5E", "#D94F70", "#5B2A86"], "motion": "waves" }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "device",
+      "fit": 0.74,
+      "statusBar": { "time": "9:41", "icons": "light" },
+      "items": [
+        { "id": "walk", "start": 0, "end": 10, "clip": "app" }
+      ],
+      "camera": [
+        { "id": "in", "at": 0, "size": 0.9, "x": 0.5, "y": 1.1, "pitch": 10 },
+        { "id": "up", "at": 0.05, "size": 1, "y": 0.59, "yaw": 7, "pitch": 2, "length": 1 },
+        { "id": "talk", "at": 3.1, "size": 1.12, "y": 0.6, "yaw": -6 },
+        { "id": "save", "at": 5.4, "size": 1.12, "yaw": 5 },
+        { "id": "rest", "at": 7.6, "size": 1, "y": 0.59, "yaw": -4 }
+      ]
+    },
+    {
+      "id": "taps",
+      "type": "tap",
+      "device": "app",
+      "items": [
+        { "id": "tap-talk", "start": 2.35, "end": 3.0, "zone": "session_2", "radius": 0.045, "color": "#F2B544" },
+        { "id": "tap-save", "start": 4.95, "end": 5.6, "zone": "save_session", "radius": 0.04, "color": "#F2B544" }
+      ]
+    },
+    {
+      "id": "titles",
+      "type": "text",
+      "items": [
+        {
+          "id": "pick",
+          "start": 0,
+          "end": 3,
+          "text": "Res.string.video_every_device_pick",
+          "size": 0.075,
+          "y": 0.1,
+          "enter": "cut"
+        },
+        {
+          "id": "read",
+          "start": 3.1,
+          "end": 5.6,
+          "text": "Res.string.video_every_device_read",
+          "size": 0.075,
+          "y": 0.1,
+          "enter": "slide"
+        },
+        {
+          "id": "keep",
+          "start": 5.75,
+          "end": 10,
+          "text": "Res.string.video_every_device_keep",
+          "size": 0.075,
+          "y": 0.1,
+          "enter": "zoom",
+          "exit": "cut"
+        }
+      ]
+    },
+    {
+      "id": "tune",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "mandolin",
+      "reverb": 0.25,
+      "volume": 0.7,
+      "items": [
+        {
+          "id": "riff",
+          "start": 0,
+          "end": 9,
+          "loop": 8,
+          "notes": [
+            "0 D5 0.5 0.8",
+            "0.5 F#5 0.5 0.6",
+            "1 A5 0.5 0.8",
+            "2 F#5 0.5 0.7",
+            "3 A5 0.5 0.6",
+            "3.5 B5 0.5 0.7",
+            "4 G5 0.5 0.8",
+            "5 B5 0.5 0.6",
+            "6 A5 0.5 0.8",
+            "7 E5 0.5 0.6"
+          ]
+        },
+        { "id": "end", "start": 9, "end": 10, "notes": ["0 D5 1.5 0.9", "0 A5 1.5 0.7", "0 F#5 1.5 0.7"] }
+      ]
+    },
+    {
+      "id": "low",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "bass",
+      "volume": 0.8,
+      "items": [
+        {
+          "id": "bass",
+          "start": 0,
+          "end": 9,
+          "loop": 8,
+          "notes": ["0 D2 1.5 0.9", "1.5 D2 0.5 0.6", "2 A2 1 0.7", "4 G2 1.5 0.9", "5.5 G2 0.5 0.6", "6 A2 1 0.8"]
+        }
+      ]
+    },
+    {
+      "id": "beat",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "drums",
+      "volume": 0.7,
+      "items": [
+        {
+          "id": "beat-loop",
+          "start": 1,
+          "end": 9,
+          "loop": 2,
+          "notes": ["0 kick 0.5 0.9", "0.5 hat 0.25 0.5", "1 kick 0.5 0.9", "1 clap 0.5 0.5", "1.5 hat 0.25 0.5"]
+        }
+      ]
+    }
+  ],
+  "formats": {
+    "iphone": { "size": "1080x1920", "device": "iphone" },
+    "tablet-7": { "size": "1200x1600", "device": "tablet-7" },
+    "tablet": {
+      "size": "1920x1200",
+      "device": "tablet",
+      "changes": { "pick": { "size": 0.048, "y": 0.085 }, "read": { "size": 0.048, "y": 0.085 }, "keep": { "size": 0.048, "y": 0.085 } }
+    },
+    "ipad": { "size": "1200x1600", "device": "ipad" },
+    "laptop": {
+      "size": "1920x1080",
+      "device": "laptop",
+      "changes": { "pick": { "size": 0.048, "y": 0.085 }, "read": { "size": 0.048, "y": 0.085 }, "keep": { "size": 0.048, "y": 0.085 } }
+    },
+    "watch": { "size": "1080x1080", "device": "watch" },
+    "watch-square": { "size": "1080x1080", "device": "watch-square" },
+    "tv": {
+      "size": "1920x1080",
+      "device": "tv",
+      "changes": { "pick": { "size": 0.048, "y": 0.085 }, "read": { "size": 0.048, "y": 0.085 }, "keep": { "size": 0.048, "y": 0.085 } }
+    },
+    "car": {
+      "size": "1920x1080",
+      "device": "car",
+      "changes": { "pick": { "size": 0.048, "y": 0.085 }, "read": { "size": 0.048, "y": 0.085 }, "keep": { "size": 0.048, "y": 0.085 } }
+    },
+    "xr": {
+      "size": "1920x1080",
+      "device": "xr",
+      "changes": { "pick": { "size": 0.048, "y": 0.085 }, "read": { "size": 0.048, "y": 0.085 }, "keep": { "size": 0.048, "y": 0.085 } }
+    }
+  }
+}

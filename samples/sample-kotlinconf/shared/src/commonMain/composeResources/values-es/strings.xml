@@ -10,4 +10,103 @@
     <string name="promo_showcase">APP OFICIAL DE LA COMUNIDAD</string>
     <string name="promo_description">El encuentro principal de desarrolladores para aprender, conectar y explorar el ecosistema global de Kotlin.</string>
     <string name="promo_edition">COPENHAGUE 2026</string>
+
+    <string name="app_title">DevSummit 2026</string>
+    <string name="app_nav_agenda">Agenda</string>
+    <string name="app_nav_speakers">Ponentes</string>
+    <string name="app_nav_plan">Mi plan</string>
+    <string name="app_day_1">Día 1</string>
+    <string name="app_day_2">Día 2</string>
+    <string name="app_back">Atrás</string>
+    <string name="app_save_session">Guardar en mi plan</string>
+    <string name="app_saved_session">Guardada en mi plan</string>
+    <string name="app_plan_empty_title">Tu plan está vacío</string>
+    <string name="app_plan_empty_body">Guarda sesiones desde la Agenda para tenerlas siempre a mano.</string>
+    <string name="app_detail_empty_title">Elige una sesión</string>
+    <string name="app_detail_empty_body">Selecciona cualquier charla de la lista para ver su resumen completo y datos del ponente.</string>
+    <string name="app_detail_speaker">Ponente</string>
+    <string name="watch_next">Sigue ahora</string>
+    <string name="watch_save">Guardar</string>
+    <string name="watch_saved">En tu plan</string>
+    <string name="app_detail_about">Sobre esta sesión</string>
+    <plurals name="app_plan_count">
+        <item quantity="one">%1$d guardada</item>
+        <item quantity="other">%1$d guardadas</item>
+    </plurals>
+
+    <string name="prog_track_keynote">Magistral</string>
+    <string name="prog_track_ui">Multiplataforma</string>
+    <string name="prog_track_language">Lenguaje</string>
+    <string name="prog_track_backend">Backend</string>
+    <string name="prog_track_tools">Herramientas</string>
+
+    <string name="prog_sp1_name">Nora Lindholm</string>
+    <string name="prog_sp1_role">Ingeniera Principal</string>
+    <string name="prog_sp1_company">Nordic Labs</string>
+    <string name="prog_sp1_bio">Diseña arquitecturas compartidas de interfaz móvil y escritorio para equipos multiplataforma.</string>
+
+    <string name="prog_sp2_name">Mateo Salgado</string>
+    <string name="prog_sp2_role">Ingeniero de Compiladores</string>
+    <string name="prog_sp2_company">Helios Systems</string>
+    <string name="prog_sp2_bio">Trabaja en inferencia de tipos, compilaciones incrementales y diagnósticos para herramientas.</string>
+
+    <string name="prog_sp3_name">Priya Nair</string>
+    <string name="prog_sp3_role">Arquitecta Backend</string>
+    <string name="prog_sp3_company">Cloudpine</string>
+    <string name="prog_sp3_bio">Construye servicios resilientes orientados a eventos con concurrencia estructurada.</string>
+
+    <string name="prog_sp4_name">Tomasz Kowalski</string>
+    <string name="prog_sp4_role">Líder de Sistemas de Diseño</string>
+    <string name="prog_sp4_company">Pixelcraft</string>
+    <string name="prog_sp4_bio">Se enfoca en diseños adaptables, movimiento sutil y tipografía accesible.</string>
+
+    <string name="prog_sp5_name">Mei-Ling Zhou</string>
+    <string name="prog_sp5_role">Líder de Productividad</string>
+    <string name="prog_sp5_company">Vergeware</string>
+    <string name="prog_sp5_bio">Ayuda a equipos de ingeniería a acelerar integración continua, pruebas y entregas.</string>
+
+    <string name="prog_sp6_name">Daniel Okafor</string>
+    <string name="prog_sp6_role">Líder de Rendimiento Móvil</string>
+    <string name="prog_sp6_company">Harbor Tech</string>
+    <string name="prog_sp6_bio">Optimiza arranque, fluidez de cuadros y memoria en apps para teléfono y tableta.</string>
+
+    <string name="prog_s1_title">Apertura: Construir una vez para cada pantalla</string>
+    <string name="prog_s1_time">09:00 - 09:50</string>
+    <string name="prog_s1_room">Sala Principal</string>
+    <string name="prog_s1_desc">Cómo las bases compartidas ayudan a equipos pequeños a lanzar experiencias cuidadas en teléfono, tableta y escritorio sin duplicar lógica.</string>
+
+    <string name="prog_s2_title">Diseños adaptables que se sienten nativos</string>
+    <string name="prog_s2_time">10:15 - 11:00</string>
+    <string name="prog_s2_room">Sala A</string>
+    <string name="prog_s2_desc">Deja atrás pantallas estiradas usando rieles laterales, ancho de lectura cómodo y estado estable al cambiar de tamaño.</string>
+
+    <string name="prog_s3_title">Diagnósticos más claros en compiladores modernos</string>
+    <string name="prog_s3_time">11:30 - 12:15</string>
+    <string name="prog_s3_room">Sala B</string>
+    <string name="prog_s3_desc">Un recorrido práctico sobre cómo errores más precisos aceleran la edición y mejoran la experiencia diaria.</string>
+
+    <string name="prog_s4_title">Concurrencia estructurada bajo carga real</string>
+    <string name="prog_s4_time">14:00 - 14:45</string>
+    <string name="prog_s4_room">Sala C</string>
+    <string name="prog_s4_desc">Patrones de cancelación, control de presión y cierre ordenado cuando llegan miles de peticiones simultáneas.</string>
+
+    <string name="prog_s5_title">Día 2: Ingeniería tranquila a gran escala</string>
+    <string name="prog_s5_time">09:30 - 10:15</string>
+    <string name="prog_s5_room">Sala Principal</string>
+    <string name="prog_s5_desc">Lecciones para mantener herramientas confiables por años: compilaciones predecibles, pruebas rápidas y decisiones simples.</string>
+
+    <string name="prog_s6_title">Listas fluidas a 60 fps en cualquier equipo</string>
+    <string name="prog_s6_time">10:45 - 11:30</string>
+    <string name="prog_s6_room">Sala A</string>
+    <string name="prog_s6_desc">Mide recomposiciones, reduce asignaciones innecesarias y logra un desplazamiento suave de teléfono a escritorio.</string>
+
+    <string name="prog_s7_title">Pruebas locales rápidas sin falsos fallos</string>
+    <string name="prog_s7_time">13:00 - 13:45</string>
+    <string name="prog_s7_room">Sala B</string>
+    <string name="prog_s7_desc">Organiza dobles ligeros y relojes deterministas para ejecutar todas tus pruebas en segundos antes de publicar.</string>
+
+    <string name="prog_s8_title">Color, contraste y movimiento accesibles</string>
+    <string name="prog_s8_time">14:15 - 15:00</string>
+    <string name="prog_s8_room">Sala C</string>
+    <string name="prog_s8_desc">Técnicas concretas para mantener botones amplios, contraste claro en tema oscuro o luminoso y transiciones amables.</string>
 </resources>

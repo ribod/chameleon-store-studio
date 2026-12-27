@@ -44,6 +44,8 @@ Chameleon Store Studio makes them part of your codebase:
 - **Validated.** About fifty Google Play and App Store rules are checked before you upload anything.
 - **Reviewed.** Visual and text changes show up in pull requests, compared with the base branch
   rendered on the same machine, without committing images.
+- **Videos too (experimental).** The same composables, devices and languages make promos and tutorials,
+  from a file you can review in Git. See [Videos](docs/videos/index.md).
 - **In your IDE.** A tool window shows the gallery, a simulated store listing, the diff and validation
   results, and jumps to the code behind each image.
 
@@ -56,6 +58,7 @@ Chameleon Store Studio makes them part of your codebase:
 | `store-studio-ksp` | Compile-time checks and screenshot manifest. |
 | `store-studio-runtime` | Canvas, headlines, device mockups, status bars (off by default) and backgrounds (KMP). |
 | `store-studio-testing` | Robolectric harness for the fallback renderer. |
+| `store-studio-videos` | `@StoreVideoClip`: records the app for a video, without an emulator. |
 | IDE plugin | Tool window for Android Studio and IntelliJ IDEA. |
 
 ## Quick start
@@ -68,7 +71,7 @@ Store Studio adds its libraries and the KSP processor for you.
 // build.gradle.kts (root)
 plugins {
     id("com.google.devtools.ksp") version "2.3.12" apply false
-    id("dev.ribod.storestudio") version "0.2.0" apply false
+    id("dev.ribod.storestudio") version "0.3.0" apply false
 }
 
 // app/build.gradle.kts

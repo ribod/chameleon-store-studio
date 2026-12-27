@@ -38,8 +38,15 @@ import org.jetbrains.kotlinconf.theme.KotlinTextTertiary
 fun SessionCard(
     session: Session,
     modifier: Modifier = Modifier,
+    containerColor: Color = KotlinDarkSurface,
+    borderColor: Color = KotlinCardBorder,
+    titleColor: Color = KotlinTextPrimary,
+    subtitleColor: Color = KotlinTextSecondary,
+    metaColor: Color = KotlinTextTertiary,
+    chipBackground: Color = KotlinChipBackground,
+    accentColor: Color? = null,
 ) {
-    val trackColor = when (session.track) {
+    val trackColor = accentColor ?: when (session.track) {
         "Keynote" -> KotlinPurple
         "Multiplatform" -> KotlinOrange
         "Language" -> KotlinBlue
@@ -50,8 +57,8 @@ fun SessionCard(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(KotlinDarkSurface)
-            .border(1.dp, KotlinCardBorder, RoundedCornerShape(16.dp))
+            .background(containerColor)
+            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
             .padding(16.dp),
     ) {
         Column {
@@ -70,20 +77,20 @@ fun SessionCard(
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
                         text = session.time,
-                        color = KotlinTextTertiary,
+                        color = metaColor,
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Medium,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = "•",
-                        color = KotlinTextTertiary,
+                        color = metaColor,
                         fontSize = 12.sp,
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                     Text(
                         text = session.room,
-                        color = KotlinTextTertiary,
+                        color = metaColor,
                         fontSize = 12.sp,
                     )
                 }
@@ -91,7 +98,7 @@ fun SessionCard(
                 Box(
                     modifier = Modifier
                         .clip(RoundedCornerShape(8.dp))
-                        .background(KotlinChipBackground)
+                        .background(chipBackground)
                         .padding(horizontal = 8.dp, vertical = 4.dp),
                 ) {
                     Text(
@@ -107,7 +114,7 @@ fun SessionCard(
 
             Text(
                 text = session.title,
-                color = KotlinTextPrimary,
+                color = titleColor,
                 fontSize = 16.sp,
                 fontWeight = FontWeight.Bold,
                 lineHeight = 22.sp,
@@ -133,7 +140,7 @@ fun SessionCard(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "${session.speaker.name} (${session.speaker.company})",
-                    color = KotlinTextSecondary,
+                    color = subtitleColor,
                     fontSize = 13.sp,
                 )
             }

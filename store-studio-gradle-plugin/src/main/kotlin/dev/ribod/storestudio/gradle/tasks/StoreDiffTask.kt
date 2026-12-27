@@ -28,6 +28,7 @@ import org.gradle.api.tasks.options.Option
 import org.gradle.process.ExecOperations
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.OutputStream
 import javax.inject.Inject
 
 /**
@@ -335,8 +336,8 @@ public abstract class StoreDiffTask : DefaultTask() {
                         "--build-cache",
                         "--console=plain",
                     )
-                    spec.standardOutput = logStream
-                    spec.errorOutput = logStream
+                    spec.standardOutput = SharedOutput(logStream)
+                    spec.errorOutput = SharedOutput(logStream)
                     spec.isIgnoreExitValue = true
                 }
             }
@@ -487,6 +488,14 @@ public abstract class StoreDiffTask : DefaultTask() {
         }
         val text = if (result.exitValue == 0) out else err
         return Pair(result.exitValue, text.toString(Charsets.UTF_8).trim())
+    }
+
+    /** Gradle closes each output when it ends, and what the other one had left to write was lost. */
+    private class SharedOutput(private val target: OutputStream) : OutputStream() {
+        override fun write(byte: Int) = target.write(byte)
+        override fun write(bytes: ByteArray, offset: Int, length: Int) =
+            target.write(bytes, offset, length)
+        override fun flush() = target.flush()
     }
 
     private companion object {

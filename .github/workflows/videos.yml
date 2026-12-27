@@ -1,0 +1,59 @@
+name: Videos
+
+# Records the sample app and exports its video for each platform. Only by hand: the files are heavy
+# and nothing depends on them.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    name: Export for ${{ matrix.platform }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        platform: [tiktok, youtube, app-store-iphone, app-store-ipad]
+    env:
+      # The one of the system also has x264, which Chameleon cannot ship
+      STORESTUDIO_FFMPEG: /usr/bin/ffmpeg
+      VIDEOS: samples/sample-kotlinconf/videos
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Install ffmpeg and the libraries for drawing
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libegl1 libgl1 libfontconfig1 libx11-6
+
+      - name: Build the program
+        run: |
+          ./gradlew :store-studio-video-cli:installDist
+          echo "$PWD/store-studio-video-cli/build/install/chameleon/bin" >> "$GITHUB_PATH"
+
+      # They are not in Git: the tests of the app draw them again
+      - name: Record the clips
+        run: chameleon video clips --task :app:testDebugUnitTest --dir "$VIDEOS"
+
+      - name: Measure
+        run: chameleon video benchmark devsummit --dir "$VIDEOS" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Export
+        run: chameleon video render devsummit --for ${{ matrix.platform }} --out "$PWD/out" --dir "$VIDEOS"
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: videos-${{ matrix.platform }}
+          path: out/*.mp4
+          retention-days: 14

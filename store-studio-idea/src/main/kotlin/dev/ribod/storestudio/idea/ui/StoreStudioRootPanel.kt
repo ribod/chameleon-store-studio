@@ -10,7 +10,7 @@ import javax.swing.JPanel
 
 /**
  * Root container panel for Store Studio managing state transitions between
- * empty state setup guide and the 4 interactive feature tabs.
+ * empty state setup guide and the interactive feature tabs.
  */
 public class StoreStudioRootPanel(private val project: Project, parentDisposable: Disposable) :
     JPanel() {
@@ -23,11 +23,14 @@ public class StoreStudioRootPanel(private val project: Project, parentDisposable
     private val diffPanel = StoreDiffPanel(project) { reload() }
     private val validationPanel = StoreValidationPanel(project) { reload() }
 
+    private val videosPanel = VideosPanel(project) { reload() }
+
     private val tabbedPane = JBTabbedPane().apply {
         addTab("Gallery", galleryPanel)
         addTab("Store Preview", previewPanel)
         addTab("Changes & Diff", diffPanel)
         addTab("Validation", validationPanel)
+        addTab("Videos", videosPanel)
     }
 
     private val artifacts = StoreArtifactsService.getInstance(project)
@@ -59,7 +62,9 @@ public class StoreStudioRootPanel(private val project: Project, parentDisposable
         val loadedModules = snapshot.modules
         val hasAnyArtifacts = loadedModules.any { it.hasArtifacts }
 
-        if (hasAnyArtifacts) {
+        videosPanel.updateVideos(snapshot.videos)
+
+        if (hasAnyArtifacts || snapshot.videos.isNotEmpty()) {
             galleryPanel.updateArtifacts(loadedModules, snapshot.cards)
             previewPanel.updateArtifacts(loadedModules, snapshot.cards)
             diffPanel.updateArtifacts(loadedModules)

@@ -2,7 +2,7 @@
 
 ## Build tools
 
-Chameleon Store Studio 0.2.0 is tested against two stacks, the oldest supported and the latest:
+Chameleon Store Studio 0.3.0 is tested against two stacks, the oldest supported and the latest:
 
 | Tool | Minimum tested | Latest tested |
 |---|---|---|

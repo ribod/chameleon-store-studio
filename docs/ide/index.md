@@ -31,6 +31,7 @@ When a Gradle build finishes, the tool window reloads automatically (configurabl
 | [Store Preview](store-preview.md) | A simulated Google Play or App Store listing page. |
 | [Changes & Diff](diff.md) | Visual and text changes against the base branch or a baseline. |
 | [Validation](validation.md) | Store rule findings, with jumps to the source. |
+| [Videos](../videos/index.md) | The videos of each module: play, export, record their clips or open the editor. |
 
 The toolbar also has **Refresh**, actions to run `storeExport`, `storeValidate` and `storeDiff`, and
 **Publish…**, which opens the [Publish dialog](publishing.md).

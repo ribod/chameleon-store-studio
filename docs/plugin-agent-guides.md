@@ -35,7 +35,7 @@ Root `build.gradle.kts`:
 ```kotlin
 plugins {
     id("com.google.devtools.ksp") version "2.3.12" apply false
-    id("dev.ribod.storestudio") version "0.2.0" apply false
+    id("dev.ribod.storestudio") version "0.3.0" apply false
 }
 ```
 

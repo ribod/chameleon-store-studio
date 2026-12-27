@@ -1,0 +1,500 @@
+{
+  "schemaVersion": 1,
+  "id": "limits",
+  "size": "1920x1080",
+  "fps": 60,
+  "duration": 24,
+  "locales": ["en-US", "es-MX"],
+  "font": "assets/inter.ttf",
+  "clips": {
+    "phone": { "src": "clips/plan-phone-{locale}.mov" },
+    "tablet": { "src": "clips/plan-tablet-{locale}.mov" },
+    "watch": { "src": "clips/plan-watch-{locale}.mov" },
+    "tv": { "src": "clips/plan-tv-{locale}.mov" },
+    "car": { "src": "clips/plan-car-{locale}.mov" },
+    "ipad": { "src": "clips/plan-ipad-{locale}.mov" },
+    "laptop": { "src": "clips/plan-laptop-{locale}.mov" },
+    "xr": { "src": "clips/plan-xr-{locale}.mov" },
+    "globe": { "src": "clips/globe-en-US.mov" },
+    "chart": { "src": "clips/chart-en-US.mov" },
+    "bookmark": { "src": "clips/bookmark-en-US.mov" },
+    "cards": { "src": "clips/cards-{locale}.mov" }
+  },
+  "tracks": [
+    {
+      "id": "back",
+      "type": "media",
+      "items": [
+        {
+          "id": "plasma",
+          "start": 0,
+          "end": 4.2,
+          "colors": ["#2A0F6B", "#E0457B", "#FFB86B"],
+          "shader": "half4 main(float2 p) {\n  float2 u = (p - 0.5 * size) / size.y;\n  float t = time * 0.35;\n  for (int i = 1; i < 6; i++) {\n    float k = float(i);\n    u += float2(0.55 / k * sin(k * u.y * 2.2 + t + 0.3 * k), 0.45 / k * cos(k * u.x * 2.6 + t * 1.3));\n  }\n  float a = 0.5 + 0.5 * sin(2.4 * u.x + 1.1 * u.y);\n  float b = 0.5 + 0.5 * cos(2.0 * u.y - t);\n  half4 c = mix(color1, color2, half(a));\n  return mix(c, color3, half(b * b * 0.65));\n}"
+        },
+        {
+          "id": "floor",
+          "start": 4,
+          "end": 9.2,
+          "colors": ["#FF9A76", "#7A1FA2", "#FFF3E0"],
+          "motion": "grid",
+          "enter": "fade",
+          "enterLength": 0.2
+        },
+        {
+          "id": "lights",
+          "start": 9,
+          "end": 13.2,
+          "colors": ["#06312F", "#0FA58A", "#7CE7C1"],
+          "motion": "aurora",
+          "enter": "fade",
+          "enterLength": 0.2
+        },
+        {
+          "id": "beams",
+          "start": 13,
+          "end": 17.2,
+          "colors": ["#F28C28", "#E4572E", "#FFC857"],
+          "motion": "rays",
+          "enter": "fade",
+          "enterLength": 0.2
+        },
+        {
+          "id": "space",
+          "start": 17,
+          "end": 24,
+          "colors": ["#050816", "#7C5CFF", "#52D6FF"],
+          "motion": "stars",
+          "enter": "fade",
+          "enterLength": 0.2
+        }
+      ]
+    },
+    {
+      "id": "art",
+      "type": "media",
+      "items": [
+        { "id": "globe", "start": 0, "end": 4.1, "clip": "globe", "box": [0.54, 0.07, 0.484, 0.86], "enter": "cut" },
+        { "id": "chart", "start": 9.1, "end": 13.1, "clip": "chart", "box": [0.5, 0.12, 0.45, 0.8], "enter": "cut" },
+        { "id": "cards", "start": 13.1, "end": 17.1, "clip": "cards", "box": [0.45, 0, 0.5625, 1], "enter": "cut" },
+        { "id": "bookmark", "start": 17.2, "end": 21.4, "clip": "bookmark", "box": [0.29, -0.02, 0.42, 0.747], "enter": "cut" }
+      ]
+    },
+    {
+      "id": "tv",
+      "type": "device",
+      "frame": "tv",
+      "fit": 0.52,
+      "items": [
+        { "id": "tv-on", "start": 4, "end": 9, "clip": "tv", "from": "save" }
+      ],
+      "camera": [
+        { "id": "tv-in", "at": 4, "size": 0.6, "x": 0.5, "y": 0.96, "yaw": 0, "pitch": 14 },
+        { "id": "tv-up", "at": 4.05, "size": 1, "x": 0.5, "y": 0.46, "yaw": 0, "pitch": 2, "length": 1 }
+      ]
+    },
+    {
+      "id": "ipad",
+      "type": "device",
+      "frame": "ipad",
+      "fit": 0.5,
+      "items": [
+        { "id": "ipad-on", "start": 4, "end": 9, "clip": "ipad", "from": "save" }
+      ],
+      "camera": [
+        { "id": "ipad-in", "at": 4, "size": 0.6, "x": -0.49200000000000005, "y": 1.05, "yaw": 42, "pitch": 14 },
+        { "id": "ipad-up", "at": 4.3, "size": 1, "x": 0.19, "y": 0.55, "yaw": 14, "pitch": 2, "length": 1 }
+      ]
+    },
+    {
+      "id": "tablet",
+      "type": "device",
+      "frame": "laptop",
+      "fit": 0.42,
+      "items": [
+        { "id": "tablet-on", "start": 4, "end": 9, "clip": "laptop", "from": "save" }
+      ],
+      "camera": [
+        { "id": "tablet-in", "at": 4, "size": 0.6, "x": 1.4600000000000002, "y": 1.06, "yaw": -42, "pitch": 14 },
+        { "id": "tablet-up", "at": 4.45, "size": 1, "x": 0.8, "y": 0.56, "yaw": -14, "pitch": 2, "length": 1 }
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "device",
+      "frame": "phone",
+      "fit": 0.5,
+      "items": [
+        { "id": "phone-on", "start": 4, "end": 9, "clip": "phone", "from": "save" }
+      ],
+      "camera": [
+        { "id": "phone-in", "at": 4, "size": 0.6, "x": 0.019999999999999907, "y": 1.1600000000000001, "yaw": 24, "pitch": 14 },
+        { "id": "phone-up", "at": 4.65, "size": 1, "x": 0.35, "y": 0.66, "yaw": 8, "pitch": 2, "length": 1 }
+      ]
+    },
+    {
+      "id": "car",
+      "type": "device",
+      "frame": "car",
+      "fit": 0.33,
+      "items": [
+        { "id": "car-on", "start": 4, "end": 9, "clip": "car", "from": "save" }
+      ],
+      "camera": [
+        { "id": "car-in", "at": 4, "size": 0.6, "x": 0.852, "y": 1.26, "yaw": -15, "pitch": 14 },
+        { "id": "car-up", "at": 4.8, "size": 1, "x": 0.61, "y": 0.76, "yaw": -5, "pitch": 2, "length": 1 }
+      ]
+    },
+    {
+      "id": "watch",
+      "type": "device",
+      "frame": "watch",
+      "fit": 0.36,
+      "items": [
+        { "id": "watch-on", "start": 4, "end": 9, "clip": "watch", "from": "save" }
+      ],
+      "camera": [
+        { "id": "watch-in", "at": 4, "size": 0.6, "x": 1.7160000000000002, "y": 1.3, "yaw": -30, "pitch": 14 },
+        { "id": "watch-up", "at": 5, "size": 1, "x": 0.88, "y": 0.8, "yaw": -10, "pitch": 2, "length": 1 }
+      ]
+    },
+    {
+      "id": "logo",
+      "type": "shape",
+      "viewport": [256, 256],
+      "items": [
+        { "id": "facet-1", "start": 21.695, "end": 24, "path": "M34 109L31 112.5L28.9 117.2L28.5 122.8L28.7 128.5L29.2 134.2L30 139.9L31 145.7L32.2 151.5L33.5 157.2L34.8 162.8L36 168.2L37.1 173.4L38 178.3L38.6 182.8L39 186.8L39.1 190.1L38.8 192.5L38.1 195.2L37.8 197.3L37.5 199.5L37.4 201.8V204L58.2 204.2L58.4 203.2L58.6 202.3L58.8 201.3L59.1 200.3L60.2 196.2L60.7 190.9L60.6 185.6L60.2 180.3L59.4 174.8L58.4 169.3L57.2 163.7L56 158.1L54.8 152.5L53.6 147L52.5 141.6L52 136.5V132L50.5 127.2V123.3L50.7 120.1L51.2 117.6L52.3 114.9L34 109Z", "color": "#2AB16F", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-2", "start": 21.739, "end": 24, "path": "M37.3999 204L37.4999 206.2L37.7999 208.3L38.1999 210.4L38.6999 212.5L39.2999 214.6L40.0999 216.5L40.9999 218.5L41.8999 220.3L42.9999 222.1L44.1999 223.8L45.4999 225.4L46.7999 226.9L48.1999 228.3L49.6999 229.6L51.2999 230.8L52.8999 232L54.5999 233L56.2999 233.9L58.0999 234.6L59.7999 235.3L61.5999 235.9L66.9999 219.7L66.1999 219.4L65.3999 218.9L64.6999 218.4L63.9999 217.9L63.2999 217.4L62.5999 216.8L61.9999 216.1L61.4999 215.4L60.8999 214.7L60.3999 213.9L59.9999 213.2L59.5999 212.3L59.1999 211.5L58.8999 210.6L58.5999 209.7L58.3999 208.8L58.2999 207.9L58.1999 207V206V205.1V204.2L37.3999 204Z", "color": "#8AD54E", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-3", "start": 21.782, "end": 24, "path": "M61.6001 235.9L63.5001 236.3L65.3001 236.6L67.1001 236.9L69.0001 237H70.8001L72.6001 236.8L74.4001 236.6L76.1001 236.3L77.8001 235.9L79.5001 235.3L81.1001 234.7L82.6001 234L84.1001 233.2L85.6001 232.3L86.9001 231.4L88.2001 230.3L89.4001 229.2L90.6001 228.1L91.6001 226.9L92.6001 225.6L93.5001 224.3L94.3001 223L83.3001 216.1L82.8001 216.7L82.3001 217.2L81.7001 217.7L81.1001 218.2L80.4001 218.7L79.8001 219.1L79.1001 219.5L78.3001 219.9L77.6001 220.2L76.8001 220.4L76.0001 220.6L75.2001 220.8L74.4001 220.9L73.6001 221H72.7001H71.9001L71.1001 220.9L70.2001 220.8L69.4001 220.6L68.6001 220.3L67.8001 220.1L67.0001 219.7L61.6001 235.9Z", "color": "#1AA589", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-4", "start": 21.825, "end": 24, "path": "M94.3 223L95 221.6L95.6 220.2L96.1 218.7L96.5 217.3L96.9 215.9L97.1 214.4L97.3 213V211.5V210.1L97.2 208.7L97 207.3L96.7 205.9L96.4 204.6L95.9 203.3L95.4 202.1L94.9 200.9L94.2 199.8L93.5 198.7L92.8 197.6L92 196.7L91.1 195.8L84.2 201.7L84.6 202.3L84.9 202.9L85.2 203.5L85.5 204.2L85.7 204.9L85.9 205.6L86 206.3L86.1 207L86.2 207.7V208.4L86.1 209.2L86 209.9L85.9 210.6L85.7 211.4L85.5 212.1L85.3 212.8L85 213.5L84.6 214.2L84.2 214.8L83.8 215.5L83.3 216.1L94.3 223Z", "color": "#B1DD52", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-5", "start": 21.868, "end": 24, "path": "M91.1 195.8L90.2 194.9L89.3 194.1L88.3 193.4L87.3 192.8L86.2 192.2L85.2 191.7L84.1 191.3L83.1 191L82 190.7L80.9 190.5L79.8 190.3H78.8L77.7 190.2L76.7 190.3L75.6 190.4L74.6 190.6L73.7 190.9L72.7 191.2L71.9 191.5L71 191.9L70.2 192.4L69.5 192.8L71.7 197.3L72.3 197.1L72.9 196.9L73.5 196.8L74.2 196.7H74.8H75.4H76L76.7 196.8L77.3 196.9L77.9 197L78.5 197.2L79.1 197.5L79.7 197.7L80.3 198L80.9 198.4L81.5 198.7L82 199.2L82.5 199.6L83 200.1L83.4 200.6L83.9 201.1L84.2 201.7L91.1 195.8Z", "color": "#128E8B", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-6", "start": 21.48, "end": 24, "path": "M73 166L83 167C89 168.333 92.3333 171.333 93 176C87 173.333 80.3333 172 73 172V166Z", "color": "#117662", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-7", "start": 21.48, "end": 24, "path": "M113.5 161.5L123.5 162.5C129.5 163.833 132.833 166.833 133.5 171.5C127.5 168.833 120.833 167.5 113.5 167.5V161.5Z", "color": "#1D7F4E", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-8", "start": 21.35, "end": 24, "path": "M18 179.7C18 176.034 21.3333 174.2 28 174.2L226 157.7C234 157.7 238 159.534 238 163.2L18 179.7Z", "color": "#128E8B", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-9", "start": 21.35, "end": 24, "path": "M18 179.7L238 163.2C238 166.867 234 168.7 226 168.7L28 185.2C21.3333 185.2 18 183.367 18 179.7Z", "color": "#106F6D", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-10", "start": 21.393, "end": 24, "path": "M75 119H97L72 151L56 153L75 119Z", "color": "#19A689", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-11", "start": 21.436, "end": 24, "path": "M56 153L72 151L90 166L74 168L56 153Z", "color": "#1FA489", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-12", "start": 21.48, "end": 24, "path": "M76 165H90C94.6667 165.779 96.6667 169.501 96 176.168C91.3333 172.835 85.6667 171.445 79 172L76 165Z", "color": "#19A689", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-13", "start": 21.393, "end": 24, "path": "M123 121H145L120 153L104 155L123 121Z", "color": "#29B26E", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-14", "start": 21.436, "end": 24, "path": "M104 155L120 153L136 164L120 166L104 155Z", "color": "#2EAF6F", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-15", "start": 21.48, "end": 24, "path": "M122 163H136C140.667 162.628 142.667 165.776 142 172.442C137.333 169.109 131.667 168.295 125 170L122 163Z", "color": "#29B26E", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-16", "start": 21.566, "end": 24, "path": "M34 109C42 83.6667 62 68.3333 94 63L102 105L34 109Z", "color": "#29B26E", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-17", "start": 21.609, "end": 24, "path": "M94 63.0001C114 59.0001 132 62.3335 148 73.0001L102 105L94 63.0001Z", "color": "#8AD64D", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-18", "start": 21.652, "end": 24, "path": "M148 73L156 137L102 105L148 73Z", "color": "#108E8B", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-19", "start": 21.523, "end": 24, "path": "M102 105L156 137C121.333 141 86.6667 139.667 52 133L102 105Z", "color": "#19A689", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-20", "start": 21.566, "end": 24, "path": "M34 109L102 105L52 133L34 109Z", "color": "#B2DE51", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-21", "start": 21.998, "end": 24, "path": "M132 79L148 27L176 49L162 77L132 79Z", "color": "#8AD64D", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-22", "start": 22.041, "end": 24, "path": "M148 27.0001C169.333 23.0001 188 31.6668 204 53.0001L177.5 50.5L148 27.0001Z", "color": "#B2DE51", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-23", "start": 21.955, "end": 24, "path": "M142 77L176 49L208 69L192 97L142 77Z", "color": "#19A689", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-24", "start": 22.084, "end": 24, "path": "M192 97L208 69C222.667 75.6667 234.667 86.3333 244 101L192 97Z", "color": "#8AD64D", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-25", "start": 22.127, "end": 24, "path": "M192 97L244 101C237.333 117 221.333 125.667 196 127L192 97Z", "color": "#29B26E", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-26", "start": 21.911, "end": 24, "path": "M142 77L192 97L196 127C177.308 132.237 166.867 136.379 148.051 137.828L142 77Z", "color": "#B2DE51", "enter": "grow", "enterLength": 0.3 },
+        { "id": "facet-27", "start": 22.17, "end": 24, "path": "M163 75C163 82.6913 166.055 90.0675 171.494 95.5061C176.932 100.945 184.309 104 192 104C199.691 104 207.068 100.945 212.506 95.5061C217.945 90.0675 221 82.6913 221 75C221 67.3087 217.945 59.9325 212.506 54.4939C207.068 49.0553 199.691 46 192 46C184.309 46 176.932 49.0553 171.494 54.4939C166.055 59.9325 163 67.3087 163 75Z", "color": "#8BDB4B", "enter": "grow", "enterLength": 0.22 },
+        { "id": "facet-28", "start": 22.214, "end": 24, "path": "M171.8 67.7C173.912 62.5826 177.917 58.4771 182.98 56.2384C188.043 53.9997 193.775 53.8004 198.981 55.682C204.188 57.5635 208.468 61.381 210.93 66.3393C213.393 71.2977 213.847 77.0147 212.2 82.3L171.8 67.7Z", "color": "#F8AD24", "enter": "grow", "enterLength": 0.22 },
+        { "id": "facet-29", "start": 22.214, "end": 24, "path": "M171.8 67.7002C170.153 72.9855 170.607 78.7026 173.07 83.6609C175.532 88.6193 179.812 92.4367 185.019 94.3183C190.225 96.1998 195.957 96.0005 201.02 93.7618C206.083 91.5231 210.088 87.4176 212.2 82.3002L171.8 67.7002Z", "color": "#F18F4C", "enter": "grow", "enterLength": 0.22 },
+        { "id": "facet-30", "start": 22.257, "end": 24, "path": "M188 78C188 80.9174 189.159 83.7153 191.222 85.7782C193.285 87.8411 196.083 89 199 89C201.917 89 204.715 87.8411 206.778 85.7782C208.841 83.7153 210 80.9174 210 78C210 75.0826 208.841 72.2847 206.778 70.2218C204.715 68.1589 201.917 67 199 67C196.083 67 193.285 68.1589 191.222 70.2218C189.159 72.2847 188 75.0826 188 78Z", "color": "#0B3B3A", "enter": "grow", "enterLength": 0.22 },
+        { "id": "facet-31", "start": 22.3, "end": 24, "path": "M202.3 77.6001C204.233 77.6001 205.8 76.0331 205.8 74.1001C205.8 72.1671 204.233 70.6001 202.3 70.6001C200.367 70.6001 198.8 72.1671 198.8 74.1001C198.8 76.0331 200.367 77.6001 202.3 77.6001Z", "color": "#FFFFFF", "enter": "grow", "enterLength": 0.22 }
+      ],
+      "camera": [
+        { "id": "logo-in", "at": 21.35, "size": 0.27, "x": 0.5, "y": 0.36 },
+        { "id": "logo-rest", "at": 22.3, "size": 0.24, "x": 0.5, "y": 0.33 }
+      ]
+    },
+    {
+      "id": "words",
+      "type": "text",
+      "items": [
+        {
+          "id": "all",
+          "start": 0.1,
+          "end": 4,
+          "text": "Res.string.video_limits_all",
+          "size": 0.068,
+          "x": 0.07,
+          "y": 0.5,
+          "align": "left",
+          "enter": "letters"
+        },
+        {
+          "id": "every",
+          "start": 4.3,
+          "end": 9,
+          "text": "Res.string.video_limits_every",
+          "size": 0.044,
+          "y": 0.09,
+          "enter": "zoom"
+        },
+        {
+          "id": "number",
+          "start": 9.2,
+          "end": 13,
+          "text": { "en-US": "12,480", "es-MX": "12,480" },
+          "size": 0.12,
+          "x": 0.07,
+          "y": 0.42,
+          "align": "left",
+          "enter": "rise",
+          "count": 1.8,
+          "colors": ["#7CE7C1", "#FFFFFF"]
+        },
+        {
+          "id": "charts",
+          "start": 9.6,
+          "end": 13,
+          "text": "Res.string.video_limits_charts",
+          "size": 0.034,
+          "x": 0.074,
+          "y": 0.66,
+          "align": "left",
+          "enter": "fade"
+        },
+        {
+          "id": "cards-real",
+          "start": 13.2,
+          "end": 17,
+          "text": "Res.string.video_limits_cards_real",
+          "size": 0.046,
+          "x": 0.05,
+          "y": 0.42,
+          "align": "left",
+          "enter": "slide"
+        },
+        {
+          "id": "cards-note",
+          "start": 13.8,
+          "end": 17,
+          "text": "Res.string.video_limits_cards_note",
+          "size": 0.022,
+          "x": 0.052,
+          "y": 0.64,
+          "align": "left",
+          "enter": "type",
+          "highlight": "#33000000",
+          "shadow": false
+        },
+        {
+          "id": "thousand",
+          "start": 17.6,
+          "end": 21.2,
+          "text": "Res.string.video_limits_thousand",
+          "size": 0.05,
+          "y": 0.86,
+          "enter": "letters",
+          "count": 1.4
+        },
+        {
+          "id": "name",
+          "start": 22.1,
+          "end": 24,
+          "text": { "en-US": "Chameleon", "es-MX": "Chameleon" },
+          "size": 0.085,
+          "y": 0.7,
+          "enter": "zoom",
+          "exit": "cut",
+          "colors": ["#B9E55A", "#32B977", "#22AD91"]
+        },
+        {
+          "id": "tag",
+          "start": 22.5,
+          "end": 24,
+          "text": { "en-US": "Videos from your Compose code", "es-MX": "Videos desde tu código Compose" },
+          "size": 0.03,
+          "y": 0.83,
+          "enter": "word-rise",
+          "exit": "cut"
+        }
+      ]
+    },
+    {
+      "id": "party",
+      "type": "effect",
+      "items": [
+        {
+          "id": "confetti",
+          "start": 22.3,
+          "end": 24,
+          "style": "confetti",
+          "x": 0.5,
+          "y": 0.33,
+          "colors": ["#7C5CFF", "#52D6FF", "#7CE7C1", "#FFC857"]
+        }
+      ]
+    },
+    {
+      "id": "melody",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "lead",
+      "volume": 0.37,
+      "reverb": 0.3,
+      "items": [
+        {
+          "id": "tune",
+          "start": 4,
+          "end": 20,
+          "loop": 16,
+          "notes": [
+            "0 E5 0.5 0.9",
+            "0.75 G5 0.5 0.7",
+            "1.5 B5 0.5 0.8",
+            "2.5 A5 0.5 0.7",
+            "3 G5 0.5 0.8",
+            "4 E5 0.5 0.9",
+            "4.75 G5 0.5 0.7",
+            "5.5 C6 0.75 0.9",
+            "6.5 B5 0.5 0.7",
+            "7 G5 0.75 0.8",
+            "8 D5 0.5 0.9",
+            "8.75 G5 0.5 0.7",
+            "9.5 B5 0.5 0.8",
+            "10.5 A5 0.5 0.7",
+            "11 G5 0.5 0.8",
+            "12 F#5 0.5 0.9",
+            "12.75 A5 0.5 0.7",
+            "13.5 D6 0.75 0.9",
+            "14.5 B5 0.5 0.7",
+            "15 A5 0.75 0.8"
+          ]
+        },
+        { "id": "tune-end", "start": 21.5, "end": 24, "notes": ["0 E5 0.5 0.9", "0.5 G5 0.5 0.9", "1 B5 0.5 0.9", "1.5 E6 2.5 1"] }
+      ]
+    },
+    {
+      "id": "harmony",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "pad",
+      "volume": 0.41,
+      "reverb": 0.4,
+      "items": [
+        {
+          "id": "chords",
+          "start": 0,
+          "end": 21.5,
+          "loop": 16,
+          "notes": [
+            "0 E3 3.5 0.6",
+            "0 B3 3.5 0.6",
+            "0 G4 3.5 0.6",
+            "4 C3 3.5 0.6",
+            "4 G3 3.5 0.6",
+            "4 E4 3.5 0.6",
+            "8 G3 3.5 0.6",
+            "8 D4 3.5 0.6",
+            "8 B4 3.5 0.6",
+            "12 D3 3.5 0.6",
+            "12 A3 3.5 0.6",
+            "12 F#4 3.5 0.6"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "low",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "bass",
+      "volume": 0.54,
+      "items": [
+        {
+          "id": "bass",
+          "start": 4,
+          "end": 21,
+          "loop": 16,
+          "notes": [
+            "0 E2 0.5 0.9",
+            "0.75 E2 0.5 0.6",
+            "1.5 E2 0.5 0.8",
+            "2.5 E2 0.5 0.7",
+            "3.25 E2 0.5 0.6",
+            "4 C2 0.5 0.9",
+            "4.75 C2 0.5 0.6",
+            "5.5 C2 0.5 0.8",
+            "6.5 C2 0.5 0.7",
+            "7.25 C2 0.5 0.6",
+            "8 G2 0.5 0.9",
+            "8.75 G2 0.5 0.6",
+            "9.5 G2 0.5 0.8",
+            "10.5 G2 0.5 0.7",
+            "11.25 G2 0.5 0.6",
+            "12 D2 0.5 0.9",
+            "12.75 D2 0.5 0.6",
+            "13.5 D2 0.5 0.8",
+            "14.5 D2 0.5 0.7",
+            "15.25 D2 0.5 0.6"
+          ]
+        },
+        { "id": "bass-end", "start": 21.5, "end": 24, "notes": ["1.5 E2 3 1"] }
+      ]
+    },
+    {
+      "id": "sparkle",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "bell",
+      "volume": 0.27,
+      "pan": 0.4,
+      "reverb": 0.5,
+      "items": [
+        {
+          "id": "bells",
+          "start": 0,
+          "end": 21,
+          "loop": 8,
+          "notes": ["0.5 B5 1 0.6", "2 E6 1 0.5", "3.5 G6 1 0.5", "4.5 G5 1 0.6", "6 C6 1 0.5", "7.5 E6 1 0.5"]
+        }
+      ]
+    },
+    {
+      "id": "beat",
+      "type": "notes",
+      "tempo": 120,
+      "instrument": "drums",
+      "volume": 0.51,
+      "items": [
+        {
+          "id": "soft",
+          "start": 1,
+          "end": 4,
+          "loop": 2,
+          "notes": ["0 hat 0.25 0.4", "0.5 shaker 0.25 0.5", "1 hat 0.25 0.4", "1.5 shaker 0.25 0.5"]
+        },
+        {
+          "id": "full",
+          "start": 4,
+          "end": 21,
+          "loop": 4,
+          "notes": [
+            "0 kick 0.5 1",
+            "0.5 hat 0.25 0.5",
+            "1 kick 0.5 0.8",
+            "1 clap 0.5 0.6",
+            "1.5 open-hat 0.25 0.4",
+            "2 kick 0.5 1",
+            "2.5 hat 0.25 0.5",
+            "2.75 kick 0.5 0.6",
+            "3 clap 0.5 0.6",
+            "3.5 hat 0.25 0.5"
+          ]
+        },
+        {
+          "id": "hits",
+          "start": 0,
+          "end": 24,
+          "notes": [
+            "8 crash 1 0.6",
+            "18 crash 1 0.4",
+            "26 crash 1 0.4",
+            "34 crash 1 0.4",
+            "41 tom 0.5 0.7",
+            "41.5 tom 0.5 0.8",
+            "42 snare 0.5 0.8",
+            "42.5 snare 0.5 0.9",
+            "44.5 crash 1 0.9",
+            "44.5 kick 1 1"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -60,7 +60,6 @@ theme:
     - navigation.sections
     - navigation.footer
     - navigation.top
-    - navigation.indexes
     - search.highlight
     - search.suggest
     - toc.follow
@@ -133,8 +132,19 @@ nav:
       - Multi-Module Projects: multi-module.md
       - Kotlin Multiplatform: multiplatform.md
       - Tasks Reference: tasks.md
+  - Videos:
+      - Overview: videos/index.md
+      - Your First Video: videos/quickstart.md
+      - Recording the App: videos/clips.md
+      - The Editor: videos/editor.md
+      - Video File: videos/file.md
+      - Music, Sound & Subtitles: videos/sound.md
+      - Shapes, Platforms & Export: videos/export.md
+      - Review & CI: videos/ci.md
+      - Commands & AI Agents: videos/commands.md
+      - Limits & Troubleshooting: videos/troubleshooting.md
   - IDE Plugin:
-      - ide/index.md
+      - Overview: ide/index.md
       - Gallery: ide/gallery.md
       - Store Preview: ide/store-preview.md
       - Changes & Diff: ide/diff.md

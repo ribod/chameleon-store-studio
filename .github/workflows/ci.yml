@@ -33,6 +33,14 @@ jobs:
       # Caches Gradle (written on main, read on pull requests) and validates the wrapper
       - uses: gradle/actions/setup-gradle@v6
 
+      # Drawing the videos needs these even without a screen, and ffmpeg brings its own
+      - name: Install the libraries of the video modules
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            ffmpeg libegl1 libgl1 libfontconfig1 libx11-6 libpulse0 libva2 libva-drm2 \
+            libva-x11-2 libvdpau1
+
       # Formatting, unit and TestKit tests, and the public API dumps (checkKotlinAbi)
       - name: Check
         run: ./gradlew check --stacktrace

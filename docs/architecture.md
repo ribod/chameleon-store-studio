@@ -10,6 +10,7 @@
 | `store-studio-model` | JSON contracts shared by every component (manifest, index, reports, baseline). |
 | `store-studio-core` | Export, validation rules, diff, metadata, reports and store API clients. |
 | `store-studio-testing` | Robolectric harness used by the fallback renderer. |
+| `store-studio-videos` | Records functions with `@StoreVideoClip` frame by frame, with Robolectric inside. |
 | `store-studio-gradle-plugin` | The Gradle plugin: tasks, DSL, Layoutlib renderer orchestration. |
 | `store-studio-idea` | The IDE plugin. |
 

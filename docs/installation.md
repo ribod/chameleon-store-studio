@@ -29,7 +29,7 @@ plugins {
     id("com.android.application") version "9.1.1" apply false
     id("org.jetbrains.kotlin.plugin.compose") version "2.4.10" apply false
     id("com.google.devtools.ksp") version "2.3.12" apply false
-    id("dev.ribod.storestudio") version "0.2.0" apply false
+    id("dev.ribod.storestudio") version "0.3.0" apply false
 }
 ```
 
@@ -62,16 +62,16 @@ storeStudio {
 }
 
 dependencies {
-    implementation("dev.ribod.storestudio:store-studio-annotations:0.2.0")
-    implementation("dev.ribod.storestudio:store-studio-runtime:0.2.0")
-    ksp("dev.ribod.storestudio:store-studio-ksp:0.2.0")
+    implementation("dev.ribod.storestudio:store-studio-annotations:0.3.0")
+    implementation("dev.ribod.storestudio:store-studio-runtime:0.3.0")
+    ksp("dev.ribod.storestudio:store-studio-ksp:0.3.0")
 }
 ```
 
 ??? tip "Version catalog"
     ```toml title="gradle/libs.versions.toml"
     [versions]
-    storestudio = "0.2.0"
+    storestudio = "0.3.0"
 
     [plugins]
     storestudio = { id = "dev.ribod.storestudio", version.ref = "storestudio" }
@@ -97,7 +97,7 @@ To try an unreleased build, publish it to your local Maven repository from the S
 ./gradlew publishToMavenLocal
 ```
 
-This publishes version 0.2.0 of the Gradle plugin and the libraries to `~/.m2`. In your project's
+This publishes version 0.3.0 of the Gradle plugin and the libraries to `~/.m2`. In your project's
 `settings.gradle.kts`, add `mavenLocal()` as the **first** repository in both blocks:
 
 ```kotlin title="settings.gradle.kts"

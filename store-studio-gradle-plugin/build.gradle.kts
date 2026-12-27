@@ -26,6 +26,9 @@ val buildConfigValues: Map<String, String> = mapOf(
     "COMPOSE_PREVIEW_RENDERER_VERSION" to libs.versions.composePreviewRenderer.get(),
     "COMPOSE_UI_HOST_TOOLING_VERSION" to libs.versions.composeUiHostTooling.get(),
     "ROBOLECTRIC_VERSION" to libs.versions.robolectric.get(),
+    "FFMPEG_VERSION" to libs.versions.ffmpeg.get(),
+    "JAVACPP_VERSION" to libs.versions.javacpp.get(),
+    "SKIKO_VERSION" to libs.skiko.get().version.toString(),
     "JUNIT_VERSION" to libs.versions.junit4.get(),
     "ANDROIDX_TEST_CORE_VERSION" to libs.versions.androidxTestCore.get(),
 )

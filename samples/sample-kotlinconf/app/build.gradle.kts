@@ -1,3 +1,5 @@
+import dev.ribod.storestudio.annotations.DeviceFamily
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
@@ -25,6 +27,7 @@ android {
     buildFeatures {
         compose = true
     }
+
 }
 
 dependencies {
@@ -42,6 +45,11 @@ dependencies {
     implementation(libs.storestudio.annotations)
     implementation(libs.storestudio.runtime)
 }
+
+// Chameleon comes from the sources around this sample, and there the page of the editor is only in
+// the installed program: ./gradlew :store-studio-video-cli:installDist
+val chameleon = rootDir.resolve("../../store-studio-video-cli/build/install/chameleon/lib")
+if (chameleon.isDirectory) dependencies { "storeStudioVideo"(fileTree(chameleon)) }
 
 storeStudio {
     variant.set("debug")
@@ -69,6 +77,11 @@ storeStudio {
     }
     validation {
         failOnWarning.set(false)
+    }
+    videos {
+        // Every device family Chameleon knows; without this, the ones of defaultDevices
+        devices.set(DeviceFamily.entries.toSet())
+        directory.set(rootProject.layout.projectDirectory.dir("videos"))
     }
     reports {
         appName.set("KotlinConf")

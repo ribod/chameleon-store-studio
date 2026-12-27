@@ -5,6 +5,7 @@ import dev.ribod.storestudio.core.publish.PublishPart
 import dev.ribod.storestudio.gradle.dsl.StoreStudioExtension
 import dev.ribod.storestudio.gradle.internal.AgpLibraryResources
 import dev.ribod.storestudio.gradle.internal.AgpVariantWiring
+import dev.ribod.storestudio.gradle.internal.AgpVideoClips
 import dev.ribod.storestudio.gradle.internal.LayoutlibPlatform
 import dev.ribod.storestudio.gradle.internal.RendererProcessSlots
 import dev.ribod.storestudio.gradle.internal.StoreStudioRootDirArgumentProvider
@@ -146,15 +147,18 @@ public class StoreStudioPlugin : Plugin<Project> {
         project.pluginManager.withPlugin("com.android.application") {
             configureAutoDependencies(project, extension, isKmp = false)
             configureAndroidProject(project, extension, renderTask, mergeTask, robolectricTask)
+            AgpVideoClips.configure(project, extension, kmp = false)
         }
         project.pluginManager.withPlugin("com.android.library") {
             configureAutoDependencies(project, extension, isKmp = false)
             configureAndroidProject(project, extension, renderTask, mergeTask, robolectricTask)
+            AgpVideoClips.configure(project, extension, kmp = false)
             configureLibraryRendering(project, extension, renderTask, robolectricTask, kmp = false)
         }
         project.pluginManager.withPlugin("com.android.kotlin.multiplatform.library") {
             wireAgpVariant(project, extension, renderTask, robolectricTask, kmp = true)
             configureLibraryRendering(project, extension, renderTask, robolectricTask, kmp = true)
+            AgpVideoClips.configure(project, extension, kmp = true)
         }
 
         // Hook into Kotlin Multiplatform

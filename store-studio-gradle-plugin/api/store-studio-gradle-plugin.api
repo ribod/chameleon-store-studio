@@ -210,6 +210,7 @@ public abstract class dev/ribod/storestudio/gradle/dsl/StoreStudioExtension {
 	public final fun getTargets ()Lorg/gradle/api/provider/SetProperty;
 	public final fun getValidation ()Ldev/ribod/storestudio/gradle/dsl/ValidationOptions;
 	public final fun getVariant ()Lorg/gradle/api/provider/Property;
+	public final fun getVideos ()Ldev/ribod/storestudio/gradle/dsl/VideoOptions;
 	public final fun icons (Lorg/gradle/api/Action;)V
 	public final fun locale (Ljava/lang/String;Lorg/gradle/api/Action;)V
 	public static synthetic fun locale$default (Ldev/ribod/storestudio/gradle/dsl/StoreStudioExtension;Ljava/lang/String;Lorg/gradle/api/Action;ILjava/lang/Object;)V
@@ -220,6 +221,7 @@ public abstract class dev/ribod/storestudio/gradle/dsl/StoreStudioExtension {
 	public final fun reports (Lorg/gradle/api/Action;)V
 	public final fun statusBar (Lorg/gradle/api/Action;)V
 	public final fun validation (Lorg/gradle/api/Action;)V
+	public final fun videos (Lorg/gradle/api/Action;)V
 }
 
 public abstract class dev/ribod/storestudio/gradle/dsl/ValidationOptions {
@@ -228,6 +230,14 @@ public abstract class dev/ribod/storestudio/gradle/dsl/ValidationOptions {
 	public final fun getFailOnWarning ()Lorg/gradle/api/provider/Property;
 	public final fun getFeatureGraphicMissing ()Lorg/gradle/api/provider/Property;
 	public final fun getSeverityOverrides ()Lorg/gradle/api/provider/MapProperty;
+}
+
+public abstract class dev/ribod/storestudio/gradle/dsl/VideoOptions {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;Lorg/gradle/api/file/ProjectLayout;)V
+	public final fun getDevices ()Lorg/gradle/api/provider/SetProperty;
+	public final fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun getMaxHeapSize ()Lorg/gradle/api/provider/Property;
+	public final fun getTestTask ()Lorg/gradle/api/provider/Property;
 }
 
 public abstract class dev/ribod/storestudio/gradle/tasks/ExportStoreDiffHtmlTask : org/gradle/api/DefaultTask {
@@ -746,5 +756,46 @@ public abstract class dev/ribod/storestudio/gradle/tasks/StoreVerifyBaselineTask
 	public abstract fun getReportFile ()Lorg/gradle/api/file/RegularFileProperty;
 	public abstract fun getRequired ()Lorg/gradle/api/provider/Property;
 	public final fun verify ()V
+}
+
+public abstract class dev/ribod/storestudio/gradle/tasks/StoreVideoClipsTask : org/gradle/api/tasks/JavaExec {
+	public fun <init> ()V
+	public fun exec ()V
+	public abstract fun getClip ()Lorg/gradle/api/provider/Property;
+	public abstract fun getClipClasses ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getClips ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getDevices ()Lorg/gradle/api/provider/Property;
+	public abstract fun getFfmpeg ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getHeap ()Lorg/gradle/api/provider/Property;
+	public abstract fun getLocales ()Lorg/gradle/api/provider/Property;
+}
+
+public abstract class dev/ribod/storestudio/gradle/tasks/StoreVideoCommandTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getMaxHeapSize ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOutputDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getProgram ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getProjectDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public final fun run ()V
+}
+
+public abstract class dev/ribod/storestudio/gradle/tasks/StoreVideoTask : org/gradle/api/DefaultTask {
+	public fun <init> (Lorg/gradle/process/ExecOperations;)V
+	public abstract fun getAnswer ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getFixed ()Lorg/gradle/api/provider/ListProperty;
+	public abstract fun getFormat ()Lorg/gradle/api/provider/Property;
+	public abstract fun getIndex ()Lorg/gradle/api/file/RegularFileProperty;
+	public abstract fun getLocale ()Lorg/gradle/api/provider/Property;
+	public abstract fun getMaxHeapSize ()Lorg/gradle/api/provider/Property;
+	public abstract fun getModuleDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getOneByOne ()Lorg/gradle/api/provider/Property;
+	public abstract fun getOperation ()Lorg/gradle/api/provider/Property;
+	public abstract fun getPlatform ()Lorg/gradle/api/provider/Property;
+	public abstract fun getProgram ()Lorg/gradle/api/file/ConfigurableFileCollection;
+	public abstract fun getProjectDirectory ()Lorg/gradle/api/file/DirectoryProperty;
+	public abstract fun getVideo ()Lorg/gradle/api/provider/Property;
+	public final fun run ()V
 }
 

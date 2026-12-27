@@ -1,10 +1,13 @@
 package dev.ribod.storestudio.gradle.internal
 
+import com.android.build.api.dsl.KotlinMultiplatformAndroidHostTest
+import com.android.build.api.dsl.KotlinMultiplatformAndroidLibraryTarget
 import com.android.build.api.variant.KotlinMultiplatformAndroidComponentsExtension
 import com.android.build.api.variant.LibraryAndroidComponentsExtension
 import org.gradle.api.Project
 import org.gradle.api.provider.Property
 import org.gradle.api.provider.Provider
+import org.jetbrains.kotlin.gradle.dsl.KotlinMultiplatformExtension
 
 /**
  * The only place that touches AGP's typed API. Kept in its own class so the plugin class itself
@@ -27,13 +30,24 @@ internal object AgpLibraryResources {
             project.extensions.getByType(KotlinMultiplatformAndroidComponentsExtension::class.java)
                 .finalizeDsl { dsl ->
                     dsl.namespace?.let(namespace::set)
-                    if (enabled.get()) dsl.withHostTest { isIncludeAndroidResources = true }
+                    if (enabled.get()) hostTests(project)
                 }
         } else {
             project.extensions.getByType(LibraryAndroidComponentsExtension::class.java)
                 .finalizeDsl { dsl ->
                     if (enabled.get()) dsl.testOptions.unitTests.isIncludeAndroidResources = true
                 }
+        }
+    }
+
+    /** They can only be turned on once, so the ones the module already has are changed. */
+    private fun hostTests(project: Project) {
+        val android = project.extensions.getByType(KotlinMultiplatformExtension::class.java)
+            .targets.withType(KotlinMultiplatformAndroidLibraryTarget::class.java)
+        android.forEach { target ->
+            val tests = target.compilations.filterIsInstance<KotlinMultiplatformAndroidHostTest>()
+            if (tests.isEmpty()) target.withHostTest { isIncludeAndroidResources = true }
+            tests.forEach { it.isIncludeAndroidResources = true }
         }
     }
 }

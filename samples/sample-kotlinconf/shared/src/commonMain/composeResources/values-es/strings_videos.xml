@@ -1,0 +1,24 @@
+<resources>
+    <string name="video_devsummit_pick">Elige las charlas\nque te interesan</string>
+    <string name="video_devsummit_know">Mira de qué\ntrata cada una</string>
+    <string name="video_devsummit_save">Guárdalas\ncon un toque</string>
+    <string name="video_devsummit_plan">Tu plan,\nlisto para ir</string>
+    <string name="video_devsummit_every">En todas\ntus pantallas</string>
+    <string name="video_every_device_pick">Elige una charla</string>
+    <string name="video_every_device_read">Mira de qué trata</string>
+    <string name="video_every_device_keep">Guardada con un toque</string>
+    <string name="video_guide_step_1">1. Elige</string>
+    <string name="video_guide_step_2">2. Lee</string>
+    <string name="video_guide_step_3">3. Guarda</string>
+    <string name="video_guide_say_1">¡Hola! Así planeas tu día en DevSummit.</string>
+    <string name="video_guide_say_2">Abre la agenda y elige una charla.</string>
+    <string name="video_guide_say_3">Lee de qué trata y quién la da.</string>
+    <string name="video_guide_say_4">Si te gusta, guárdala en tu plan.</string>
+    <string name="video_guide_say_5">Y ahí la tienes, lista para el gran día.</string>
+    <string name="video_limits_all">Todo esto\nes Compose</string>
+    <string name="video_limits_every">Una prueba, todas las pantallas</string>
+    <string name="video_limits_charts">Gráficas que se\ndibujan solas</string>
+    <string name="video_limits_cards_real">Tus componentes\nde verdad</string>
+    <string name="video_limits_cards_note">Sin capturas ni maquetas</string>
+    <string name="video_limits_thousand">1,000 partículas</string>
+</resources>

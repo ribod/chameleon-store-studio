@@ -1,5 +1,53 @@
 # Change Log
 
+## 0.3.0 — 2026-12-27
+
+Videos of your app, made like the screenshots: from your composables, on every device and in every language.
+
+There are no breaking changes. Projects that only take screenshots work as before and download nothing new.
+
+### Videos (experimental)
+The file format, the tasks and the commands may still change between versions. Start with
+[Your First Video](videos/quickstart.md).
+
+- **Record the app without an emulator.** A function with `@StoreVideoClip` in `src/videos` taps, scrolls
+  and waits in your real screens. It is recorded on every device and language of `storeStudio { }`, and the
+  video can zoom to an element by its `testTag`. You can also use a recording made on a phone.
+- **One readable file.** Each video is a `*.video.json` that lives in Git. It takes texts, colours, pictures
+  and fonts from the resources of the app, in Android and Compose Multiplatform, and one file gives every
+  language and shape.
+- **An editor in the browser.** `storeVideoPreview` opens it on your computer, with a timeline, libraries of
+  backgrounds and titles, a piano roll and a mixer. Nothing is uploaded.
+- **What a video can have.** Devices that move in 3D, taps, elements that rise from the screen, animated
+  titles, moving backgrounds, shapes, confetti, subtitles, and music written with notes or from a file.
+- **Export for each place.** `storeVideoExport --for` follows the sizes and limits of YouTube, YouTube Shorts,
+  TikTok, Google Play and the App Store. The web editor and the `chameleon` command can also give one file per
+  track, to finish in another program.
+- **Review.** `storeVideoApprove` writes down how the videos look and `storeVideoVerify` fails when that
+  changes.
+- **Commands and AI agents.** The `chameleon` command and its MCP server can do the same as each other: create,
+  edit, look at a frame and export.
+
+Not tried yet: Windows, and recording clips on Linux. See [Limits](videos/troubleshooting.md#limits).
+
+### Gradle plugin
+- New `videos { }` block in `storeStudio { }` and nine `storeVideo…` tasks. See
+  [Commands & AI Agents](videos/commands.md#gradle-tasks).
+- The plugin can be applied to a Kotlin Multiplatform library that already uses `withHostTest { }`. Before,
+  the project failed to configure.
+
+### Rendering
+- The Robolectric fallback works again with recent versions of `ui-tooling`, and reports a screenshot whose
+  composable fails. Before, it saved a blank image as if it were right. If a screenshot of yours was blank,
+  `storeVerify` will now show it as changed: check it and record the baseline again.
+
+### Diff
+- `storeDiff` no longer loses the log of the base revision, which made it fail now and then on Linux without
+  saying why.
+
+### IDE plugin
+- New **Videos** tab that lists the videos of each module, plays and exports them, and opens the editor.
+
 ## 0.2.0 — 2026-12-21
 
 More reliable rendering in CI, safer publishing and a smaller Maven Central footprint.

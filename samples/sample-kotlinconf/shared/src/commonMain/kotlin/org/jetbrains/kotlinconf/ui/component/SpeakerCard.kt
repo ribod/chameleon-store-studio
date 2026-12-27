@@ -18,6 +18,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -32,13 +33,19 @@ import org.jetbrains.kotlinconf.theme.KotlinTextSecondary
 fun SpeakerCard(
     speaker: Speaker,
     modifier: Modifier = Modifier,
+    containerColor: Color = KotlinDarkSurface,
+    borderColor: Color = KotlinCardBorder,
+    titleColor: Color = KotlinTextPrimary,
+    subtitleColor: Color = KotlinTextSecondary,
+    roleColor: Color = KotlinPurple,
+    avatarColor: Color = KotlinPurple,
 ) {
     Box(
         modifier = modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
-            .background(KotlinDarkSurface)
-            .border(1.dp, KotlinCardBorder, RoundedCornerShape(16.dp))
+            .background(containerColor)
+            .border(1.dp, borderColor, RoundedCornerShape(16.dp))
             .padding(16.dp),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -46,7 +53,7 @@ fun SpeakerCard(
                 modifier = Modifier
                     .size(48.dp)
                     .clip(CircleShape)
-                    .background(KotlinPurple),
+                    .background(avatarColor),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(
@@ -62,21 +69,21 @@ fun SpeakerCard(
             Column {
                 Text(
                     text = speaker.name,
-                    color = KotlinTextPrimary,
+                    color = titleColor,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                 )
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
                     text = "${speaker.role} • ${speaker.company}",
-                    color = KotlinPurple,
+                    color = roleColor,
                     fontSize = 12.sp,
                     fontWeight = FontWeight.Medium,
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = speaker.bio,
-                    color = KotlinTextSecondary,
+                    color = subtitleColor,
                     fontSize = 12.sp,
                     lineHeight = 16.sp,
                 )

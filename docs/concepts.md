@@ -21,6 +21,13 @@ or more slots per store:
 `DESKTOP`, `TV`, `AUTO` and `XR` exist in the `DeviceFamily` enum but don't produce screenshots yet.
 The `IPHONE_6_5` set is added with `appStore { extraIphoneSizes.set(setOf("IPHONE_6_5")) }`.
 
+!!! note "Watches have no frame"
+    Google Play asks for Wear OS screenshots with [only the interface of the
+    app](https://android-developers.googleblog.com/2021/09/wear-os-3-update.html): no watch around it, and no added
+    titles or backgrounds. So in the `WEAR` slot `DeviceFrame.Auto` draws no frame. Leave `Headline` and
+    backgrounds out of those screenshots too: validation does not warn about them yet. Apple Watch is not
+    supported. [Videos](videos/clips.md#devices) can show a watch, because there it is part of the scene.
+
 ## Locales
 
 Locales are BCP-47 language tags such as `en-US` or `es-MX`. Each locale renders every screenshot
@@ -73,6 +80,8 @@ baseline:
 | `build/store/validation/report.json` | `storeValidate` | Validation findings |
 | `build/store/diff/diff.json` | `storeDiff` | Changes against the base revision |
 | `build/store/reports/*.html` | report tasks | Gallery, listing preview and diff reports |
+| `build/store/videos/` | `storeVideoExport` | Exported [videos](videos/index.md) |
+| `.store/videos.json` | `storeVideoApprove` | How the approved videos look and what they say |
 | `.store/baseline.json` | `storeRecordBaseline` | Approved hashes, if you commit a baseline |
 
 The IDE plugin reads these same files.

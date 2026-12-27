@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "id": "sample",
+  "size": "1080x1920",
+  "duration": 8,
+  "locales": ["es-419", "en-US"],
+  "font": "assets/inter.ttf",
+  "clips": {
+    "app": {
+      "src": { "es-419": "assets/app-es.mp4", "en-US": "assets/app-en.mp4" },
+      "marks": { "notice": { "es-419": 3.8, "en-US": 3.7 }, "inbox": 14 },
+      "zones": { "notice": [0.03, 0.036, 0.94, 0.084] }
+    }
+  },
+  "tracks": [
+    {
+      "id": "background",
+      "type": "media",
+      "items": [
+        { "id": "blue", "start": 0, "end": 8, "colors": ["#3F7BFF", "#12307E"] },
+        { "id": "ending", "start": 7, "end": 8, "color": "#0E1626", "enter": "circle" }
+      ]
+    },
+    {
+      "id": "phone",
+      "type": "device",
+      "beat": 120,
+      "items": [
+        { "id": "home", "start": 0, "end": 4, "clip": "app", "from": "notice" },
+        { "id": "inbox", "start": 4, "end": 8, "clip": "app", "from": "inbox", "speed": 0.5 }
+      ],
+      "camera": [
+        { "id": "c1", "at": 0, "size": 0.65, "yaw": -14 },
+        { "id": "c2", "at": 2, "size": 0.9, "y": 0.4, "yaw": 9, "focus": "notice" }
+      ]
+    },
+    {
+      "id": "lifts",
+      "type": "lift",
+      "items": [
+        { "id": "notice-up", "start": 2.4, "end": 3.8, "zone": "notice", "scale": 1.2 }
+      ]
+    },
+    {
+      "id": "taps",
+      "type": "tap",
+      "items": [
+        { "id": "tap-1", "start": 3, "end": 4, "zone": [0.1, 0.5, 0.8, 0.06], "style": "halo" }
+      ]
+    },
+    {
+      "id": "captions",
+      "type": "text",
+      "items": [
+        { "id": "t1", "start": 0, "end": 4, "text": { "es-419": "¿Vas a la\nconferencia?", "en-US": "Going to the\nconference?" } },
+        { "id": "t2", "start": 4, "end": 7, "text": "Demo", "enter": "rise" }
+      ]
+    },
+    {
+      "id": "music",
+      "type": "audio",
+      "items": [
+        { "id": "song", "start": 0, "end": 8, "src": "assets/song.m4a", "fadeOut": 0.5 }
+      ]
+    }
+  ]
+}

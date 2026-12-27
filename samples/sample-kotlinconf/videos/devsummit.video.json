@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "id": "devsummit",
+  "size": "1080x1920",
+  "fps": 60,
+  "duration": 16,
+  "locales": ["en-US", "es-MX"],
+  "font": "assets/inter.ttf",
+  "clips": {
+    "phone": { "src": { "en-US": "clips/plan-phone-en-US.mov", "es-MX": "clips/plan-phone-es-MX.mov" } },
+    "iphone": { "src": { "en-US": "clips/plan-iphone-en-US.mov", "es-MX": "clips/plan-iphone-es-MX.mov" } },
+    "tablet": { "src": { "en-US": "clips/plan-tablet-en-US.mov", "es-MX": "clips/plan-tablet-es-MX.mov" } },
+    "ipad": { "src": { "en-US": "clips/plan-ipad-en-US.mov", "es-MX": "clips/plan-ipad-es-MX.mov" } },
+    "desktop": { "src": { "en-US": "clips/plan-laptop-en-US.mov", "es-MX": "clips/plan-laptop-es-MX.mov" } }
+  },
+  "tracks": [
+    {
+      "id": "back",
+      "type": "media",
+      "items": [
+        { "id": "glow", "start": 0, "end": 16, "colors": ["#3A1C8C", "#B14BE0"], "motion": "folds" }
+      ]
+    },
+    {
+      "id": "laptop",
+      "type": "device",
+      "frame": "laptop",
+      "glare": 1,
+      "items": [
+        { "id": "laptop-plan", "start": 11.6, "end": 16, "clip": "desktop", "from": 11.6 }
+      ],
+      "camera": [
+        { "id": "laptop-in", "at": 11.6, "size": 0.74, "x": 0.5, "y": 1.2, "yaw": 0, "pitch": 8 },
+        { "id": "laptop-up", "at": 11.62, "size": 0.78, "y": 0.36, "pitch": 0 }
+      ]
+    },
+    {
+      "id": "ipad",
+      "type": "device",
+      "frame": "ipad",
+      "glare": 1,
+      "sway": 0.6,
+      "statusBar": { "time": "9:41", "icons": "light", "cellular": null },
+      "items": [
+        { "id": "ipad-plan", "start": 11.8, "end": 16, "clip": "ipad", "from": "plan" }
+      ],
+      "camera": [
+        { "id": "ipad-in", "at": 11.8, "size": 0.5, "x": -0.35, "y": 0.72, "yaw": 30 },
+        { "id": "ipad-up", "at": 11.85, "size": 0.46, "x": 0.29, "y": 0.62, "yaw": 8 }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "device",
+      "frame": "phone",
+      "glare": 1,
+      "statusBar": { "time": "9:41", "icons": "light" },
+      "items": [
+        { "id": "walk", "start": 0, "end": 16, "clip": "phone" }
+      ],
+      "camera": [
+        { "id": "start", "at": 0, "size": 0.66, "x": 0.5, "y": 0.9, "yaw": -14, "pitch": 8 },
+        { "id": "arrive", "at": 0.05, "size": 0.7, "y": 0.67, "yaw": 8, "pitch": 2, "length": 1.1 },
+        { "id": "talk", "at": 3.1, "size": 0.74, "y": 0.69, "yaw": -7 },
+        { "id": "save", "at": 4.7, "size": 0.82, "y": 0.74, "yaw": 5 },
+        { "id": "plan", "at": 7.7, "size": 0.68, "y": 0.62, "yaw": -6, "pitch": 3 },
+        { "id": "every", "at": 11.6, "size": 0.27, "x": 0.83, "y": 0.66, "yaw": -9, "pitch": 0 }
+      ]
+    },
+    {
+      "id": "front",
+      "type": "device",
+      "frame": "iphone",
+      "glare": 1,
+      "sway": 0.6,
+      "statusBar": { "time": "9:41", "icons": "light" },
+      "items": [
+        { "id": "iphone-plan", "start": 12, "end": 16, "clip": "iphone", "from": "plan" }
+      ],
+      "camera": [
+        { "id": "iphone-in", "at": 12, "size": 0.27, "x": 0.58, "y": 1.4, "yaw": -14 },
+        { "id": "iphone-up", "at": 12.05, "y": 0.77, "yaw": -4 }
+      ]
+    },
+    {
+      "id": "cards",
+      "type": "lift",
+      "device": "app",
+      "items": [
+        { "id": "card-up", "start": 1.0, "end": 2.5, "zone": "session_2", "radius": 0.0389 },
+        { "id": "saved-up", "start": 5.9, "end": 7.5, "zone": "save_session", "radius": 0.0341 }
+      ]
+    },
+    {
+      "id": "taps",
+      "type": "tap",
+      "device": "app",
+      "items": [
+        { "id": "tap-talk", "start": 2.45, "end": 3.0, "zone": "session_2", "radius": 0.0389, "color": "#FF8FA0" },
+        { "id": "tap-save", "start": 4.9, "end": 5.6, "zone": "save_session", "radius": 0.0341, "color": "#FF8FA0" },
+        { "id": "tap-plan", "start": 8.1, "end": 8.62, "zone": "nav_plan", "radius": 0.0341, "color": "#FF8FA0" }
+      ]
+    },
+    {
+      "id": "titles",
+      "type": "text",
+      "items": [
+        {
+          "id": "title-pick",
+          "start": 0,
+          "end": 3,
+          "text": "Res.string.video_devsummit_pick",
+          "size": 0.088,
+          "y": 0.125,
+          "enter": "cut"
+        },
+        {
+          "id": "title-know",
+          "start": 3.1,
+          "end": 5.6,
+          "text": "Res.string.video_devsummit_know",
+          "size": 0.088,
+          "y": 0.125
+        },
+        {
+          "id": "title-save",
+          "start": 5.75,
+          "end": 8.5,
+          "text": "Res.string.video_devsummit_save",
+          "size": 0.088,
+          "y": 0.125
+        },
+        {
+          "id": "title-plan",
+          "start": 8.65,
+          "end": 11.5,
+          "text": "Res.string.video_devsummit_plan",
+          "size": 0.088,
+          "y": 0.125
+        },
+        {
+          "id": "title-every",
+          "start": 11.8,
+          "end": 16,
+          "text": "Res.string.video_devsummit_every",
+          "size": 0.088,
+          "y": 0.125,
+          "exit": "cut"
+        }
+      ]
+    },
+    {
+      "id": "sound",
+      "type": "audio",
+      "items": [
+        { "id": "song", "start": 0, "end": 16, "src": "assets/devsummit.m4a", "fadeOut": 0.4 }
+      ]
+    }
+  ],
+  "formats": {
+    "wide": {
+      "size": "1920x1080",
+      "changes": {
+        "title-pick": { "align": "left", "x": 0.06, "y": 0.5, "size": 0.044 },
+        "title-know": { "align": "left", "x": 0.06, "y": 0.5, "size": 0.044 },
+        "title-save": { "align": "left", "x": 0.06, "y": 0.5, "size": 0.044 },
+        "title-plan": { "align": "left", "x": 0.06, "y": 0.5, "size": 0.044 },
+        "title-every": { "align": "left", "x": 0.06, "y": 0.5, "size": 0.044 },
+        "app": { "frame": "laptop", "statusBar": null },
+        "start": { "size": 0.46, "x": 0.69, "y": 0.95, "yaw": -12, "pitch": 8 },
+        "arrive": { "size": 0.48, "y": 0.49, "yaw": -9, "pitch": 2 },
+        "talk": { "size": 0.48, "y": 0.49, "yaw": -5 },
+        "save": { "size": 0.5, "x": 0.69, "y": 0.49, "yaw": -8 },
+        "plan": { "size": 0.48, "y": 0.49, "yaw": -5, "pitch": 3 },
+        "walk": { "clip": "desktop", "end": 11.6 },
+        "every": null,
+        "card-up": { "radius": 0.0125, "scale": 1.07 },
+        "saved-up": { "radius": 0.0109, "scale": 1.07 },
+        "tap-talk": { "radius": 0.0125 },
+        "tap-save": { "radius": 0.0109 },
+        "tap-plan": { "radius": 0.0109 },
+        "laptop-in": { "size": 0.48, "x": 0.69, "y": 0.49, "yaw": -5, "pitch": 3 },
+        "laptop-up": { "size": 0.44, "x": 0.69, "y": 0.4, "yaw": 0, "pitch": 0 },
+        "ipad-in": { "size": 0.17, "x": 0.5, "y": 1.5, "yaw": 10 },
+        "ipad-up": { "size": 0.17, "x": 0.51, "y": 0.68, "yaw": 6 },
+        "iphone-in": { "size": 0.105, "x": 0.9, "y": 1.5 },
+        "iphone-up": { "y": 0.66, "yaw": -6 }
+      }
+    },
+    "iphone": {
+      "size": "886x1920",
+      "fps": 30,
+      "changes": {
+        "app": { "frame": "none", "sway": 0 },
+        "walk": { "clip": "iphone" },
+        "start": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "arrive": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "talk": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "save": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "plan": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "every": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "laptop": null,
+        "ipad": null,
+        "front": null,
+        "titles": null,
+        "card-up": null
+      }
+    },
+    "ipad": {
+      "size": "1200x1600",
+      "fps": 30,
+      "changes": {
+        "app": { "frame": "none", "sway": 0, "statusBar": { "time": "9:41", "icons": "light", "cellular": null } },
+        "walk": { "clip": "ipad" },
+        "start": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "arrive": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "talk": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "save": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "plan": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "every": { "size": 1, "x": 0.5, "y": 0.5, "yaw": 0, "pitch": 0 },
+        "laptop": null,
+        "ipad": null,
+        "front": null,
+        "titles": null,
+        "card-up": null,
+        "saved-up": { "radius": 0.0137 },
+        "tap-talk": { "radius": 0.0137 },
+        "tap-save": { "radius": 0.0137 },
+        "tap-plan": { "radius": 0.0137 }
+      }
+    }
+  }
+}

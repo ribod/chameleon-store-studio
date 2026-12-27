@@ -16,6 +16,8 @@ kotlin {
     }
 
     sourceSets {
+        // The video engine compiles them too, so that this module needs no web target
+        commonMain { kotlin.srcDir("src/statusBarIcons/kotlin") }
         commonMain.dependencies {
             api(projects.storeStudioAnnotations)
             implementation(libs.compose.multiplatform.runtime)

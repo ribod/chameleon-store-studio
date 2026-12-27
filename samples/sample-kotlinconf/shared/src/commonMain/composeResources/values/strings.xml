@@ -10,4 +10,103 @@
     <string name="promo_showcase">OFFICIAL COMMUNITY APP</string>
     <string name="promo_description">The premier gathering for developers to learn, connect, and explore the Kotlin ecosystem worldwide.</string>
     <string name="promo_edition">COPENHAGEN 2026</string>
+
+    <string name="app_title">DevSummit 2026</string>
+    <string name="app_nav_agenda">Agenda</string>
+    <string name="app_nav_speakers">Speakers</string>
+    <string name="app_nav_plan">My plan</string>
+    <string name="app_day_1">Day 1</string>
+    <string name="app_day_2">Day 2</string>
+    <string name="app_back">Back</string>
+    <string name="app_save_session">Save to my plan</string>
+    <string name="app_saved_session">Saved in my plan</string>
+    <string name="app_plan_empty_title">Your plan is empty</string>
+    <string name="app_plan_empty_body">Save sessions from the Agenda to keep them handy here.</string>
+    <string name="app_detail_empty_title">Pick a session</string>
+    <string name="app_detail_empty_body">Select any talk from the list to read its full summary and speaker details.</string>
+    <string name="app_detail_speaker">Speaker</string>
+    <string name="watch_next">Up next</string>
+    <string name="watch_save">Save</string>
+    <string name="watch_saved">In your plan</string>
+    <string name="app_detail_about">About this session</string>
+    <plurals name="app_plan_count">
+        <item quantity="one">%1$d saved</item>
+        <item quantity="other">%1$d saved</item>
+    </plurals>
+
+    <string name="prog_track_keynote">Keynote</string>
+    <string name="prog_track_ui">Multiplatform</string>
+    <string name="prog_track_language">Language</string>
+    <string name="prog_track_backend">Backend</string>
+    <string name="prog_track_tools">Tools</string>
+
+    <string name="prog_sp1_name">Nora Lindholm</string>
+    <string name="prog_sp1_role">Principal Engineer</string>
+    <string name="prog_sp1_company">Nordic Labs</string>
+    <string name="prog_sp1_bio">Designs shared mobile and desktop UI architectures for cross-platform teams.</string>
+
+    <string name="prog_sp2_name">Mateo Salgado</string>
+    <string name="prog_sp2_role">Compiler Engineer</string>
+    <string name="prog_sp2_company">Helios Systems</string>
+    <string name="prog_sp2_bio">Works on type inference, incremental builds, and developer tooling diagnostics.</string>
+
+    <string name="prog_sp3_name">Priya Nair</string>
+    <string name="prog_sp3_role">Staff Backend Architect</string>
+    <string name="prog_sp3_company">Cloudpine</string>
+    <string name="prog_sp3_bio">Builds resilient event-driven services with structured concurrency and observability.</string>
+
+    <string name="prog_sp4_name">Tomasz Kowalski</string>
+    <string name="prog_sp4_role">Design Systems Lead</string>
+    <string name="prog_sp4_company">Pixelcraft</string>
+    <string name="prog_sp4_bio">Focuses on adaptive layouts, motion choreography, and accessible typography.</string>
+
+    <string name="prog_sp5_name">Mei-Ling Zhou</string>
+    <string name="prog_sp5_role">Developer Productivity Lead</string>
+    <string name="prog_sp5_company">Vergeware</string>
+    <string name="prog_sp5_bio">Helps engineering teams speed up CI pipelines, test harnesses, and release flows.</string>
+
+    <string name="prog_sp6_name">Daniel Okafor</string>
+    <string name="prog_sp6_role">Mobile Performance Lead</string>
+    <string name="prog_sp6_company">Harbor Tech</string>
+    <string name="prog_sp6_bio">Optimizes startup latency, frame stability, and memory usage across phone and tablet apps.</string>
+
+    <string name="prog_s1_title">Opening Keynote: Building Once for Every Screen</string>
+    <string name="prog_s1_time">09:00 - 09:50</string>
+    <string name="prog_s1_room">Main Hall</string>
+    <string name="prog_s1_desc">How shared UI foundations help small teams ship crisp experiences across phones, tablets, and desktops without duplicating core logic.</string>
+
+    <string name="prog_s2_title">Adaptive Layouts That Actually Feel Native</string>
+    <string name="prog_s2_time">10:15 - 11:00</string>
+    <string name="prog_s2_room">Room A</string>
+    <string name="prog_s2_desc">Move beyond stretched phone screens with thoughtful navigation rails, balanced line lengths, and smooth state preservation across resizes.</string>
+
+    <string name="prog_s3_title">Clearer Diagnostics in Modern Compilers</string>
+    <string name="prog_s3_time">11:30 - 12:15</string>
+    <string name="prog_s3_room">Room B</string>
+    <string name="prog_s3_desc">A practical tour of how faster frontends produce actionable errors, quicker feedback loops, and smarter editor assistance.</string>
+
+    <string name="prog_s4_title">Structured Concurrency Under Real Load</string>
+    <string name="prog_s4_time">14:00 - 14:45</string>
+    <string name="prog_s4_room">Hall C</string>
+    <string name="prog_s4_desc">Patterns for cancellation, backpressure, and graceful shutdown when thousands of concurrent requests hit your service at once.</string>
+
+    <string name="prog_s5_title">Day 2 Keynote: Calm Engineering at Scale</string>
+    <string name="prog_s5_time">09:30 - 10:15</string>
+    <string name="prog_s5_room">Main Hall</string>
+    <string name="prog_s5_desc">Lessons from shipping dependable tools for years: keeping builds predictable, tests fast, and product decisions simple.</string>
+
+    <string name="prog_s6_title">Smooth 60 fps Lists on Every Device</string>
+    <string name="prog_s6_time">10:45 - 11:30</string>
+    <string name="prog_s6_room">Room A</string>
+    <string name="prog_s6_desc">Measure recompositions, trim unnecessary allocations, and keep scrolling effortless from compact phones to wide desktop windows.</string>
+
+    <string name="prog_s7_title">Fast Local Testing Without Flaky Fixtures</string>
+    <string name="prog_s7_time">13:00 - 13:45</string>
+    <string name="prog_s7_room">Room B</string>
+    <string name="prog_s7_desc">Structure lightweight fakes and deterministic clocks so your entire test suite runs reliably in seconds before every push.</string>
+
+    <string name="prog_s8_title">Accessible Color, Contrast, and Motion</string>
+    <string name="prog_s8_time">14:15 - 15:00</string>
+    <string name="prog_s8_room">Hall C</string>
+    <string name="prog_s8_desc">Concrete techniques to keep touch targets generous, contrast crisp in light and dark themes, and transitions gentle for everyone.</string>
 </resources>

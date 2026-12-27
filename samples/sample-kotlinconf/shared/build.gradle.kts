@@ -12,6 +12,10 @@ kotlin {
         namespace = "org.jetbrains.kotlinconf.shared"
         compileSdk = 36
         minSdk = 26
+        // Without it the app has no texts: they travel as assets of the library
+        androidResources.enable = true
+        // As in a module that already has tests: the plugin must not turn them on again
+        withHostTest {}
     }
     jvm()
 

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "id": "guide",
+  "size": "1920x1080",
+  "fps": 60,
+  "duration": 22,
+  "locales": ["en-US", "es-MX"],
+  "font": "assets/inter.ttf",
+  "device": "laptop",
+  "clips": { "app": { "src": "clips/guide-{device}-{locale}.mov" } },
+  "tracks": [
+    {
+      "id": "back",
+      "type": "media",
+      "items": [
+        { "id": "plain", "start": 0, "end": 22, "color": "#19191C" }
+      ]
+    },
+    {
+      "id": "app",
+      "type": "device",
+      "frame": "none",
+      "sway": 0,
+      "hole": false,
+      "items": [
+        { "id": "walk", "start": 0, "end": 22, "clip": "app" }
+      ],
+      "camera": [
+        { "id": "whole", "at": 0, "size": 1, "x": 0.5, "y": 0.5556 },
+        { "id": "list", "at": 3.9, "size": 1.45, "x": 0.36, "y": 0.45, "focus": "session_2", "ease": "smooth", "length": 1.2 },
+        { "id": "read", "at": 7.4, "size": 1.25, "x": 0.7, "y": 0.36, "focus": "save_session", "ease": "smooth", "length": 1.2 },
+        { "id": "home", "at": 16.2, "size": 1, "x": 0.5, "y": 0.5556, "focus": [0, 0, 1, 1], "ease": "smooth", "length": 1.1 }
+      ]
+    },
+    {
+      "id": "taps",
+      "type": "tap",
+      "device": "app",
+      "items": [
+        { "id": "tap-talk", "start": 5.6, "end": 6.5, "zone": "session_2", "radius": 0.0125, "style": "finger" },
+        { "id": "tap-save", "start": 13.6, "end": 14.6, "zone": "save_session", "radius": 0.011, "style": "finger" }
+      ]
+    },
+    {
+      "id": "steps",
+      "type": "text",
+      "items": [
+        {
+          "id": "step-1",
+          "start": 4,
+          "end": 6.6,
+          "text": "Res.string.video_guide_step_1",
+          "size": 0.026,
+          "x": 0.045,
+          "y": 0.895,
+          "align": "left",
+          "enter": "slide",
+          "highlight": "#8F5CFF",
+          "shadow": false
+        },
+        {
+          "id": "step-2",
+          "start": 7.4,
+          "end": 11.8,
+          "text": "Res.string.video_guide_step_2",
+          "size": 0.026,
+          "x": 0.045,
+          "y": 0.895,
+          "align": "left",
+          "enter": "slide",
+          "highlight": "#8F5CFF",
+          "shadow": false
+        },
+        {
+          "id": "step-3",
+          "start": 12.4,
+          "end": 15.8,
+          "text": "Res.string.video_guide_step_3",
+          "size": 0.026,
+          "x": 0.045,
+          "y": 0.895,
+          "align": "left",
+          "enter": "slide",
+          "highlight": "#8F5CFF",
+          "shadow": false
+        }
+      ]
+    },
+    {
+      "id": "subtitles",
+      "type": "subtitles",
+      "size": 0.05,
+      "items": [
+        {
+          "id": "say-1",
+          "start": 0.4,
+          "end": 3.6,
+          "text": "Res.string.video_guide_say_1"
+        },
+        {
+          "id": "say-2",
+          "start": 4.1,
+          "end": 6.6,
+          "text": "Res.string.video_guide_say_2"
+        },
+        {
+          "id": "say-3",
+          "start": 7.2,
+          "end": 11.6,
+          "text": "Res.string.video_guide_say_3"
+        },
+        {
+          "id": "say-4",
+          "start": 12.4,
+          "end": 15.4,
+          "text": "Res.string.video_guide_say_4"
+        },
+        {
+          "id": "say-5",
+          "start": 17.2,
+          "end": 21.2,
+          "text": "Res.string.video_guide_say_5"
+        }
+      ]
+    },
+    {
+      "id": "calm",
+      "type": "notes",
+      "tempo": 84,
+      "instrument": "pad",
+      "volume": 0.5,
+      "reverb": 0.4,
+      "items": [
+        {
+          "id": "chords",
+          "start": 0,
+          "end": 22,
+          "loop": 16,
+          "notes": [
+            "0 C4 4 0.6",
+            "0 E4 4 0.5",
+            "0 G4 4 0.5",
+            "4 A3 4 0.6",
+            "4 C4 4 0.5",
+            "4 E4 4 0.5",
+            "8 F3 4 0.6",
+            "8 A3 4 0.5",
+            "8 C4 4 0.5",
+            "12 G3 4 0.6",
+            "12 B3 4 0.5",
+            "12 D4 4 0.5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "drops",
+      "type": "notes",
+      "tempo": 84,
+      "instrument": "bell",
+      "volume": 0.35,
+      "reverb": 0.5,
+      "items": [
+        {
+          "id": "bells",
+          "start": 0,
+          "end": 21,
+          "loop": 16,
+          "notes": ["1 G5 1 0.5", "3 E5 1 0.4", "5.5 C5 1 0.5", "9 A5 1 0.5", "11 F5 1 0.4", "13 D5 1 0.5", "15 B4 1 0.4"]
+        }
+      ]
+    }
+  ],
+  "formats": {
+    "vertical": {
+      "size": "1080x1920",
+      "device": "phone",
+      "changes": {
+        "app": { "fit": 0.92 },
+        "plain": { "color": null, "colors": ["#2B1B5A", "#0F6E84"], "motion": "aurora" },
+        "whole": { "y": 0.53 },
+        "list": { "size": 1, "x": 0.5, "y": 0.53, "focus": [0, 0, 1, 1] },
+        "read": { "size": 1, "x": 0.5, "y": 0.53, "focus": [0, 0, 1, 1] },
+        "home": { "y": 0.53 },
+        "subtitles": { "y": 0.9, "size": 0.055 },
+        "step-1": { "size": 0.055, "x": 0.09, "y": 0.04 },
+        "step-2": { "size": 0.055, "x": 0.09, "y": 0.04 },
+        "step-3": { "size": 0.055, "x": 0.09, "y": 0.04 },
+        "tap-talk": { "radius": 0.039 },
+        "tap-save": { "radius": 0.034 }
+      }
+    }
+  }
+}

@@ -257,3 +257,16 @@ Out-of-range values (for example `wifi` set to 5) fail the build with a message 
 !!! tip "Keep secrets out of build files"
     Read credentials from environment variables or Gradle properties, for example
     `serviceAccountJson.set(providers.environmentVariable("PLAY_SERVICE_ACCOUNT_JSON"))`.
+
+### `videos { }`
+
+Videos inherit `defaultDevices`, `targets` and `locales` from `storeStudio { }` (falling back to
+`en-US` when no locales are configured). Set `devices` only when videos use other device families.
+See [Videos](videos/quickstart.md#configuration).
+
+| Option | Default | Description |
+|---|---|---|
+| `directory` | `videos` | Folder with the `*.video.json` files. |
+| `devices` | `defaultDevices` | `Set<DeviceFamily>` the clips are recorded on, combined with `targets`. |
+| `testTask` | unit tests of `variant` | Unit test task the clips are compiled with. |
+| `maxHeapSize` | `"2g"` | Memory of the programs that record clips and export videos. |

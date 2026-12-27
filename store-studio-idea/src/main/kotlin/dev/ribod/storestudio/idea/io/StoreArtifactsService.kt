@@ -16,7 +16,9 @@ import com.intellij.openapi.vfs.newvfs.events.VFileEvent
 import com.intellij.util.concurrency.AppExecutorUtil
 import dev.ribod.storestudio.idea.model.ModuleStoreArtifacts
 import dev.ribod.storestudio.idea.model.StoreAssetCard
+import dev.ribod.storestudio.idea.model.VideoEntry
 import dev.ribod.storestudio.idea.settings.StoreStudioSettings
+import java.io.File
 import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.ScheduledFuture
 import java.util.concurrent.TimeUnit
@@ -39,6 +41,7 @@ public class StoreArtifactsService(private val project: Project) : Disposable {
     public class Snapshot(
         public val modules: List<ModuleStoreArtifacts>,
         public val cards: List<StoreAssetCard>,
+        public val videos: List<VideoEntry>,
     )
 
     private val scanQueue = AppExecutorUtil.createBoundedApplicationPoolExecutor(
@@ -138,20 +141,37 @@ public class StoreArtifactsService(private val project: Project) : Disposable {
             true,
             null,
         )
-        return Snapshot(modules, StoreArtifactReader.computeAssetCards(modules))
+        val videos = VideoReader.loadAll(project)
+        // Same for the videos: the JSON files, assets and clips, and what was exported
+        LocalFileSystem.getInstance().refreshIoFiles(
+            (
+                videos.mapNotNull { it.jsonFile.parentFile } +
+                    videos.map { File(it.moduleDir, "build/store/videos") }
+                ).distinct(),
+            true,
+            true,
+            null,
+        )
+        return Snapshot(modules, StoreArtifactReader.computeAssetCards(modules), videos)
     }
 
     /**
-     * Cheap filter run on the EDT for every VFS batch: only store outputs under this project or
+     * Cheap filter run on the EDT for every VFS batch: only store outputs and videos under this project or
      * under a module directory found by the last scan (included builds may live elsewhere).
      */
     private fun affectsStoreOutputs(event: VFileEvent): Boolean {
         val path = event.path
-        if (!path.contains("/build/store/") && !path.contains("/.store/")) return false
+        val inVideoDir = latest?.videos?.any {
+            val dir = it.jsonFile.parentFile ?: return@any false
+            FileUtil.isAncestor(dir.path, path, false)
+        } == true
+        if (inVideoDir) return true
+        if (STORE_PATHS.none { path.contains(it) }) return false
         val basePath = project.basePath
         // Ancestry, not string prefixes: '/work/app' must not match '/work/app-old'
         if (basePath != null && FileUtil.isAncestor(basePath, path, false)) return true
-        return latest?.modules?.any { FileUtil.isAncestor(it.moduleDir.path, path, false) } == true
+        val moduleDirs = latest?.run { modules.map { it.moduleDir } + videos.map { it.moduleDir } }
+        return moduleDirs?.any { FileUtil.isAncestor(it.path, path, false) } == true
     }
 
     override fun dispose() {
@@ -161,6 +181,7 @@ public class StoreArtifactsService(private val project: Project) : Disposable {
 
     public companion object {
         private const val DEBOUNCE_DELAY_MS = 350L
+        private val STORE_PATHS = listOf("/build/store/", "/.store/", "/videos/")
 
         public fun getInstance(project: Project): StoreArtifactsService = project.service()
     }

@@ -28,6 +28,8 @@ public object StoreGradleTaskRunner {
      * @param taskOptions Options of [taskName] (e.g. listOf("--publish-dry-run")); they are placed
      *   right after the task name so Gradle binds them to the task, not to the build.
      * @param arguments Extra Gradle CLI arguments (e.g. listOf("-Pkey=value"))
+     * @param failureMessage Shown as a notification if the task fails, when the Run window alone
+     *   would not say what to do
      */
     public fun runTask(
         project: Project,
@@ -35,7 +37,8 @@ public object StoreGradleTaskRunner {
         taskName: String,
         taskOptions: List<String> = emptyList(),
         arguments: List<String> = emptyList(),
-    ) = runTasks(project, modulePath, listOf(taskName) + taskOptions, arguments)
+        failureMessage: String? = null,
+    ) = runTasks(project, modulePath, listOf(taskName) + taskOptions, arguments, failureMessage)
 
     /**
      * Regenerates what the Gallery and Store Preview show: the export (images) and the consolidated
@@ -50,6 +53,7 @@ public object StoreGradleTaskRunner {
         modulePath: String,
         taskNames: List<String>,
         arguments: List<String> = emptyList(),
+        failureMessage: String? = null,
     ) {
         val taskName = taskNames.first()
         val settings = ExternalSystemTaskExecutionSettings().apply {
@@ -65,7 +69,10 @@ public object StoreGradleTaskRunner {
         // independently of whether the VFS has noticed the new files yet.
         val reloadOnFinish = object : TaskCallback {
             override fun onSuccess() = reload(project)
-            override fun onFailure() = reload(project)
+            override fun onFailure() {
+                reload(project)
+                failureMessage?.let { notifyError(project, "$taskName failed", it) }
+            }
         }
 
         try {
@@ -79,14 +86,19 @@ public object StoreGradleTaskRunner {
                 false,
             )
         } catch (e: Exception) {
-            NotificationGroupManager.getInstance()
-                .getNotificationGroup(NOTIFICATION_GROUP)
-                ?.createNotification(
-                    "Store Studio: Failed to launch task",
-                    "Could not execute $taskName: ${e.message}",
-                    NotificationType.ERROR,
-                )?.notify(project)
+            notifyError(
+                project,
+                "Failed to launch task",
+                "Could not execute $taskName: ${e.message}",
+            )
         }
+    }
+
+    private fun notifyError(project: Project, title: String, content: String) {
+        NotificationGroupManager.getInstance()
+            .getNotificationGroup(NOTIFICATION_GROUP)
+            ?.createNotification("Store Studio: $title", content, NotificationType.ERROR)
+            ?.notify(project)
     }
 
     private fun reload(project: Project) {
