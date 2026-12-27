@@ -3,6 +3,7 @@ package dev.ribod.storestudio.gradle
 import dev.ribod.storestudio.annotations.DeviceFamily
 import dev.ribod.storestudio.annotations.StoreTarget
 import dev.ribod.storestudio.gradle.dsl.StoreStudioExtension
+import dev.ribod.storestudio.gradle.internal.AgpVideoClips
 import dev.ribod.storestudio.gradle.tasks.StoreVideoClipsTask
 import dev.ribod.storestudio.gradle.tasks.StoreVideoCommandTask
 import dev.ribod.storestudio.gradle.tasks.StoreVideoTask
@@ -206,10 +207,13 @@ private fun registerClips(
     ffmpeg: Provider<RegularFile>,
 ): TaskProvider<StoreVideoClipsTask> {
     val videos = extension.videos
+    val hasClips = AgpVideoClips.hasClips(project)
     return project.tasks.register("storeVideoClips", StoreVideoClipsTask::class.java) { task ->
         task.group = "store studio"
         task.description = "Records the clips on every device and in every language of the project."
         val unit = videos.testTask.flatMap { project.tasks.named(it, Test::class.java) }
+        // Without the name of a module, Gradle runs it in all of them
+        task.onlyIf("the module has clips in src/videos") { hasClips }
         // Only what the other task runs, not the task itself
         task.clipClasses.from(project.provider { unit.get().testClassesDirs })
         task.classpath = project.files(project.provider { unit.get().classpath })

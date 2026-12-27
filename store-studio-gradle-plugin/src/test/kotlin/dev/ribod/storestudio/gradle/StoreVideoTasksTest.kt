@@ -70,6 +70,13 @@ class StoreVideoTasksTest {
     }
 
     @Test
+    fun aModuleWithoutClipsHasNothingToRecord() {
+        val config = """videos { testTask.set("test") }"""
+        val said = build("storeVideoClips", config = config)
+        assertTrue(said, "Task :storeVideoClips SKIPPED" in said)
+    }
+
+    @Test
     fun exportsOneVideoOrEveryOne() {
         val videos = folder.newFolder("videos")
         listOf("b", "a").forEach { File(videos, "$it.video.json").writeText("{}") }

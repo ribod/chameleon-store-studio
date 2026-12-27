@@ -28,7 +28,7 @@ The file format, the tasks and the commands may still change between versions. S
 - **Commands and AI agents.** The `chameleon` command and its MCP server can do the same as each other: create,
   edit, look at a frame and export.
 
-Not tried yet: Windows, and recording clips on Linux. See [Limits](videos/troubleshooting.md#limits).
+Not tried yet: Windows. See [Limits](videos/troubleshooting.md#limits).
 
 ### Gradle plugin
 - New `videos { }` block in `storeStudio { }` and nine `storeVideo…` tasks. See

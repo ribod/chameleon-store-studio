@@ -10,13 +10,9 @@ permissions:
 
 jobs:
   export:
-    name: Export for ${{ matrix.platform }}
+    name: Export for each platform
     runs-on: ubuntu-latest
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        platform: [tiktok, youtube, app-store-iphone, app-store-ipad]
+    timeout-minutes: 60
     env:
       # The one of the system also has x264, which Chameleon cannot ship
       STORESTUDIO_FFMPEG: /usr/bin/ffmpeg
@@ -42,18 +38,23 @@ jobs:
           ./gradlew :store-studio-video-cli:installDist
           echo "$PWD/store-studio-video-cli/build/install/chameleon/bin" >> "$GITHUB_PATH"
 
-      # They are not in Git: the tests of the app draw them again
+      # They are not in Git: the app draws them again
       - name: Record the clips
-        run: chameleon video clips --task :app:testDebugUnitTest --dir "$VIDEOS"
+        run: >
+          chameleon video clips --clip plan --devices phone,iphone,tablet,ipad,laptop
+          --dir "$VIDEOS"
 
       - name: Measure
         run: chameleon video benchmark devsummit --dir "$VIDEOS" | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Export
-        run: chameleon video render devsummit --for ${{ matrix.platform }} --out "$PWD/out" --dir "$VIDEOS"
+        run: |
+          for platform in tiktok youtube app-store-iphone app-store-ipad; do
+            chameleon video render devsummit --for "$platform" --out "$PWD/out/$platform" --dir "$VIDEOS"
+          done
 
       - uses: actions/upload-artifact@v6
         with:
-          name: videos-${{ matrix.platform }}
-          path: out/*.mp4
+          name: videos
+          path: out/
           retention-days: 14

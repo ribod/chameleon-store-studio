@@ -8,7 +8,7 @@
 - **Ten minutes** and 4096 pixels a side, at most.
 - **Pictures are not identical between computers.** On a Mac, exporting uses the graphics card. `frame`, `sheet`,
   `approve` and `verify` always draw with the processor. `STORESTUDIO_GPU=no` makes exports do it too.
-- **Not tried yet:** Windows, recording clips on Linux, and opening the layers in every editor.
+- **Not tried yet:** Windows, and opening the layers in every editor.
 
 ## Recording
 
